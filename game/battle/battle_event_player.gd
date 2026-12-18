@@ -1,0 +1,106 @@
+# Turns the sim's BattleEvents into animation, one after another: the
+# attacker lunges, the target flashes, numbers pop up, bars go down.
+class_name BattleEventPlayer
+extends RefCounted
+
+const DAMAGE_COLOR := Color(1.0, 0.95, 0.85)
+const WEAK_COLOR := Color(1.0, 0.78, 0.25)
+const HEAL_COLOR := Color(0.55, 1.0, 0.6)
+const INFO_COLOR := Color(0.7, 0.85, 1.0)
+
+## The END event, once the battle is over (for the result screen).
+var end_event: BattleEvent = null
+
+var _stage: BattleStage
+
+
+func _init(stage: BattleStage) -> void:
+	_stage = stage
+
+
+func play_all(events: Array[BattleEvent]) -> void:
+	for event: BattleEvent in events:
+		await _play(event)
+	# The animation guessed some numbers along the way; now show the real ones.
+	_stage.hud.sync(_stage.battle)
+	for view: BattleUnitView in _stage.views.values():
+		view.sync_state()
+
+
+func _play(event: BattleEvent) -> void:
+	var hud := _stage.hud
+	match event.kind:
+		BattleEvent.USE:
+			await _play_use(event)
+		BattleEvent.HIT:
+			await _play_hit(event)
+		BattleEvent.HEAL:
+			hud.popup(_view(event.target).head_position(), "+%d" % event.amount, HEAL_COLOR)
+			hud.change_hp(event.target, event.amount)
+			if event.revived:
+				_view(event.target).show_revive()
+			await _wait(0.35)
+		BattleEvent.SHATTER:
+			_view(event.unit).show_hit(true)
+			hud.popup(_view(event.unit).body_position(), "BREAK!", WEAK_COLOR, true)
+			hud.show_shattered(event.unit)
+			await _wait(0.5)
+		BattleEvent.KO:
+			await _view(event.unit).show_knock_out()
+		BattleEvent.REVEAL:
+			var found := "No new weakness" if event.count == 0 else "Weakness found!"
+			hud.popup(_view(event.unit).head_position(), found, INFO_COLOR)
+			hud.sync(_stage.battle)
+			await _wait(0.5)
+		BattleEvent.GUARD:
+			hud.popup(_view(event.unit).head_position(), "Guard", INFO_COLOR)
+			await _wait(0.3)
+		BattleEvent.CHARGE:
+			await hud.announce(event.text, 1.2)
+		BattleEvent.RECOVER:
+			hud.popup(_view(event.unit).head_position(), "Guard back", INFO_COLOR)
+			_view(event.unit).sync_state()
+			await _wait(0.3)
+		BattleEvent.ROUND:
+			hud.show_round(event.count)
+		BattleEvent.TOLL:
+			await hud.announce("The bell tolls!", 0.9)
+		BattleEvent.END:
+			end_event = event
+
+
+func _play_use(event: BattleEvent) -> void:
+	var user := _view(event.unit)
+	var skill := Content.data().skill(event.skill)
+	var title := "%s: %s" % [user.unit.display_name, skill.display_name]
+	if event.flames > 0:
+		title += "  +%d flame%s" % [event.flames, "" if event.flames == 1 else "s"]
+	_stage.hud.show_action(title)
+	var attacks_other_side := false
+	for target_index: int in event.targets:
+		if _stage.battle.units[target_index].side != user.unit.side:
+			attacks_other_side = true
+	if attacks_other_side and skill.damage_type != "":
+		await user.lunge_toward(_view(event.targets[0]).position)
+	else:
+		await user.hop()
+
+
+func _play_hit(event: BattleEvent) -> void:
+	var target := _view(event.target)
+	target.show_hit(event.weak)
+	var color := WEAK_COLOR if event.weak else DAMAGE_COLOR
+	_stage.hud.popup(target.head_position(), str(event.damage), color, event.weak)
+	if event.weak:
+		_stage.hud.popup(target.head_position() + Vector3.UP * 0.35, "WEAK", WEAK_COLOR)
+	_stage.hud.change_hp(event.target, -event.damage)
+	_stage.hud.mark_hit(event.target, event.weak)
+	await _wait(0.28)
+
+
+func _view(unit_index: int) -> BattleUnitView:
+	return _stage.views[unit_index]
+
+
+func _wait(seconds: float) -> void:
+	await _stage.get_tree().create_timer(seconds).timeout

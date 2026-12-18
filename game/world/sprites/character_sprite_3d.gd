@@ -39,6 +39,14 @@ func show_movement(direction: Vector2, delta: float) -> void:
 	flip_h = facing == Facing.LEFT
 
 
+## Shows the standing frame facing one way (used in battle).
+func face(direction: Facing) -> void:
+	facing = direction
+	_walk_time = 0.0
+	frame = _row_for(facing) * FRAMES_PER_ROW
+	flip_h = facing == Facing.LEFT
+
+
 # The bigger of the two directions wins, so diagonals pick a side.
 func _facing_for(direction: Vector2) -> Facing:
 	if absf(direction.x) > absf(direction.y):

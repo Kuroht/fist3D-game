@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/world/rooms/encounter.gd" id="1_encounter"]
+[ext_resource type="Script" path="res://game/world/sprites/pixel_sprite_3d.gd" id="2_sprite"]
+[ext_resource type="Texture2D" path="res://game/art/foes/gloop.png" id="3_gloop"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_touch"]
+radius = 1.1
+
+[node name="GloopEncounter" type="Area3D"]
+script = ExtResource("1_encounter")
+
+[node name="Touch" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("SphereShape3D_touch")
+
+[node name="GloopA" type="Sprite3D" parent="."]
+layers = 2
+position = Vector3(-0.4, 0, -0.2)
+texture = ExtResource("3_gloop")
+hframes = 2
+script = ExtResource("2_sprite")
+idle_fps = 2.5
+
+[node name="GloopB" type="Sprite3D" parent="."]
+layers = 2
+position = Vector3(0.5, 0, 0.3)
+texture = ExtResource("3_gloop")
+hframes = 2
+script = ExtResource("2_sprite")
+idle_fps = 2.0

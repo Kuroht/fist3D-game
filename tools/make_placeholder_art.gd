@@ -20,7 +20,21 @@ const HERO_PALETTE: Dictionary[String, Color] = {
 	"k": Color("3f291a"),  # boots
 }
 
-# Tobin, 16 x 24 pixels per frame. Rows 0-17 are the body, 18-23 the legs.
+## Maren: the same shape as Tobin with a steel helmet, grey mail and a red tabard.
+const MAREN_PALETTE: Dictionary[String, Color] = {
+	"o": Color("1c1a1f"),
+	"h": Color("8d939c"),  # helmet
+	"s": Color("d9a27c"),
+	"e": Color("1c1a24"),
+	"r": Color("9c2f2a"),  # tabard
+	"c": Color("6b6f78"),  # mail
+	"d": Color("4a4d55"),
+	"b": Color("3a2a1c"),
+	"p": Color("3d3a44"),
+	"k": Color("2e2218"),
+}
+
+# Heroes, 16 x 24 pixels per frame. Rows 0-17 are the body, 18-23 the legs.
 const HERO_FRONT_BODY: Array[String] = [
 	"................",
 	"......oooo......",
@@ -141,7 +155,13 @@ var _force := false
 
 func _initialize() -> void:
 	_force = OS.get_cmdline_user_args().has("--force")
-	_save(_hero_sheet(), "characters/tobin.png")
+	_save(_hero_sheet(HERO_PALETTE), "characters/tobin.png")
+	_save(_hero_sheet(MAREN_PALETTE), "characters/maren.png")
+	_save(CreatureArt.gloop_sheet(), "foes/gloop.png")
+	for icon_name: String in UiIconArt.ICONS:
+		var rows: Array[String] = []
+		rows.assign(UiIconArt.ICONS[icon_name])
+		_save(_from_rows(rows, UiIconArt.PALETTE), "ui/%s.png" % icon_name)
 	_save(_flagstones(), "environment/cellar_floor.png")
 	_save(_bricks(), "environment/cellar_wall.png")
 	_save(_stone_blocks(), "environment/stone_block.png")
@@ -183,7 +203,7 @@ func _draw_rows(image: Image, rows: Array[String], palette: Dictionary[String, C
 
 # 4 frames (stand, step, stand, step mirrored) x 3 rows (front, back, side).
 # The game flips the side row for walking left.
-func _hero_sheet() -> Image:
+func _hero_sheet(palette: Dictionary[String, Color]) -> Image:
 	var image := Image.create_empty(64, 72, false, Image.FORMAT_RGBA8)
 	var back_body := HERO_FRONT_BODY.duplicate()
 	for row: int in HERO_BACK_HEAD.size():
@@ -199,8 +219,8 @@ func _hero_sheet() -> Image:
 			body.assign(bodies[direction])
 			# Step frames bob down one pixel, which sells the walk.
 			var bob := 1 if frame % 2 == 1 else 0
-			_draw_rows(image, body, HERO_PALETTE, frame * 16, direction * 24 + bob)
-			_draw_rows(image, legs.slice(bob), HERO_PALETTE, frame * 16, direction * 24 + 18 + bob)
+			_draw_rows(image, body, palette, frame * 16, direction * 24 + bob)
+			_draw_rows(image, legs.slice(bob), palette, frame * 16, direction * 24 + 18 + bob)
 	return image
 
 

@@ -16,6 +16,14 @@ extends CharacterBody3D
 var _click_target: Variant = null
 
 
+## Hides and freezes the explorer while a battle is staged, and brings it back.
+func set_exploring(exploring: bool) -> void:
+	visible = exploring
+	set_physics_process(exploring)
+	set_process_unhandled_input(exploring)
+	_click_target = null
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("walk_to_click"):
 		var point: Variant = _floor_point_under_mouse()

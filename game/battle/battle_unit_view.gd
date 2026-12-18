@@ -1,0 +1,131 @@
+# One fighter on the battle stage: its sprite, its blob shadow, and the small
+# animations that play its events (lunge, hit flash, shatter, knock-out).
+# It only shows things; the numbers live in the sim's Unit.
+class_name BattleUnitView
+extends Node3D
+
+const BLOB_SHADOW := preload("res://game/art/decals/blob_shadow.png")
+const SHATTERED_TINT := Color(0.62, 0.78, 1.0)
+const CHARGING_TINT := Color(1.0, 0.62, 0.55)
+const KNOCKED_OUT_TINT := Color(0.42, 0.38, 0.44)
+
+var unit: Unit
+var _sprite: PixelSprite3D
+## Where the unit stands; lunges start and end here.
+var _home: Vector3
+## A slow pulse while the player is pointing at this unit.
+var _target_tween: Tween
+
+
+func setup(battle_unit: Unit, home: Vector3) -> void:
+	unit = battle_unit
+	_home = home
+	position = home
+	var grid := UnitArt.frame_grid(unit)
+	if UnitArt.is_hero(unit):
+		_sprite = CharacterSprite3D.new()
+	else:
+		_sprite = PixelSprite3D.new()
+		_sprite.idle_fps = randf_range(2.0, 3.0)
+	_sprite.texture = UnitArt.texture(unit)
+	_sprite.hframes = grid.x
+	_sprite.vframes = grid.y
+	_sprite.layers = 2  # characters are on layer 2 so floor decals skip them
+	add_child(_sprite)
+	if _sprite is CharacterSprite3D:
+		# The party stands on the right and faces the enemies on the left.
+		(_sprite as CharacterSprite3D).face(CharacterSprite3D.Facing.LEFT)
+	add_child(_make_blob_shadow())
+
+
+## The point just above the head, for numbers and markers.
+func head_position() -> Vector3:
+	return global_position + Vector3.UP * (UnitArt.height(unit) + 0.15)
+
+
+## The middle of the body, for messages that shouldn't cover the numbers.
+func body_position() -> Vector3:
+	return global_position + Vector3.UP * UnitArt.height(unit) * 0.5
+
+
+## Steps toward a point and back (an attack).
+func lunge_toward(point: Vector3) -> void:
+	var direction := point - position
+	direction.y = 0.0
+	var forward := _home + direction.normalized() * 0.8
+	var tween := create_tween()
+	tween.tween_property(self, "position", forward, 0.13).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	tween.tween_property(self, "position", _home, 0.2).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_QUAD)
+	await tween.finished
+
+
+## A small hop in place (spells, healing, defending).
+func hop() -> void:
+	var tween := create_tween()
+	tween.tween_property(self, "position", _home + Vector3.UP * 0.25, 0.1).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "position", _home, 0.12).set_ease(Tween.EASE_IN)
+	await tween.finished
+
+
+## Flashes white and shakes; harder for weak hits.
+func show_hit(heavy: bool) -> void:
+	_sprite.flash = 1.0
+	create_tween().tween_property(_sprite, "flash", 0.0, 0.3)
+	var strength := 0.14 if heavy else 0.07
+	var shake := create_tween()
+	for step: int in 4:
+		var side := 1.0 if step % 2 == 0 else -1.0
+		shake.tween_property(_sprite, "position:x", side * strength, 0.04)
+	shake.tween_property(_sprite, "position:x", 0.0, 0.04)
+
+
+func show_knock_out() -> void:
+	if unit.is_foe():
+		# Enemies melt away.
+		var tween := create_tween()
+		tween.tween_property(_sprite, "flash", 1.0, 0.1)
+		tween.tween_property(_sprite, "scale", Vector3(1.4, 0.0, 1.0), 0.3).set_ease(Tween.EASE_IN)
+		await tween.finished
+		visible = false
+	else:
+		# Heroes slump, darkened, and can be brought back with a tonic.
+		_sprite.modulate = KNOCKED_OUT_TINT
+		create_tween().tween_property(_sprite, "scale", Vector3(1.0, 0.8, 1.0), 0.2)
+
+
+func show_revive() -> void:
+	_sprite.modulate = Color.WHITE
+	create_tween().tween_property(_sprite, "scale", Vector3.ONE, 0.2)
+
+
+## Starts or stops a slow white pulse while this unit is the chosen target.
+func set_targeted(targeted: bool) -> void:
+	if _target_tween != null:
+		_target_tween.kill()
+		_target_tween = null
+	_sprite.flash = 0.0
+	if targeted:
+		_target_tween = create_tween().set_loops()
+		_target_tween.tween_property(_sprite, "flash", 0.35, 0.35)
+		_target_tween.tween_property(_sprite, "flash", 0.0, 0.35)
+
+
+## Matches the tint to the unit's state: shattered, winding up, or knocked out.
+func sync_state() -> void:
+	if not unit.is_alive():
+		return
+	var tint := Color.WHITE
+	if unit.is_shattered():
+		tint = SHATTERED_TINT
+	elif unit.charge_move != "":
+		tint = CHARGING_TINT
+	_sprite.modulate = tint
+
+
+func _make_blob_shadow() -> Decal:
+	var shadow := Decal.new()
+	shadow.texture_albedo = BLOB_SHADOW
+	shadow.size = Vector3(0.9, 0.6, 0.55)
+	shadow.modulate = Color(1, 1, 1, 0.55)
+	shadow.cull_mask = 1  # only the floor, not the sprites on layer 2
+	return shadow

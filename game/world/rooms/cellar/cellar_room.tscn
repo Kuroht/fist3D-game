@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Environment" path="res://game/world/environments/cellar_environment.tres" id="1_env"]
 [ext_resource type="Material" path="res://game/world/materials/cellar_floor.tres" id="2_floor"]
@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" path="res://game/world/camera/diorama_camera.tscn" id="11_camera"]
 [ext_resource type="Script" path="res://game/world/props/flickering_light.gd" id="12_flicker"]
 [ext_resource type="Texture2D" path="res://game/art/lights/grate_projector.png" id="13_grate"]
+[ext_resource type="Script" path="res://game/world/rooms/room.gd" id="14_room"]
+[ext_resource type="PackedScene" path="res://game/world/rooms/gloop_encounter.tscn" id="15_gloops"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_front"]
 size = Vector3(17, 3, 1)
@@ -22,6 +24,7 @@ size = Vector3(17, 3, 1)
 ; (KeyLight, the only shadow-casting light), against warm wall lanterns
 ; and green glowing mushrooms.
 [node name="CellarRoom" type="Node3D"]
+script = ExtResource("14_room")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = ExtResource("1_env")
@@ -278,8 +281,14 @@ size = Vector3(2, 0.6, 2.2)
 texture_albedo = ExtResource("9_moss")
 cull_mask = 1
 
+[node name="BattleSpot" type="Marker3D" parent="."]
+position = Vector3(0, 0, -0.8)
+
+[node name="Gloops" parent="." instance=ExtResource("15_gloops")]
+position = Vector3(-2.5, 0, 1.2)
+
 [node name="Player" parent="." instance=ExtResource("10_player")]
-position = Vector3(0, 0, 1)
+position = Vector3(3, 0, 2)
 
 [node name="DioramaCamera" parent="." instance=ExtResource("11_camera")]
 target_path = NodePath("../Player")

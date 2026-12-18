@@ -37,6 +37,11 @@ func _ready() -> void:
 	_place_camera()
 
 
+## Follows another node from now on (the battle stage during a fight).
+func follow(node: Node3D) -> void:
+	_target = node
+
+
 func _process(delta: float) -> void:
 	if _target == null:
 		return

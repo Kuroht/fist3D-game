@@ -20,6 +20,18 @@ const SHADER := preload("res://game/world/sprites/pixel_sprite.gdshader")
 	set(value):
 		emission_energy = value
 		_update_material()
+## Frames per second to loop through the sheet's first row while idle. 0 = off.
+@export var idle_fps: float = 0.0
+
+## 0 = normal, 1 = fully white. Tween this for hit flashes.
+var flash: float = 0.0:
+	set(value):
+		flash = value
+		var shader_material := material_override as ShaderMaterial
+		if shader_material != null:
+			shader_material.set_shader_parameter("flash", value)
+
+var _idle_time: float = 0.0
 
 
 func _ready() -> void:
@@ -32,6 +44,13 @@ func _ready() -> void:
 	texture_changed.connect(_update_feet_offset)
 	frame_changed.connect(_update_feet_offset)
 	_update_material()
+
+
+func _process(delta: float) -> void:
+	if idle_fps <= 0.0 or Engine.is_editor_hint():
+		return
+	_idle_time += delta * idle_fps
+	frame = int(_idle_time) % hframes
 
 
 func _update_feet_offset() -> void:

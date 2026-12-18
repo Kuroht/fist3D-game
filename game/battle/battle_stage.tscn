@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/battle/battle_stage.gd" id="1_stage"]
+[ext_resource type="Script" path="res://game/battle/hud/battle_hud.gd" id="2_hud"]
+
+[node name="BattleStage" type="Node3D"]
+script = ExtResource("1_stage")
+
+[node name="BattleLight" type="OmniLight3D" parent="."]
+position = Vector3(2.6, 2.4, 1.8)
+light_color = Color(1, 0.78, 0.52, 1)
+light_energy = 1.5
+light_volumetric_fog_energy = 0.3
+omni_range = 6.0
+omni_attenuation = 1.2
+
+[node name="CameraFocus" type="Marker3D" parent="."]
+position = Vector3(-0.8, 0, 0)
+
+[node name="BattleHud" type="CanvasLayer" parent="."]
+script = ExtResource("2_hud")

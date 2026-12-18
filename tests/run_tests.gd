@@ -14,6 +14,7 @@ const TEST_FILES: Array[String] = [
 	"res://tests/sim/test_save.gd",
 	"res://tests/parity/test_parity.gd",
 	"res://tests/game/test_rooms.gd",
+	"res://tests/game/test_battle_stage.gd",
 ]
 
 
@@ -54,7 +55,8 @@ func _run_all() -> void:
 				continue
 			var test := script.new() as TestCase
 			var errors_before := errors.count
-			test.call(method_name)
+			# await also works for tests that never wait, and lets others play animations.
+			await test.call(method_name)
 			var crashed := errors.count > errors_before
 			if test.failures.is_empty() and not crashed:
 				passed += 1

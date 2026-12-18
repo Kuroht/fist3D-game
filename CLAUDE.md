@@ -36,7 +36,9 @@ JS names are noted in brackets in comments, e.g. `shatter_turns  # [shat]`.
   Use them wherever sim.js uses `Math.round` or `sort`, or parity breaks.
 - Static types everywhere (`untyped_declaration` is an error in project settings).
   Type loop variables too: `for unit: Unit in units:`.
-- Signals for UI updates. No giant autoload that holds everything.
+- Signals for UI updates. No giant autoload that holds everything: the one
+  game autoload, `game/session.gd` (`Session`), only holds the current
+  `GameState` and battle `Rng` between scenes.
 - Saves: `SaveCodec`, versioned JSON in `user://`. When the format changes, bump
   `CURRENT_VERSION` and add a migration step; old saves must keep loading.
 - Full play with keyboard, mouse and gamepad (use input actions, not raw keys).
@@ -66,6 +68,21 @@ is the reference room: copy it for new rooms. What every room must have
 - Characters are on render layer 2; floor decals use cull mask 1 so they don't
   paint onto sprites.
 
+## Battles (`game/battle/`)
+
+Fights are staged inside the room, no separate battle map. Walking into an
+`Encounter` (`game/world/rooms/encounter.gd`) makes the `Room` hide the explorer,
+add a `BattleStage` at its `BattleSpot` marker and point the camera at it.
+
+- `battle_stage.gd` runs the loop: `Battle.advance()`, then `foe_act()` or the
+  player's choice from `BattleHud.choose_action()`, then `act()`.
+- `battle_event_player.gd` turns each `BattleEvent` into animation; the HUD guesses
+  bars during the animation, then `sync()` shows the sim's real numbers.
+- `hud/` is one small script per part (turn order, foe tags, menu, target
+  prompt, flames, party, result). `TargetRules` decides what the menu offers;
+  the sim still has the final say.
+- Losing goes back to the save from just before the fight (`Try again`).
+
 ## Art, names, credits
 
 Placeholder art is drawn by `tools/make_placeholder_art.gd` into `game/art/` at the
@@ -90,6 +107,8 @@ another one. All commands run from the project folder:
 | `npm run game`                   | Starts the game                                             |
 | `npm run screenshot -- name.png` | Starts the game, saves `screenshots/name.png`, quits       |
 |   `... --hold=move_left --frames=90` | Holds input actions first (to check walking)          |
+|   `... --start-battle --autoplay`  | Starts the room's first fight; the bot plays the party   |
+|   `... --seed=3 --party-hp=0.05 --tonics=0` | Repeatable fights; a weak party (to see defeat) |
 
 Headless runs need the class cache, so the scripts run `--import` first.
 New test files must be added to `TEST_FILES` in `tests/run_tests.gd`.
@@ -99,5 +118,5 @@ New test files must be added to `TEST_FILES` in `tests/run_tests.gd`.
 One milestone at a time. At the end of each: `npm test`, take a screenshot and
 look at it, commit, tell the user what to try, then stop and wait.
 
-1. Rules (done)  2. One good-looking room (done)  3. One full battle  4. The climb
+1. Rules (done)  2. One good-looking room (done)  3. One full battle (done)  4. The climb
 5. The tower  6. The expedition  7. Polish

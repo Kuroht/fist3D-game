@@ -15,6 +15,8 @@ uniform bool billboard = true;
 uniform float normal_up_tilt : hint_range(0.0, 1.0) = 0.45;
 // Makes the sprite glow (lanterns, mushrooms). 0 = no glow.
 uniform float emission_energy : hint_range(0.0, 16.0) = 0.0;
+// Turns the sprite white for a moment when it is hit. 0 = normal, 1 = white.
+uniform float flash : hint_range(0.0, 1.0) = 0.0;
 
 void vertex() {
 	if (billboard) {
@@ -43,5 +45,6 @@ void fragment() {
 	vec3 up_in_view = (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz;
 	NORMAL = normalize(mix(NORMAL, up_in_view, normal_up_tilt));
 	ROUGHNESS = 1.0;
-	EMISSION = ALBEDO * emission_energy;
+	EMISSION = ALBEDO * emission_energy + vec3(flash * 1.5);
+	ALBEDO = mix(ALBEDO, vec3(1.0), flash);
 }

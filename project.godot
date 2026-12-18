@@ -11,6 +11,7 @@ config/features=PackedStringArray("4.8", "Forward Plus")
 
 [autoload]
 
+Session="*res://game/session.gd"
 AutoScreenshot="*res://game/debug/auto_screenshot.gd"
 
 [debug]
@@ -21,6 +22,10 @@ gdscript/warnings/untyped_declaration=2
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
+
+[gui]
+
+theme/custom="res://game/ui/game_theme.tres"
 
 [importer_defaults]
 
@@ -48,6 +53,14 @@ move_down={
 "deadzone": 0.25,
 "events": [Object(InputEventKey,"physical_keycode":83), Object(InputEventKey,"physical_keycode":4194322), Object(InputEventJoypadButton,"button_index":12), Object(InputEventJoypadMotion,"axis":1,"axis_value":1.0)]
 }
+flame_more={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":69), Object(InputEventJoypadButton,"button_index":10)]
+}
+flame_less={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":81), Object(InputEventJoypadButton,"button_index":9)]
+}
 walk_to_click={
 "deadzone": 0.5,
 "events": [Object(InputEventMouseButton,"button_index":1)]
@@ -56,6 +69,7 @@ walk_to_click={
 [rendering]
 
 renderer/rendering_method="forward_plus"
+textures/canvas_textures/default_texture_filter=0
 textures/decals/filter=0
 anti_aliasing/quality/msaa_3d=1
 camera/depth_of_field/depth_of_field_bokeh_quality=2

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="FloorDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/fight_def.gd" id="1_vg265"]
+[ext_resource type="Script" path="res://content/defs/floor_def.gd" id="2_hj23g"]
+
+[sub_resource type="Resource" id="Resource_wm82y"]
+script = ExtResource("1_vg265")
+foe_ids = Array[String](["pagewing", "capling"])
+
+[sub_resource type="Resource" id="Resource_t7kq2"]
+script = ExtResource("1_vg265")
+foe_ids = Array[String](["pagewing", "capling", "pagewing"])
+
+[resource]
+script = ExtResource("2_hj23g")
+display_name = "Flooded library"
+theme = "library"
+fits = "school"
+fights = Array[ExtResource("1_vg265")]([SubResource("Resource_wm82y"), SubResource("Resource_t7kq2")])
+chest = Dictionary[String, int]({
+"tonics": 2
+})

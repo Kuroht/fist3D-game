@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="Conversation" format=3]
+
+[ext_resource type="Script" path="res://content/defs/talk_line.gd" id="1_ubg47"]
+[ext_resource type="Script" path="res://content/defs/conversation.gd" id="2_f1tco"]
+
+[sub_resource type="Resource" id="Resource_bd1da"]
+script = ExtResource("1_ubg47")
+speaker = "tobin"
+text = "The lamp on top of this tower went out eleven days ago. Nobody else is coming to light it, so I suppose it is me."
+
+[sub_resource type="Resource" id="Resource_7o5ey"]
+script = ExtResource("1_ubg47")
+speaker = "maren"
+text = "You, a stick and a lamp. I counted three things wrong with that plan before breakfast."
+
+[sub_resource type="Resource" id="Resource_jho4j"]
+script = ExtResource("1_ubg47")
+speaker = "tobin"
+text = "You came anyway."
+
+[sub_resource type="Resource" id="Resource_srx1j"]
+script = ExtResource("1_ubg47")
+speaker = "maren"
+text = "Somebody has to carry you back down. Stay behind me."
+
+[resource]
+script = ExtResource("2_f1tco")
+id = "intro"
+lines = Array[ExtResource("1_ubg47")]([SubResource("Resource_bd1da"), SubResource("Resource_7o5ey"), SubResource("Resource_jho4j"), SubResource("Resource_srx1j")])

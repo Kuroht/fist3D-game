@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="SpeciesDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/species_def.gd" id="1_5sin5"]
+
+[resource]
+script = ExtResource("1_5sin5")
+evolved_name = "Furnace Imp"
+cost = 35
+likes = "forge"
+skill_ids = Array[String](["clang", "stoke"])
+evolved_skill = "eruption"
+id = "imp"
+display_name = "Cinder imp"
+role = "Fire striker"
+hp = 62.0
+hp_growth = 10.0
+sp = 18.0
+sp_growth = 3.0
+atk = 14.0
+atk_growth = 2.2
+mag = 13.0
+mag_growth = 2.1
+defense = 6.0
+defense_growth = 1.0
+speed = 10.0

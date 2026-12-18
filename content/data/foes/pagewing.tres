@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FoeDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/foe_def.gd" id="1_odsnp"]
+
+[resource]
+script = ExtResource("1_odsnp")
+id = "pagewing"
+display_name = "Pagewing"
+hp = 84
+atk = 31.0
+defense = 4.0
+speed = 12.0
+guard = 3
+weaknesses = Array[String](["pierce", "light", "fire"])
+xp = 16
+coins = 9
+move_ids = Array[String](["f_slam", "f_page"])
+move_weights = Array[int]([3, 2])

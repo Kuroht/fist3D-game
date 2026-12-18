@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/skill_def.gd" id="1_kw5p5"]
+
+[resource]
+script = ExtResource("1_kw5p5")
+id = "rime"
+display_name = "Rime"
+damage_type = "frost"
+stat = "mag"
+power = 1.5
+sp_cost = 4
+info = "Frost on one enemy."

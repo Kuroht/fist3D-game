@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/skill_def.gd" id="1_lcj10"]
+
+[resource]
+script = ExtResource("1_lcj10")
+id = "f_chime"
+display_name = "Chime"
+damage_type = "light"
+stat = "atk"
+power = 0.7
+target = "foes"

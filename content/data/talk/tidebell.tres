@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Conversation" format=3]
+
+[ext_resource type="Script" path="res://content/defs/talk_line.gd" id="1_17q6f"]
+[ext_resource type="Script" path="res://content/defs/conversation.gd" id="2_wsikb"]
+
+[sub_resource type="Resource" id="Resource_1avmq"]
+script = ExtResource("1_17q6f")
+speaker = "tobin"
+text = "It isn't guarding the bell. It is the bell."
+
+[resource]
+script = ExtResource("2_wsikb")
+id = "tidebell"
+lines = Array[ExtResource("1_17q6f")]([SubResource("Resource_1avmq")])

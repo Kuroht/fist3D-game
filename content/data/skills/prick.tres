@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/skill_def.gd" id="1_lkcne"]
+
+[resource]
+script = ExtResource("1_lkcne")
+id = "prick"
+display_name = "Prick"
+damage_type = "pierce"
+stat = "atk"
+power = 1.0
+basic = true
+info = "A thorn jab."

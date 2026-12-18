@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="Conversation" format=3]
+
+[ext_resource type="Script" path="res://content/defs/talk_line.gd" id="1_sfmmy"]
+[ext_resource type="Script" path="res://content/defs/conversation.gd" id="2_fyn7s"]
+
+[sub_resource type="Resource" id="Resource_hm2n3"]
+script = ExtResource("1_sfmmy")
+speaker = "warden"
+text = "A LAMPLIGHTER. NOT A KING THIS TIME."
+
+[sub_resource type="Resource" id="Resource_r8g7x"]
+script = ExtResource("1_sfmmy")
+speaker = "warden"
+text = "THEN THE FLOORS ARE YOURS. I WILL HOLD THE ONE YOU GIVE ME."
+
+[sub_resource type="Resource" id="Resource_vsetg"]
+script = ExtResource("1_sfmmy")
+speaker = "tobin"
+text = "The floors? All of them?"
+
+[sub_resource type="Resource" id="Resource_mndjl"]
+script = ExtResource("1_sfmmy")
+speaker = "maren"
+text = "Congratulations. You own a cellar full of slimes."
+
+[sub_resource type="Resource" id="Resource_oipsd"]
+script = ExtResource("1_sfmmy")
+speaker = "sefa"
+text = "And a forge, and a library. We could do something with this."
+
+[resource]
+script = ExtResource("2_fyn7s")
+id = "claim"
+lines = Array[ExtResource("1_sfmmy")]([SubResource("Resource_hm2n3"), SubResource("Resource_r8g7x"), SubResource("Resource_vsetg"), SubResource("Resource_mndjl"), SubResource("Resource_oipsd")])

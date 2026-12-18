@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/skill_def.gd" id="1_rcdqw"]
+
+[resource]
+script = ExtResource("1_rcdqw")
+id = "kindle"
+display_name = "Kindle"
+damage_type = "fire"
+stat = "mag"
+power = 1.55
+sp_cost = 4
+info = "Fire on one enemy."

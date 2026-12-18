@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/skill_def.gd" id="1_m521c"]
+
+[resource]
+script = ExtResource("1_m521c")
+id = "tonic"
+display_name = "Tonic"
+target = "ally"
+no_flame = true
+heal = true
+heal_percent = 0.5
+item = "tonics"
+info = "Restores half of an ally's health and some skill points."

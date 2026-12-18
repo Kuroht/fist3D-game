@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="Conversation" format=3]
+
+[ext_resource type="Script" path="res://content/defs/talk_line.gd" id="1_4jb2n"]
+[ext_resource type="Script" path="res://content/defs/conversation.gd" id="2_57208"]
+
+[sub_resource type="Resource" id="Resource_sce6d"]
+script = ExtResource("1_4jb2n")
+speaker = "sefa"
+text = "Do not step on the blue ones. They scream, and then everything else wakes up."
+
+[sub_resource type="Resource" id="Resource_775vt"]
+script = ExtResource("1_4jb2n")
+speaker = "maren"
+text = "Who are you, and how long have you been in here?"
+
+[sub_resource type="Resource" id="Resource_ka2nf"]
+script = ExtResource("1_4jb2n")
+speaker = "sefa"
+text = "Sefa. I pick frostcap for the clinic. I have been stuck since the light went out."
+
+[sub_resource type="Resource" id="Resource_pefxd"]
+script = ExtResource("1_4jb2n")
+speaker = "tobin"
+text = "We are going up. You could come with us."
+
+[sub_resource type="Resource" id="Resource_jm7im"]
+script = ExtResource("1_4jb2n")
+speaker = "sefa"
+text = "Up. Fine. At least it is drier."
+
+[resource]
+script = ExtResource("2_57208")
+id = "sefa"
+lines = Array[ExtResource("1_4jb2n")]([SubResource("Resource_sce6d"), SubResource("Resource_775vt"), SubResource("Resource_ka2nf"), SubResource("Resource_pefxd"), SubResource("Resource_jm7im")])

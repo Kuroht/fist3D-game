@@ -1,0 +1,228 @@
+[gd_resource type="Resource" script_class="GameData" format=3]
+
+[ext_resource type="Script" path="res://content/defs/event_def.gd" id="1_00rty"]
+[ext_resource type="Resource" path="res://content/data/events/day_2.tres" id="2_yaw6k"]
+[ext_resource type="Resource" path="res://content/data/events/day_4.tres" id="3_delr8"]
+[ext_resource type="Resource" path="res://content/data/events/day_6.tres" id="4_0xfmw"]
+[ext_resource type="Resource" path="res://content/data/expedition/expedition.tres" id="5_pkhii"]
+[ext_resource type="Script" path="res://content/defs/floor_def.gd" id="6_o2ard"]
+[ext_resource type="Resource" path="res://content/data/floors/floor_1.tres" id="7_qresb"]
+[ext_resource type="Resource" path="res://content/data/floors/floor_2.tres" id="8_l3s5j"]
+[ext_resource type="Resource" path="res://content/data/floors/floor_3.tres" id="9_22cka"]
+[ext_resource type="Resource" path="res://content/data/floors/floor_4.tres" id="10_3ckfp"]
+[ext_resource type="Resource" path="res://content/data/floors/floor_5.tres" id="11_noqvo"]
+[ext_resource type="Script" path="res://content/defs/foe_def.gd" id="12_n8v6x"]
+[ext_resource type="Resource" path="res://content/data/foes/gloop.tres" id="13_5ndqt"]
+[ext_resource type="Resource" path="res://content/data/foes/capling.tres" id="14_e4r7f"]
+[ext_resource type="Resource" path="res://content/data/foes/pagewing.tres" id="15_80jga"]
+[ext_resource type="Resource" path="res://content/data/foes/imp.tres" id="16_r381r"]
+[ext_resource type="Resource" path="res://content/data/foes/warden.tres" id="17_v4o5q"]
+[ext_resource type="Resource" path="res://content/data/foes/drownling.tres" id="18_7ffp6"]
+[ext_resource type="Resource" path="res://content/data/foes/chimer.tres" id="19_g25m6"]
+[ext_resource type="Resource" path="res://content/data/foes/tidebell.tres" id="20_s1380"]
+[ext_resource type="Script" path="res://content/defs/hero_def.gd" id="21_nmnqt"]
+[ext_resource type="Resource" path="res://content/data/heroes/tobin.tres" id="22_hc1ak"]
+[ext_resource type="Resource" path="res://content/data/heroes/maren.tres" id="23_vlrym"]
+[ext_resource type="Resource" path="res://content/data/heroes/sefa.tres" id="24_52y00"]
+[ext_resource type="Script" path="res://content/defs/rank_def.gd" id="25_dn63p"]
+[ext_resource type="Script" path="res://content/defs/game_data.gd" id="26_6j44a"]
+[ext_resource type="Script" path="res://content/defs/skill_def.gd" id="27_61aew"]
+[ext_resource type="Resource" path="res://content/data/skills/lamp.tres" id="28_c6mg4"]
+[ext_resource type="Resource" path="res://content/data/skills/kindle.tres" id="29_1i5nh"]
+[ext_resource type="Resource" path="res://content/data/skills/read.tres" id="30_kgs5b"]
+[ext_resource type="Resource" path="res://content/data/skills/radiance.tres" id="31_vxvye"]
+[ext_resource type="Resource" path="res://content/data/skills/hew.tres" id="32_sfhc6"]
+[ext_resource type="Resource" path="res://content/data/skills/cast.tres" id="33_ojbf0"]
+[ext_resource type="Resource" path="res://content/data/skills/bulwark.tres" id="34_ve4q3"]
+[ext_resource type="Resource" path="res://content/data/skills/whirl.tres" id="35_vwhvc"]
+[ext_resource type="Resource" path="res://content/data/skills/loose.tres" id="36_v7agu"]
+[ext_resource type="Resource" path="res://content/data/skills/rime.tres" id="37_ui357"]
+[ext_resource type="Resource" path="res://content/data/skills/mend.tres" id="38_g603o"]
+[ext_resource type="Resource" path="res://content/data/skills/hail.tres" id="39_20qyn"]
+[ext_resource type="Resource" path="res://content/data/skills/vigil.tres" id="40_w4cbd"]
+[ext_resource type="Resource" path="res://content/data/skills/defend.tres" id="41_3cdky"]
+[ext_resource type="Resource" path="res://content/data/skills/tonic.tres" id="42_neco4"]
+[ext_resource type="Resource" path="res://content/data/skills/bounce.tres" id="43_lnxcv"]
+[ext_resource type="Resource" path="res://content/data/skills/engulf.tres" id="44_67bdw"]
+[ext_resource type="Resource" path="res://content/data/skills/prick.tres" id="45_2v21f"]
+[ext_resource type="Resource" path="res://content/data/skills/balm.tres" id="46_4lc4g"]
+[ext_resource type="Resource" path="res://content/data/skills/papercut.tres" id="47_dngrn"]
+[ext_resource type="Resource" path="res://content/data/skills/gospel.tres" id="48_l87fk"]
+[ext_resource type="Resource" path="res://content/data/skills/clang.tres" id="49_66pkb"]
+[ext_resource type="Resource" path="res://content/data/skills/stoke.tres" id="50_c78qp"]
+[ext_resource type="Resource" path="res://content/data/skills/eruption.tres" id="51_7l784"]
+[ext_resource type="Resource" path="res://content/data/skills/f_slam.tres" id="52_mhubr"]
+[ext_resource type="Resource" path="res://content/data/skills/f_spore.tres" id="53_n44bs"]
+[ext_resource type="Resource" path="res://content/data/skills/f_page.tres" id="54_knlyu"]
+[ext_resource type="Resource" path="res://content/data/skills/f_hammer.tres" id="55_7lyuq"]
+[ext_resource type="Resource" path="res://content/data/skills/f_key.tres" id="56_dwic1"]
+[ext_resource type="Resource" path="res://content/data/skills/f_lift.tres" id="57_bx5wh"]
+[ext_resource type="Resource" path="res://content/data/skills/f_lock.tres" id="58_mkxeg"]
+[ext_resource type="Resource" path="res://content/data/skills/f_bite.tres" id="59_nq5tr"]
+[ext_resource type="Resource" path="res://content/data/skills/f_chime.tres" id="60_by3nn"]
+[ext_resource type="Resource" path="res://content/data/skills/f_swell.tres" id="61_g5xby"]
+[ext_resource type="Resource" path="res://content/data/skills/f_wave.tres" id="62_r0sst"]
+[ext_resource type="Script" path="res://content/defs/species_def.gd" id="63_lfxtd"]
+[ext_resource type="Resource" path="res://content/data/species/gloop.tres" id="64_dpfju"]
+[ext_resource type="Resource" path="res://content/data/species/capling.tres" id="65_eybgg"]
+[ext_resource type="Resource" path="res://content/data/species/pagewing.tres" id="66_5rwde"]
+[ext_resource type="Resource" path="res://content/data/species/imp.tres" id="67_csqhd"]
+[ext_resource type="Resource" path="res://content/data/species/warden.tres" id="68_0cajp"]
+[ext_resource type="Script" path="res://content/defs/conversation.gd" id="69_403h7"]
+[ext_resource type="Resource" path="res://content/data/talk/intro.tres" id="70_1osvk"]
+[ext_resource type="Resource" path="res://content/data/talk/sefa.tres" id="71_6wiji"]
+[ext_resource type="Resource" path="res://content/data/talk/library.tres" id="72_2ghrq"]
+[ext_resource type="Resource" path="res://content/data/talk/warden.tres" id="73_fm6pq"]
+[ext_resource type="Resource" path="res://content/data/talk/claim.tres" id="74_4kwo2"]
+[ext_resource type="Resource" path="res://content/data/talk/carillon.tres" id="75_6yk46"]
+[ext_resource type="Resource" path="res://content/data/talk/tidebell.tres" id="76_r52rp"]
+[ext_resource type="Resource" path="res://content/data/talk/ending.tres" id="77_x426j"]
+[ext_resource type="Script" path="res://content/defs/use_def.gd" id="78_0b8en"]
+
+[sub_resource type="Resource" id="Resource_o7eng"]
+script = ExtResource("25_dn63p")
+slots = 2
+
+[sub_resource type="Resource" id="Resource_1kngg"]
+script = ExtResource("25_dn63p")
+need_level = 6
+cost = 110
+slots = 3
+
+[sub_resource type="Resource" id="Resource_3ddre"]
+script = ExtResource("25_dn63p")
+need_level = 8
+cost = 260
+slots = 4
+
+[sub_resource type="Resource" id="Resource_0bmdw"]
+script = ExtResource("78_0b8en")
+id = "none"
+display_name = "Empty"
+info = "Nothing here yet."
+
+[sub_resource type="Resource" id="Resource_tuhe3"]
+script = ExtResource("78_0b8en")
+id = "den"
+display_name = "Monster den"
+info = "Adventurers come to fight. Makes essence, raises danger."
+
+[sub_resource type="Resource" id="Resource_wn6o1"]
+script = ExtResource("78_0b8en")
+id = "town"
+display_name = "Town"
+info = "Inns and stalls. Makes coins, raises comfort."
+
+[sub_resource type="Resource" id="Resource_pt6ho"]
+script = ExtResource("78_0b8en")
+id = "garden"
+display_name = "Garden"
+info = "Brews tonics for the party, raises comfort."
+
+[sub_resource type="Resource" id="Resource_nk7j0"]
+script = ExtResource("78_0b8en")
+id = "school"
+display_name = "School"
+info = "Trains the party. Gives experience every day."
+
+[sub_resource type="Resource" id="Resource_dm5ji"]
+script = ExtResource("78_0b8en")
+id = "forge"
+display_name = "Forge"
+info = "Improves the party's weapons and armour over time."
+
+[resource]
+script = ExtResource("26_6j44a")
+damage_types = Dictionary[String, String]({
+"blade": "Blade",
+"blunt": "Blunt",
+"fire": "Fire",
+"frost": "Frost",
+"light": "Light",
+"pierce": "Pierce"
+})
+skills = Dictionary[String, ExtResource("27_61aew")]({
+"balm": ExtResource("46_4lc4g"),
+"bounce": ExtResource("43_lnxcv"),
+"bulwark": ExtResource("34_ve4q3"),
+"cast": ExtResource("33_ojbf0"),
+"clang": ExtResource("49_66pkb"),
+"defend": ExtResource("41_3cdky"),
+"engulf": ExtResource("44_67bdw"),
+"eruption": ExtResource("51_7l784"),
+"f_bite": ExtResource("59_nq5tr"),
+"f_chime": ExtResource("60_by3nn"),
+"f_hammer": ExtResource("55_7lyuq"),
+"f_key": ExtResource("56_dwic1"),
+"f_lift": ExtResource("57_bx5wh"),
+"f_lock": ExtResource("58_mkxeg"),
+"f_page": ExtResource("54_knlyu"),
+"f_slam": ExtResource("52_mhubr"),
+"f_spore": ExtResource("53_n44bs"),
+"f_swell": ExtResource("61_g5xby"),
+"f_wave": ExtResource("62_r0sst"),
+"gospel": ExtResource("48_l87fk"),
+"hail": ExtResource("39_20qyn"),
+"hew": ExtResource("32_sfhc6"),
+"kindle": ExtResource("29_1i5nh"),
+"lamp": ExtResource("28_c6mg4"),
+"loose": ExtResource("36_v7agu"),
+"mend": ExtResource("38_g603o"),
+"papercut": ExtResource("47_dngrn"),
+"prick": ExtResource("45_2v21f"),
+"radiance": ExtResource("31_vxvye"),
+"read": ExtResource("30_kgs5b"),
+"rime": ExtResource("37_ui357"),
+"stoke": ExtResource("50_c78qp"),
+"tonic": ExtResource("42_neco4"),
+"vigil": ExtResource("40_w4cbd"),
+"whirl": ExtResource("35_vwhvc")
+})
+heroes = Dictionary[String, ExtResource("21_nmnqt")]({
+"maren": ExtResource("23_vlrym"),
+"sefa": ExtResource("24_52y00"),
+"tobin": ExtResource("22_hc1ak")
+})
+foes = Dictionary[String, ExtResource("12_n8v6x")]({
+"capling": ExtResource("14_e4r7f"),
+"chimer": ExtResource("19_g25m6"),
+"drownling": ExtResource("18_7ffp6"),
+"gloop": ExtResource("13_5ndqt"),
+"imp": ExtResource("16_r381r"),
+"pagewing": ExtResource("15_80jga"),
+"tidebell": ExtResource("20_s1380"),
+"warden": ExtResource("17_v4o5q")
+})
+floors = Array[ExtResource("6_o2ard")]([ExtResource("7_qresb"), ExtResource("8_l3s5j"), ExtResource("9_22cka"), ExtResource("10_3ckfp"), ExtResource("11_noqvo")])
+expedition = ExtResource("5_pkhii")
+uses = Dictionary[String, ExtResource("78_0b8en")]({
+"den": SubResource("Resource_tuhe3"),
+"forge": SubResource("Resource_dm5ji"),
+"garden": SubResource("Resource_pt6ho"),
+"none": SubResource("Resource_0bmdw"),
+"school": SubResource("Resource_nk7j0"),
+"town": SubResource("Resource_wn6o1")
+})
+species = Dictionary[String, ExtResource("63_lfxtd")]({
+"capling": ExtResource("65_eybgg"),
+"gloop": ExtResource("64_dpfju"),
+"imp": ExtResource("67_csqhd"),
+"pagewing": ExtResource("66_5rwde"),
+"warden": ExtResource("68_0cajp")
+})
+ranks = Array[ExtResource("25_dn63p")]([SubResource("Resource_o7eng"), SubResource("Resource_1kngg"), SubResource("Resource_3ddre")])
+events = Dictionary[int, ExtResource("1_00rty")]({
+2: ExtResource("2_yaw6k"),
+4: ExtResource("3_delr8"),
+6: ExtResource("4_0xfmw")
+})
+talk = Dictionary[String, ExtResource("69_403h7")]({
+"carillon": ExtResource("75_6yk46"),
+"claim": ExtResource("74_4kwo2"),
+"ending": ExtResource("77_x426j"),
+"intro": ExtResource("70_1osvk"),
+"library": ExtResource("72_2ghrq"),
+"sefa": ExtResource("71_6wiji"),
+"tidebell": ExtResource("76_r52rp"),
+"warden": ExtResource("73_fm6pq")
+})

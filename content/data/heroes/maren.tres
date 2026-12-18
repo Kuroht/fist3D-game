@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="HeroDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/hero_def.gd" id="1_o84rl"]
+
+[resource]
+script = ExtResource("1_o84rl")
+skill_ids = Array[String](["hew", "cast", "bulwark", "whirl"])
+skill_levels = Array[int]([1, 1, 2, 4])
+id = "maren"
+display_name = "Maren"
+role = "Wall guard"
+hp = 86.0
+hp_growth = 13.0
+sp = 16.0
+sp_growth = 2.0
+atk = 14.0
+atk_growth = 2.2
+mag = 6.0
+mag_growth = 0.8
+defense = 8.0
+defense_growth = 1.3
+speed = 7.0

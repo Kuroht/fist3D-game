@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SpeciesDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/species_def.gd" id="1_etpgd"]
+
+[resource]
+script = ExtResource("1_etpgd")
+evolved_name = "Elder Capling"
+cost = 25
+likes = "den"
+skill_ids = Array[String](["prick", "balm"])
+id = "capling"
+display_name = "Capling"
+role = "Healer"
+hp = 58.0
+hp_growth = 9.0
+sp = 22.0
+sp_growth = 3.0
+atk = 10.0
+atk_growth = 1.6
+mag = 12.0
+mag_growth = 2.0
+defense = 5.0
+defense_growth = 0.9
+speed = 8.0

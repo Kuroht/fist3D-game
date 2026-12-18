@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/skill_def.gd" id="1_dmtwb"]
+
+[resource]
+script = ExtResource("1_dmtwb")
+id = "f_hammer"
+display_name = "Hot hammer"
+damage_type = "fire"
+stat = "atk"
+power = 1.35

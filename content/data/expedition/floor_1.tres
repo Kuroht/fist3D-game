@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FloorDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/fight_def.gd" id="1_nnjam"]
+[ext_resource type="Script" path="res://content/defs/floor_def.gd" id="2_3ottn"]
+
+[sub_resource type="Resource" id="Resource_eqns0"]
+script = ExtResource("1_nnjam")
+foe_ids = Array[String](["drownling", "chimer"])
+
+[resource]
+script = ExtResource("2_3ottn")
+display_name = "Tidal steps"
+theme = "drowned"
+fights = Array[ExtResource("1_nnjam")]([SubResource("Resource_eqns0")])
+chest = Dictionary[String, int]({
+"tonics": 2
+})

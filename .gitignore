@@ -1,0 +1,8 @@
+# Godot's import cache. It is rebuilt from the project files.
+.godot/
+
+# Files made by the tools in tools/ (they can always be made again).
+tools/generated/
+screenshots/
+builds/
+node_modules/

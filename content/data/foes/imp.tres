@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FoeDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/foe_def.gd" id="1_e4i7e"]
+
+[resource]
+script = ExtResource("1_e4i7e")
+id = "imp"
+display_name = "Cinder imp"
+hp = 132
+atk = 38.0
+defense = 7.0
+speed = 9.0
+guard = 3
+weaknesses = Array[String](["frost", "blunt"])
+xp = 20
+coins = 12
+move_ids = Array[String](["f_slam", "f_hammer"])
+move_weights = Array[int]([2, 2])

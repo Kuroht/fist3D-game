@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/skill_def.gd" id="1_ubh6l"]
+
+[resource]
+script = ExtResource("1_ubh6l")
+id = "defend"
+display_name = "Defend"
+target = "self"
+guard = true
+no_flame = true
+info = "Halves damage until your next turn. Gives 2 flames instead of 1."

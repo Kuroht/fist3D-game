@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Conversation" format=3]
+
+[ext_resource type="Script" path="res://content/defs/talk_line.gd" id="1_vtbrw"]
+[ext_resource type="Script" path="res://content/defs/conversation.gd" id="2_ohb1i"]
+
+[sub_resource type="Resource" id="Resource_t3huv"]
+script = ExtResource("1_vtbrw")
+speaker = "maren"
+text = "That armour is empty. Why is it looking at us?"
+
+[sub_resource type="Resource" id="Resource_msrep"]
+script = ExtResource("1_vtbrw")
+speaker = "warden"
+text = "THE SEVENTH KEEPER IS GONE. THE DOOR IS SHUT. LEAVE THE LAMP."
+
+[sub_resource type="Resource" id="Resource_4cuyg"]
+script = ExtResource("1_vtbrw")
+speaker = "tobin"
+text = "I can't do that. It is my job to light it."
+
+[resource]
+script = ExtResource("2_ohb1i")
+id = "warden"
+lines = Array[ExtResource("1_vtbrw")]([SubResource("Resource_t3huv"), SubResource("Resource_msrep"), SubResource("Resource_4cuyg")])

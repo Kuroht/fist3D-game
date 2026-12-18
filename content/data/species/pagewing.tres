@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SpeciesDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/species_def.gd" id="1_p35xa"]
+
+[resource]
+script = ExtResource("1_p35xa")
+evolved_name = "Folio Moth"
+cost = 30
+likes = "school"
+skill_ids = Array[String](["papercut", "gospel"])
+id = "pagewing"
+display_name = "Pagewing"
+role = "Light mage"
+hp = 50.0
+hp_growth = 8.0
+sp = 22.0
+sp_growth = 3.0
+atk = 11.0
+atk_growth = 1.8
+mag = 13.0
+mag_growth = 2.1
+defense = 4.0
+defense_growth = 0.8
+speed = 13.0

@@ -1,0 +1,3770 @@
+[
+ {
+  "op": "start",
+  "forecast": {
+   "coins": 5,
+   "essence": 0,
+   "xp": 0,
+   "tonics": 0,
+   "forge": 0,
+   "danger": 0,
+   "comfort": 2,
+   "visitors": 5,
+   "floors": [
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "bored"
+  },
+  "state": {
+   "day": 1,
+   "coins": 150,
+   "essence": 145,
+   "tonics": 4,
+   "lv": 5,
+   "xp": 0,
+   "gear": 1,
+   "forge": 0,
+   "rank": 1,
+   "comfort": 0,
+   "ally": null,
+   "event": null,
+   "uses": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": -1
+    }
+   ]
+  }
+ },
+ {
+  "op": "uses",
+  "ok": [
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "state": {
+   "day": 1,
+   "coins": 150,
+   "essence": 145,
+   "tonics": 4,
+   "lv": 5,
+   "xp": 0,
+   "gear": 1,
+   "forge": 0,
+   "rank": 1,
+   "comfort": 0,
+   "ally": null,
+   "event": null,
+   "uses": [
+    "town",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": -1
+    }
+   ]
+  }
+ },
+ {
+  "op": "summon",
+  "ok": [
+   true,
+   true
+  ],
+  "costNext": 32,
+  "state": {
+   "day": 1,
+   "coins": 150,
+   "essence": 79,
+   "tonics": 4,
+   "lv": 5,
+   "xp": 0,
+   "gear": 1,
+   "forge": 0,
+   "rank": 1,
+   "comfort": 0,
+   "ally": null,
+   "event": null,
+   "uses": [
+    "town",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": -1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 1,
+     "grow": 0,
+     "at": -1
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 1,
+     "grow": 0,
+     "at": -1
+    }
+   ]
+  }
+ },
+ {
+  "op": "place",
+  "ok": [
+   true,
+   true,
+   true
+  ],
+  "state": {
+   "day": 1,
+   "coins": 150,
+   "essence": 79,
+   "tonics": 4,
+   "lv": 5,
+   "xp": 0,
+   "gear": 1,
+   "forge": 0,
+   "rank": 1,
+   "comfort": 0,
+   "ally": null,
+   "event": null,
+   "uses": [
+    "town",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 1,
+     "grow": 0,
+     "at": 3
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 1,
+     "grow": 0,
+     "at": 1
+    }
+   ]
+  }
+ },
+ {
+  "op": "rank",
+  "next": {
+   "need": 6,
+   "cost": 110,
+   "slots": 3,
+   "ok": false
+  },
+  "ok": false,
+  "state": {
+   "day": 1,
+   "coins": 150,
+   "essence": 79,
+   "tonics": 4,
+   "lv": 5,
+   "xp": 0,
+   "gear": 1,
+   "forge": 0,
+   "rank": 1,
+   "comfort": 0,
+   "ally": null,
+   "event": null,
+   "uses": [
+    "town",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 1,
+     "grow": 0,
+     "at": 3
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 1,
+     "grow": 0,
+     "at": 1
+    }
+   ]
+  }
+ },
+ {
+  "op": "day",
+  "forecast": {
+   "coins": 29,
+   "essence": 31,
+   "xp": 14,
+   "tonics": 0,
+   "forge": 7,
+   "danger": 4,
+   "comfort": 5,
+   "visitors": 11,
+   "floors": [
+    {
+     "coins": 18,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 31,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 14,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 7
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "keen"
+  },
+  "report": {
+   "coins": 29,
+   "essence": 31,
+   "xp": 14,
+   "tonics": 0,
+   "forge": 7,
+   "danger": 4,
+   "comfort": 5,
+   "visitors": 11,
+   "floors": [
+    {
+     "coins": 18,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 31,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 14,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 7
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "keen",
+   "news": []
+  },
+  "state": {
+   "day": 2,
+   "coins": 179,
+   "essence": 110,
+   "tonics": 4,
+   "lv": 5,
+   "xp": 14,
+   "gear": 1,
+   "forge": 7,
+   "rank": 1,
+   "comfort": 0,
+   "ally": null,
+   "event": 2,
+   "uses": [
+    "town",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 1,
+     "grow": 2,
+     "at": 3
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 1,
+     "grow": 2,
+     "at": 1
+    }
+   ]
+  }
+ },
+ {
+  "op": "answer",
+  "pick": "a",
+  "result": {
+   "say": "She tells everyone. Comfort rises for good.",
+   "ups": 0
+  },
+  "state": {
+   "day": 2,
+   "coins": 179,
+   "essence": 110,
+   "tonics": 4,
+   "lv": 5,
+   "xp": 14,
+   "gear": 1,
+   "forge": 7,
+   "rank": 1,
+   "comfort": 2,
+   "ally": null,
+   "event": null,
+   "uses": [
+    "town",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 1,
+     "grow": 2,
+     "at": 3
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 1,
+     "grow": 2,
+     "at": 1
+    }
+   ]
+  }
+ },
+ {
+  "op": "rank",
+  "next": {
+   "need": 6,
+   "cost": 110,
+   "slots": 3,
+   "ok": false
+  },
+  "ok": false,
+  "state": {
+   "day": 2,
+   "coins": 179,
+   "essence": 110,
+   "tonics": 4,
+   "lv": 5,
+   "xp": 14,
+   "gear": 1,
+   "forge": 7,
+   "rank": 1,
+   "comfort": 2,
+   "ally": null,
+   "event": null,
+   "uses": [
+    "town",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 1,
+     "grow": 2,
+     "at": 3
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 1,
+     "grow": 2,
+     "at": 1
+    }
+   ]
+  }
+ },
+ {
+  "op": "day",
+  "forecast": {
+   "coins": 29,
+   "essence": 31,
+   "xp": 14,
+   "tonics": 0,
+   "forge": 7,
+   "danger": 4,
+   "comfort": 7,
+   "visitors": 11,
+   "floors": [
+    {
+     "coins": 18,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 31,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 14,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 7
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "keen"
+  },
+  "report": {
+   "coins": 29,
+   "essence": 31,
+   "xp": 14,
+   "tonics": 0,
+   "forge": 7,
+   "danger": 4,
+   "comfort": 7,
+   "visitors": 11,
+   "floors": [
+    {
+     "coins": 18,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 31,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 14,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 7
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "keen",
+   "news": [
+    {
+     "t": "gear",
+     "n": 2
+    }
+   ]
+  },
+  "state": {
+   "day": 3,
+   "coins": 208,
+   "essence": 141,
+   "tonics": 4,
+   "lv": 5,
+   "xp": 28,
+   "gear": 2,
+   "forge": 1,
+   "rank": 1,
+   "comfort": 2,
+   "ally": null,
+   "event": null,
+   "uses": [
+    "town",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 1,
+     "grow": 4,
+     "at": 3
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 1,
+     "grow": 4,
+     "at": 1
+    }
+   ]
+  }
+ },
+ {
+  "op": "rank",
+  "next": {
+   "need": 6,
+   "cost": 110,
+   "slots": 3,
+   "ok": false
+  },
+  "ok": false,
+  "state": {
+   "day": 3,
+   "coins": 208,
+   "essence": 99,
+   "tonics": 4,
+   "lv": 5,
+   "xp": 28,
+   "gear": 2,
+   "forge": 1,
+   "rank": 1,
+   "comfort": 2,
+   "ally": null,
+   "event": null,
+   "uses": [
+    "town",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 1,
+     "grow": 4,
+     "at": 3
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 1,
+     "grow": 4,
+     "at": 1
+    },
+    {
+     "id": 4,
+     "sp": "pagewing",
+     "tier": 1,
+     "grow": 0,
+     "at": 3
+    }
+   ]
+  }
+ },
+ {
+  "op": "day",
+  "forecast": {
+   "coins": 34,
+   "essence": 36,
+   "xp": 14,
+   "tonics": 0,
+   "forge": 11,
+   "danger": 5,
+   "comfort": 7,
+   "visitors": 13,
+   "floors": [
+    {
+     "coins": 21,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 36,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 14,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 11
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "keen"
+  },
+  "report": {
+   "coins": 29,
+   "essence": 31,
+   "xp": 14,
+   "tonics": 0,
+   "forge": 9,
+   "danger": 4,
+   "comfort": 7,
+   "visitors": 11,
+   "floors": [
+    {
+     "coins": 18,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 31,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 14,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 9
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "keen",
+   "news": [
+    {
+     "t": "evolve",
+     "sp": "imp"
+    },
+    {
+     "t": "evolve",
+     "sp": "capling"
+    }
+   ]
+  },
+  "state": {
+   "day": 4,
+   "coins": 237,
+   "essence": 130,
+   "tonics": 4,
+   "lv": 5,
+   "xp": 42,
+   "gear": 2,
+   "forge": 10,
+   "rank": 1,
+   "comfort": 2,
+   "ally": null,
+   "event": 4,
+   "uses": [
+    "town",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 2,
+     "grow": 6,
+     "at": 3
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 2,
+     "grow": 6,
+     "at": 1
+    },
+    {
+     "id": 4,
+     "sp": "pagewing",
+     "tier": 1,
+     "grow": 1,
+     "at": 3
+    }
+   ]
+  }
+ },
+ {
+  "op": "answer",
+  "pick": "a",
+  "result": {
+   "say": "\"Eighth keeper. The other towers were not built to be climbed. They were built to hold the bell down.\" The party learns a lot from her.",
+   "ups": 0
+  },
+  "state": {
+   "day": 4,
+   "coins": 207,
+   "essence": 130,
+   "tonics": 4,
+   "lv": 5,
+   "xp": 87,
+   "gear": 2,
+   "forge": 10,
+   "rank": 1,
+   "comfort": 2,
+   "ally": null,
+   "event": null,
+   "uses": [
+    "town",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 2,
+     "grow": 6,
+     "at": 3
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 2,
+     "grow": 6,
+     "at": 1
+    },
+    {
+     "id": 4,
+     "sp": "pagewing",
+     "tier": 1,
+     "grow": 1,
+     "at": 3
+    }
+   ]
+  }
+ },
+ {
+  "op": "rank",
+  "next": {
+   "need": 6,
+   "cost": 110,
+   "slots": 3,
+   "ok": false
+  },
+  "ok": false,
+  "state": {
+   "day": 4,
+   "coins": 207,
+   "essence": 130,
+   "tonics": 4,
+   "lv": 5,
+   "xp": 87,
+   "gear": 2,
+   "forge": 10,
+   "rank": 1,
+   "comfort": 2,
+   "ally": null,
+   "event": null,
+   "uses": [
+    "town",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 2,
+     "grow": 6,
+     "at": 3
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 2,
+     "grow": 6,
+     "at": 1
+    },
+    {
+     "id": 4,
+     "sp": "pagewing",
+     "tier": 1,
+     "grow": 1,
+     "at": 3
+    }
+   ]
+  }
+ },
+ {
+  "op": "day",
+  "forecast": {
+   "coins": 34,
+   "essence": 36,
+   "xp": 14,
+   "tonics": 0,
+   "forge": 11,
+   "danger": 5,
+   "comfort": 7,
+   "visitors": 13,
+   "floors": [
+    {
+     "coins": 21,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 36,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 14,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 11
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "keen"
+  },
+  "report": {
+   "coins": 34,
+   "essence": 36,
+   "xp": 14,
+   "tonics": 0,
+   "forge": 11,
+   "danger": 5,
+   "comfort": 7,
+   "visitors": 13,
+   "floors": [
+    {
+     "coins": 21,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 36,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 14,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 11
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "keen",
+   "news": [
+    {
+     "t": "level",
+     "n": 6
+    },
+    {
+     "t": "gear",
+     "n": 3
+    }
+   ]
+  },
+  "state": {
+   "day": 5,
+   "coins": 241,
+   "essence": 166,
+   "tonics": 4,
+   "lv": 6,
+   "xp": 3,
+   "gear": 3,
+   "forge": 3,
+   "rank": 1,
+   "comfort": 2,
+   "ally": null,
+   "event": null,
+   "uses": [
+    "town",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 2,
+     "grow": 6,
+     "at": 3
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 2,
+     "grow": 6,
+     "at": 1
+    },
+    {
+     "id": 4,
+     "sp": "pagewing",
+     "tier": 1,
+     "grow": 2,
+     "at": 3
+    }
+   ]
+  }
+ },
+ {
+  "op": "swap",
+  "ok": true,
+  "state": {
+   "day": 5,
+   "coins": 221,
+   "essence": 166,
+   "tonics": 4,
+   "lv": 6,
+   "xp": 3,
+   "gear": 3,
+   "forge": 3,
+   "rank": 1,
+   "comfort": 2,
+   "ally": null,
+   "event": null,
+   "uses": [
+    "garden",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 2,
+     "grow": 6,
+     "at": 3
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 2,
+     "grow": 6,
+     "at": 1
+    },
+    {
+     "id": 4,
+     "sp": "pagewing",
+     "tier": 1,
+     "grow": 2,
+     "at": 3
+    }
+   ]
+  }
+ },
+ {
+  "op": "rank",
+  "next": {
+   "need": 6,
+   "cost": 110,
+   "slots": 3,
+   "ok": true
+  },
+  "ok": true,
+  "state": {
+   "day": 5,
+   "coins": 111,
+   "essence": 166,
+   "tonics": 4,
+   "lv": 6,
+   "xp": 3,
+   "gear": 3,
+   "forge": 3,
+   "rank": 2,
+   "comfort": 2,
+   "ally": null,
+   "event": null,
+   "uses": [
+    "garden",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 2,
+     "grow": 6,
+     "at": 3
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 2,
+     "grow": 6,
+     "at": 1
+    },
+    {
+     "id": 4,
+     "sp": "pagewing",
+     "tier": 1,
+     "grow": 2,
+     "at": 3
+    }
+   ]
+  }
+ },
+ {
+  "op": "day",
+  "forecast": {
+   "coins": 15,
+   "essence": 38,
+   "xp": 14,
+   "tonics": 1,
+   "forge": 11,
+   "danger": 5,
+   "comfort": 6,
+   "visitors": 15,
+   "floors": [
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 1,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 38,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 14,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 11
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "keen"
+  },
+  "report": {
+   "coins": 15,
+   "essence": 38,
+   "xp": 14,
+   "tonics": 1,
+   "forge": 11,
+   "danger": 5,
+   "comfort": 6,
+   "visitors": 15,
+   "floors": [
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 1,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 38,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 14,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 11
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "keen",
+   "news": []
+  },
+  "state": {
+   "day": 6,
+   "coins": 126,
+   "essence": 204,
+   "tonics": 5,
+   "lv": 6,
+   "xp": 17,
+   "gear": 3,
+   "forge": 14,
+   "rank": 2,
+   "comfort": 2,
+   "ally": null,
+   "event": 6,
+   "uses": [
+    "garden",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 2,
+     "grow": 6,
+     "at": 3
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 2,
+     "grow": 6,
+     "at": 1
+    },
+    {
+     "id": 4,
+     "sp": "pagewing",
+     "tier": 1,
+     "grow": 3,
+     "at": 3
+    }
+   ]
+  }
+ },
+ {
+  "op": "answer",
+  "pick": "a",
+  "result": {
+   "say": "Everyone is bruised and happy.",
+   "ups": 0
+  },
+  "state": {
+   "day": 6,
+   "coins": 126,
+   "essence": 204,
+   "tonics": 5,
+   "lv": 6,
+   "xp": 77,
+   "gear": 3,
+   "forge": 14,
+   "rank": 2,
+   "comfort": 2,
+   "ally": null,
+   "event": null,
+   "uses": [
+    "garden",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 2,
+     "grow": 6,
+     "at": 3
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 2,
+     "grow": 6,
+     "at": 1
+    },
+    {
+     "id": 4,
+     "sp": "pagewing",
+     "tier": 1,
+     "grow": 3,
+     "at": 3
+    }
+   ]
+  }
+ },
+ {
+  "op": "rank",
+  "next": {
+   "need": 8,
+   "cost": 260,
+   "slots": 4,
+   "ok": false
+  },
+  "ok": false,
+  "state": {
+   "day": 6,
+   "coins": 126,
+   "essence": 166,
+   "tonics": 5,
+   "lv": 6,
+   "xp": 77,
+   "gear": 3,
+   "forge": 14,
+   "rank": 2,
+   "comfort": 2,
+   "ally": null,
+   "event": null,
+   "uses": [
+    "garden",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 2,
+     "grow": 6,
+     "at": 3
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 2,
+     "grow": 6,
+     "at": 1
+    },
+    {
+     "id": 4,
+     "sp": "pagewing",
+     "tier": 1,
+     "grow": 3,
+     "at": 3
+    },
+    {
+     "id": 5,
+     "sp": "gloop",
+     "tier": 1,
+     "grow": 0,
+     "at": 2
+    }
+   ]
+  }
+ },
+ {
+  "op": "day",
+  "forecast": {
+   "coins": 15,
+   "essence": 38,
+   "xp": 21,
+   "tonics": 1,
+   "forge": 11,
+   "danger": 5,
+   "comfort": 6,
+   "visitors": 15,
+   "floors": [
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 1,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 38,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 21,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 11
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "keen"
+  },
+  "report": {
+   "coins": 15,
+   "essence": 38,
+   "xp": 21,
+   "tonics": 1,
+   "forge": 11,
+   "danger": 5,
+   "comfort": 6,
+   "visitors": 15,
+   "floors": [
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 1,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 38,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 21,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 11
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "keen",
+   "news": [
+    {
+     "t": "gear",
+     "n": 4
+    }
+   ]
+  },
+  "state": {
+   "day": 7,
+   "coins": 141,
+   "essence": 204,
+   "tonics": 6,
+   "lv": 6,
+   "xp": 98,
+   "gear": 4,
+   "forge": 2,
+   "rank": 2,
+   "comfort": 2,
+   "ally": null,
+   "event": null,
+   "uses": [
+    "garden",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 2,
+     "grow": 6,
+     "at": 3
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 2,
+     "grow": 6,
+     "at": 1
+    },
+    {
+     "id": 4,
+     "sp": "pagewing",
+     "tier": 1,
+     "grow": 4,
+     "at": 3
+    },
+    {
+     "id": 5,
+     "sp": "gloop",
+     "tier": 1,
+     "grow": 1,
+     "at": 2
+    }
+   ]
+  }
+ },
+ {
+  "op": "party",
+  "ok": [
+   false,
+   true
+  ],
+  "state": {
+   "day": 7,
+   "coins": 141,
+   "essence": 204,
+   "tonics": 6,
+   "lv": 6,
+   "xp": 98,
+   "gear": 4,
+   "forge": 2,
+   "rank": 2,
+   "comfort": 2,
+   "ally": 2,
+   "event": null,
+   "uses": [
+    "garden",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 2,
+     "grow": 6,
+     "at": -1
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 2,
+     "grow": 6,
+     "at": 1
+    },
+    {
+     "id": 4,
+     "sp": "pagewing",
+     "tier": 1,
+     "grow": 4,
+     "at": 3
+    },
+    {
+     "id": 5,
+     "sp": "gloop",
+     "tier": 1,
+     "grow": 1,
+     "at": 2
+    }
+   ]
+  }
+ },
+ {
+  "op": "rank",
+  "next": {
+   "need": 8,
+   "cost": 260,
+   "slots": 4,
+   "ok": false
+  },
+  "ok": false,
+  "state": {
+   "day": 7,
+   "coins": 141,
+   "essence": 204,
+   "tonics": 6,
+   "lv": 6,
+   "xp": 98,
+   "gear": 4,
+   "forge": 2,
+   "rank": 2,
+   "comfort": 2,
+   "ally": 2,
+   "event": null,
+   "uses": [
+    "garden",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 2,
+     "grow": 6,
+     "at": -1
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 2,
+     "grow": 6,
+     "at": 1
+    },
+    {
+     "id": 4,
+     "sp": "pagewing",
+     "tier": 1,
+     "grow": 4,
+     "at": 3
+    },
+    {
+     "id": 5,
+     "sp": "gloop",
+     "tier": 1,
+     "grow": 1,
+     "at": 2
+    }
+   ]
+  }
+ },
+ {
+  "op": "day",
+  "forecast": {
+   "coins": 15,
+   "essence": 38,
+   "xp": 21,
+   "tonics": 1,
+   "forge": 5,
+   "danger": 5,
+   "comfort": 6,
+   "visitors": 15,
+   "floors": [
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 1,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 38,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 21,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 5
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "keen"
+  },
+  "report": {
+   "coins": 15,
+   "essence": 38,
+   "xp": 21,
+   "tonics": 1,
+   "forge": 5,
+   "danger": 5,
+   "comfort": 6,
+   "visitors": 15,
+   "floors": [
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 1,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 38,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 21,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 5
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "keen",
+   "news": [
+    {
+     "t": "level",
+     "n": 7
+    }
+   ]
+  },
+  "state": {
+   "day": 8,
+   "coins": 156,
+   "essence": 242,
+   "tonics": 7,
+   "lv": 7,
+   "xp": 5,
+   "gear": 4,
+   "forge": 7,
+   "rank": 2,
+   "comfort": 2,
+   "ally": 2,
+   "event": null,
+   "uses": [
+    "garden",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 2,
+     "grow": 6,
+     "at": -1
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 2,
+     "grow": 6,
+     "at": 1
+    },
+    {
+     "id": 4,
+     "sp": "pagewing",
+     "tier": 1,
+     "grow": 5,
+     "at": 3
+    },
+    {
+     "id": 5,
+     "sp": "gloop",
+     "tier": 1,
+     "grow": 2,
+     "at": 2
+    }
+   ]
+  }
+ },
+ {
+  "op": "rank",
+  "next": {
+   "need": 8,
+   "cost": 260,
+   "slots": 4,
+   "ok": false
+  },
+  "ok": false,
+  "state": {
+   "day": 8,
+   "coins": 156,
+   "essence": 242,
+   "tonics": 7,
+   "lv": 7,
+   "xp": 5,
+   "gear": 4,
+   "forge": 7,
+   "rank": 2,
+   "comfort": 2,
+   "ally": 2,
+   "event": null,
+   "uses": [
+    "garden",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 2,
+     "grow": 6,
+     "at": -1
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 2,
+     "grow": 6,
+     "at": 1
+    },
+    {
+     "id": 4,
+     "sp": "pagewing",
+     "tier": 1,
+     "grow": 5,
+     "at": 3
+    },
+    {
+     "id": 5,
+     "sp": "gloop",
+     "tier": 1,
+     "grow": 2,
+     "at": 2
+    }
+   ]
+  }
+ },
+ {
+  "op": "day",
+  "forecast": {
+   "coins": 15,
+   "essence": 38,
+   "xp": 21,
+   "tonics": 1,
+   "forge": 7,
+   "danger": 5,
+   "comfort": 6,
+   "visitors": 15,
+   "floors": [
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 1,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 38,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 21,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 7
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "keen"
+  },
+  "report": {
+   "coins": 15,
+   "essence": 38,
+   "xp": 21,
+   "tonics": 1,
+   "forge": 5,
+   "danger": 5,
+   "comfort": 6,
+   "visitors": 15,
+   "floors": [
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 1,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 38,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 21,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 5
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "keen",
+   "news": [
+    {
+     "t": "evolve",
+     "sp": "pagewing"
+    }
+   ]
+  },
+  "state": {
+   "day": 9,
+   "coins": 171,
+   "essence": 280,
+   "tonics": 8,
+   "lv": 7,
+   "xp": 26,
+   "gear": 4,
+   "forge": 12,
+   "rank": 2,
+   "comfort": 2,
+   "ally": 2,
+   "event": null,
+   "uses": [
+    "garden",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 2,
+     "grow": 6,
+     "at": -1
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 2,
+     "grow": 6,
+     "at": 1
+    },
+    {
+     "id": 4,
+     "sp": "pagewing",
+     "tier": 2,
+     "grow": 6,
+     "at": 3
+    },
+    {
+     "id": 5,
+     "sp": "gloop",
+     "tier": 1,
+     "grow": 3,
+     "at": 2
+    }
+   ]
+  }
+ },
+ {
+  "op": "rank",
+  "next": {
+   "need": 8,
+   "cost": 260,
+   "slots": 4,
+   "ok": false
+  },
+  "ok": false,
+  "state": {
+   "day": 9,
+   "coins": 171,
+   "essence": 226,
+   "tonics": 8,
+   "lv": 7,
+   "xp": 26,
+   "gear": 4,
+   "forge": 12,
+   "rank": 2,
+   "comfort": 2,
+   "ally": 2,
+   "event": null,
+   "uses": [
+    "garden",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 2,
+     "grow": 6,
+     "at": -1
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 2,
+     "grow": 6,
+     "at": 1
+    },
+    {
+     "id": 4,
+     "sp": "pagewing",
+     "tier": 2,
+     "grow": 6,
+     "at": 3
+    },
+    {
+     "id": 5,
+     "sp": "gloop",
+     "tier": 1,
+     "grow": 3,
+     "at": 2
+    },
+    {
+     "id": 6,
+     "sp": "pagewing",
+     "tier": 1,
+     "grow": 0,
+     "at": 1
+    }
+   ]
+  }
+ },
+ {
+  "op": "day",
+  "forecast": {
+   "coins": 17,
+   "essence": 43,
+   "xp": 21,
+   "tonics": 1,
+   "forge": 7,
+   "danger": 6,
+   "comfort": 6,
+   "visitors": 17,
+   "floors": [
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 1,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 43,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 21,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 7
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "keen"
+  },
+  "report": {
+   "coins": 17,
+   "essence": 43,
+   "xp": 21,
+   "tonics": 1,
+   "forge": 7,
+   "danger": 6,
+   "comfort": 6,
+   "visitors": 17,
+   "floors": [
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 1,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 43,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 21,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 7
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "keen",
+   "news": []
+  },
+  "state": {
+   "day": 10,
+   "coins": 188,
+   "essence": 269,
+   "tonics": 9,
+   "lv": 7,
+   "xp": 47,
+   "gear": 4,
+   "forge": 19,
+   "rank": 2,
+   "comfort": 2,
+   "ally": 2,
+   "event": null,
+   "uses": [
+    "garden",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 2,
+     "grow": 6,
+     "at": -1
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 2,
+     "grow": 6,
+     "at": 1
+    },
+    {
+     "id": 4,
+     "sp": "pagewing",
+     "tier": 2,
+     "grow": 6,
+     "at": 3
+    },
+    {
+     "id": 5,
+     "sp": "gloop",
+     "tier": 1,
+     "grow": 4,
+     "at": 2
+    },
+    {
+     "id": 6,
+     "sp": "pagewing",
+     "tier": 1,
+     "grow": 1,
+     "at": 1
+    }
+   ]
+  }
+ },
+ {
+  "op": "rank",
+  "next": {
+   "need": 8,
+   "cost": 260,
+   "slots": 4,
+   "ok": false
+  },
+  "ok": false,
+  "state": {
+   "day": 10,
+   "coins": 188,
+   "essence": 269,
+   "tonics": 9,
+   "lv": 7,
+   "xp": 47,
+   "gear": 4,
+   "forge": 19,
+   "rank": 2,
+   "comfort": 2,
+   "ally": 2,
+   "event": null,
+   "uses": [
+    "garden",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 2,
+     "grow": 6,
+     "at": -1
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 2,
+     "grow": 6,
+     "at": 1
+    },
+    {
+     "id": 4,
+     "sp": "pagewing",
+     "tier": 2,
+     "grow": 6,
+     "at": 3
+    },
+    {
+     "id": 5,
+     "sp": "gloop",
+     "tier": 1,
+     "grow": 4,
+     "at": 2
+    },
+    {
+     "id": 6,
+     "sp": "pagewing",
+     "tier": 1,
+     "grow": 1,
+     "at": 1
+    }
+   ]
+  }
+ },
+ {
+  "op": "day",
+  "forecast": {
+   "coins": 17,
+   "essence": 43,
+   "xp": 21,
+   "tonics": 1,
+   "forge": 7,
+   "danger": 6,
+   "comfort": 6,
+   "visitors": 17,
+   "floors": [
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 1,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 43,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 21,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 7
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "keen"
+  },
+  "report": {
+   "coins": 17,
+   "essence": 43,
+   "xp": 21,
+   "tonics": 1,
+   "forge": 7,
+   "danger": 6,
+   "comfort": 6,
+   "visitors": 17,
+   "floors": [
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 1,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 43,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 21,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 7
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "keen",
+   "news": []
+  },
+  "state": {
+   "day": 11,
+   "coins": 205,
+   "essence": 312,
+   "tonics": 9,
+   "lv": 7,
+   "xp": 68,
+   "gear": 4,
+   "forge": 26,
+   "rank": 2,
+   "comfort": 2,
+   "ally": 2,
+   "event": null,
+   "uses": [
+    "garden",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 2,
+     "grow": 6,
+     "at": -1
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 2,
+     "grow": 6,
+     "at": 1
+    },
+    {
+     "id": 4,
+     "sp": "pagewing",
+     "tier": 2,
+     "grow": 6,
+     "at": 3
+    },
+    {
+     "id": 5,
+     "sp": "gloop",
+     "tier": 1,
+     "grow": 5,
+     "at": 2
+    },
+    {
+     "id": 6,
+     "sp": "pagewing",
+     "tier": 1,
+     "grow": 2,
+     "at": 1
+    }
+   ]
+  }
+ },
+ {
+  "op": "rank",
+  "next": {
+   "need": 8,
+   "cost": 260,
+   "slots": 4,
+   "ok": false
+  },
+  "ok": false,
+  "state": {
+   "day": 11,
+   "coins": 205,
+   "essence": 312,
+   "tonics": 9,
+   "lv": 7,
+   "xp": 68,
+   "gear": 4,
+   "forge": 26,
+   "rank": 2,
+   "comfort": 2,
+   "ally": 2,
+   "event": null,
+   "uses": [
+    "garden",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 2,
+     "grow": 6,
+     "at": -1
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 2,
+     "grow": 6,
+     "at": 1
+    },
+    {
+     "id": 4,
+     "sp": "pagewing",
+     "tier": 2,
+     "grow": 6,
+     "at": 3
+    },
+    {
+     "id": 5,
+     "sp": "gloop",
+     "tier": 1,
+     "grow": 5,
+     "at": 2
+    },
+    {
+     "id": 6,
+     "sp": "pagewing",
+     "tier": 1,
+     "grow": 2,
+     "at": 1
+    }
+   ]
+  }
+ },
+ {
+  "op": "day",
+  "forecast": {
+   "coins": 17,
+   "essence": 43,
+   "xp": 29,
+   "tonics": 1,
+   "forge": 7,
+   "danger": 6,
+   "comfort": 6,
+   "visitors": 17,
+   "floors": [
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 1,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 43,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 29,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 7
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "keen"
+  },
+  "report": {
+   "coins": 17,
+   "essence": 43,
+   "xp": 21,
+   "tonics": 1,
+   "forge": 7,
+   "danger": 6,
+   "comfort": 6,
+   "visitors": 17,
+   "floors": [
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 1,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 43,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 21,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 7
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "keen",
+   "news": [
+    {
+     "t": "evolve",
+     "sp": "gloop"
+    },
+    {
+     "t": "gear",
+     "n": 5
+    }
+   ]
+  },
+  "state": {
+   "day": 12,
+   "coins": 222,
+   "essence": 355,
+   "tonics": 9,
+   "lv": 7,
+   "xp": 89,
+   "gear": 5,
+   "forge": 5,
+   "rank": 2,
+   "comfort": 2,
+   "ally": 2,
+   "event": null,
+   "uses": [
+    "garden",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 2,
+     "grow": 6,
+     "at": -1
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 2,
+     "grow": 6,
+     "at": 1
+    },
+    {
+     "id": 4,
+     "sp": "pagewing",
+     "tier": 2,
+     "grow": 6,
+     "at": 3
+    },
+    {
+     "id": 5,
+     "sp": "gloop",
+     "tier": 2,
+     "grow": 6,
+     "at": 2
+    },
+    {
+     "id": 6,
+     "sp": "pagewing",
+     "tier": 1,
+     "grow": 3,
+     "at": 1
+    }
+   ]
+  }
+ },
+ {
+  "op": "rank",
+  "next": {
+   "need": 8,
+   "cost": 260,
+   "slots": 4,
+   "ok": false
+  },
+  "ok": false,
+  "state": {
+   "day": 12,
+   "coins": 222,
+   "essence": 305,
+   "tonics": 9,
+   "lv": 7,
+   "xp": 89,
+   "gear": 5,
+   "forge": 5,
+   "rank": 2,
+   "comfort": 2,
+   "ally": 2,
+   "event": null,
+   "uses": [
+    "garden",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 2,
+     "grow": 6,
+     "at": -1
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 2,
+     "grow": 6,
+     "at": 1
+    },
+    {
+     "id": 4,
+     "sp": "pagewing",
+     "tier": 2,
+     "grow": 6,
+     "at": 3
+    },
+    {
+     "id": 5,
+     "sp": "gloop",
+     "tier": 2,
+     "grow": 6,
+     "at": 2
+    },
+    {
+     "id": 6,
+     "sp": "pagewing",
+     "tier": 1,
+     "grow": 3,
+     "at": 1
+    },
+    {
+     "id": 7,
+     "sp": "gloop",
+     "tier": 1,
+     "grow": 0,
+     "at": 0
+    }
+   ]
+  }
+ },
+ {
+  "op": "day",
+  "forecast": {
+   "coins": 17,
+   "essence": 43,
+   "xp": 29,
+   "tonics": 2,
+   "forge": 7,
+   "danger": 6,
+   "comfort": 6,
+   "visitors": 17,
+   "floors": [
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 2,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 43,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 29,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 7
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "keen"
+  },
+  "report": {
+   "coins": 17,
+   "essence": 43,
+   "xp": 29,
+   "tonics": 2,
+   "forge": 7,
+   "danger": 6,
+   "comfort": 6,
+   "visitors": 17,
+   "floors": [
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 2,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 43,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 29,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 7
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "keen",
+   "news": []
+  },
+  "state": {
+   "day": 13,
+   "coins": 239,
+   "essence": 348,
+   "tonics": 9,
+   "lv": 7,
+   "xp": 118,
+   "gear": 5,
+   "forge": 12,
+   "rank": 2,
+   "comfort": 2,
+   "ally": 2,
+   "event": null,
+   "uses": [
+    "garden",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 2,
+     "grow": 6,
+     "at": -1
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 2,
+     "grow": 6,
+     "at": 1
+    },
+    {
+     "id": 4,
+     "sp": "pagewing",
+     "tier": 2,
+     "grow": 6,
+     "at": 3
+    },
+    {
+     "id": 5,
+     "sp": "gloop",
+     "tier": 2,
+     "grow": 6,
+     "at": 2
+    },
+    {
+     "id": 6,
+     "sp": "pagewing",
+     "tier": 1,
+     "grow": 4,
+     "at": 1
+    },
+    {
+     "id": 7,
+     "sp": "gloop",
+     "tier": 1,
+     "grow": 2,
+     "at": 0
+    }
+   ]
+  }
+ },
+ {
+  "op": "rank",
+  "next": {
+   "need": 8,
+   "cost": 260,
+   "slots": 4,
+   "ok": false
+  },
+  "ok": false,
+  "state": {
+   "day": 13,
+   "coins": 239,
+   "essence": 348,
+   "tonics": 9,
+   "lv": 7,
+   "xp": 118,
+   "gear": 5,
+   "forge": 12,
+   "rank": 2,
+   "comfort": 2,
+   "ally": 2,
+   "event": null,
+   "uses": [
+    "garden",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 2,
+     "grow": 6,
+     "at": -1
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 2,
+     "grow": 6,
+     "at": 1
+    },
+    {
+     "id": 4,
+     "sp": "pagewing",
+     "tier": 2,
+     "grow": 6,
+     "at": 3
+    },
+    {
+     "id": 5,
+     "sp": "gloop",
+     "tier": 2,
+     "grow": 6,
+     "at": 2
+    },
+    {
+     "id": 6,
+     "sp": "pagewing",
+     "tier": 1,
+     "grow": 4,
+     "at": 1
+    },
+    {
+     "id": 7,
+     "sp": "gloop",
+     "tier": 1,
+     "grow": 2,
+     "at": 0
+    }
+   ]
+  }
+ },
+ {
+  "op": "day",
+  "forecast": {
+   "coins": 17,
+   "essence": 43,
+   "xp": 29,
+   "tonics": 2,
+   "forge": 7,
+   "danger": 6,
+   "comfort": 6,
+   "visitors": 17,
+   "floors": [
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 2,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 43,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 29,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 7
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "keen"
+  },
+  "report": {
+   "coins": 17,
+   "essence": 43,
+   "xp": 29,
+   "tonics": 2,
+   "forge": 7,
+   "danger": 6,
+   "comfort": 6,
+   "visitors": 17,
+   "floors": [
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 2,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 43,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 29,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 7
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "keen",
+   "news": [
+    {
+     "t": "level",
+     "n": 8
+    }
+   ]
+  },
+  "state": {
+   "day": 14,
+   "coins": 256,
+   "essence": 391,
+   "tonics": 9,
+   "lv": 8,
+   "xp": 17,
+   "gear": 5,
+   "forge": 19,
+   "rank": 2,
+   "comfort": 2,
+   "ally": 2,
+   "event": null,
+   "uses": [
+    "garden",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 2,
+     "grow": 6,
+     "at": -1
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 2,
+     "grow": 6,
+     "at": 1
+    },
+    {
+     "id": 4,
+     "sp": "pagewing",
+     "tier": 2,
+     "grow": 6,
+     "at": 3
+    },
+    {
+     "id": 5,
+     "sp": "gloop",
+     "tier": 2,
+     "grow": 6,
+     "at": 2
+    },
+    {
+     "id": 6,
+     "sp": "pagewing",
+     "tier": 1,
+     "grow": 5,
+     "at": 1
+    },
+    {
+     "id": 7,
+     "sp": "gloop",
+     "tier": 1,
+     "grow": 4,
+     "at": 0
+    }
+   ]
+  }
+ },
+ {
+  "op": "rank",
+  "next": {
+   "need": 8,
+   "cost": 260,
+   "slots": 4,
+   "ok": false
+  },
+  "ok": false,
+  "state": {
+   "day": 14,
+   "coins": 256,
+   "essence": 391,
+   "tonics": 9,
+   "lv": 8,
+   "xp": 17,
+   "gear": 5,
+   "forge": 19,
+   "rank": 2,
+   "comfort": 2,
+   "ally": 2,
+   "event": null,
+   "uses": [
+    "garden",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 2,
+     "grow": 6,
+     "at": -1
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 2,
+     "grow": 6,
+     "at": 1
+    },
+    {
+     "id": 4,
+     "sp": "pagewing",
+     "tier": 2,
+     "grow": 6,
+     "at": 3
+    },
+    {
+     "id": 5,
+     "sp": "gloop",
+     "tier": 2,
+     "grow": 6,
+     "at": 2
+    },
+    {
+     "id": 6,
+     "sp": "pagewing",
+     "tier": 1,
+     "grow": 5,
+     "at": 1
+    },
+    {
+     "id": 7,
+     "sp": "gloop",
+     "tier": 1,
+     "grow": 4,
+     "at": 0
+    }
+   ]
+  }
+ },
+ {
+  "op": "day",
+  "forecast": {
+   "coins": 15,
+   "essence": 44,
+   "xp": 29,
+   "tonics": 2,
+   "forge": 7,
+   "danger": 7,
+   "comfort": 6,
+   "visitors": 15,
+   "floors": [
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 2,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 44,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 29,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 7
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "scared"
+  },
+  "report": {
+   "coins": 17,
+   "essence": 43,
+   "xp": 29,
+   "tonics": 2,
+   "forge": 7,
+   "danger": 6,
+   "comfort": 6,
+   "visitors": 17,
+   "floors": [
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 2,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 43,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 29,
+     "tonics": 0,
+     "forge": 0
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 7
+    },
+    {
+     "coins": 0,
+     "essence": 0,
+     "xp": 0,
+     "tonics": 0,
+     "forge": 0
+    }
+   ],
+   "mood": "keen",
+   "news": [
+    {
+     "t": "evolve",
+     "sp": "pagewing"
+    },
+    {
+     "t": "evolve",
+     "sp": "gloop"
+    }
+   ]
+  },
+  "state": {
+   "day": 15,
+   "coins": 273,
+   "essence": 434,
+   "tonics": 9,
+   "lv": 8,
+   "xp": 46,
+   "gear": 5,
+   "forge": 26,
+   "rank": 2,
+   "comfort": 2,
+   "ally": 2,
+   "event": null,
+   "uses": [
+    "garden",
+    "den",
+    "school",
+    "forge",
+    "none"
+   ],
+   "res": [
+    {
+     "id": 1,
+     "sp": "warden",
+     "tier": 2,
+     "grow": 0,
+     "at": 1
+    },
+    {
+     "id": 2,
+     "sp": "imp",
+     "tier": 2,
+     "grow": 6,
+     "at": -1
+    },
+    {
+     "id": 3,
+     "sp": "capling",
+     "tier": 2,
+     "grow": 6,
+     "at": 1
+    },
+    {
+     "id": 4,
+     "sp": "pagewing",
+     "tier": 2,
+     "grow": 6,
+     "at": 3
+    },
+    {
+     "id": 5,
+     "sp": "gloop",
+     "tier": 2,
+     "grow": 6,
+     "at": 2
+    },
+    {
+     "id": 6,
+     "sp": "pagewing",
+     "tier": 2,
+     "grow": 6,
+     "at": 1
+    },
+    {
+     "id": 7,
+     "sp": "gloop",
+     "tier": 2,
+     "grow": 6,
+     "at": 0
+    }
+   ]
+  }
+ }
+]

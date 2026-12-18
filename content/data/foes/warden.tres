@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FoeDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/foe_def.gd" id="1_ir7st"]
+
+[resource]
+script = ExtResource("1_ir7st")
+id = "warden"
+display_name = "Hollow Warden"
+hp = 1050
+atk = 40.0
+defense = 9.0
+speed = 8.0
+guard = 6
+weaknesses = Array[String](["light", "frost", "pierce"])
+xp = 80
+coins = 80
+boss = true
+cycle = Array[String](["f_key", "f_key", "f_lift"])

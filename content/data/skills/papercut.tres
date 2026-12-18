@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/skill_def.gd" id="1_1ecn6"]
+
+[resource]
+script = ExtResource("1_1ecn6")
+id = "papercut"
+display_name = "Papercut"
+damage_type = "blade"
+stat = "atk"
+power = 1.0
+basic = true
+info = "A very sharp page."

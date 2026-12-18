@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Conversation" format=3]
+
+[ext_resource type="Script" path="res://content/defs/talk_line.gd" id="1_unpx0"]
+[ext_resource type="Script" path="res://content/defs/conversation.gd" id="2_jas6i"]
+
+[sub_resource type="Resource" id="Resource_8cc54"]
+script = ExtResource("1_unpx0")
+speaker = "sefa"
+text = "Somebody wrote all of this by hand. Every shelf is a list of names."
+
+[sub_resource type="Resource" id="Resource_dt8sm"]
+script = ExtResource("1_unpx0")
+speaker = "tobin"
+text = "Keepers. Seven of them."
+
+[resource]
+script = ExtResource("2_jas6i")
+id = "library"
+lines = Array[ExtResource("1_unpx0")]([SubResource("Resource_8cc54"), SubResource("Resource_dt8sm")])

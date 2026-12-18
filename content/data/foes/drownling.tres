@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FoeDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/foe_def.gd" id="1_urqyx"]
+
+[resource]
+script = ExtResource("1_urqyx")
+id = "drownling"
+display_name = "Drownling"
+hp = 250
+atk = 66.0
+defense = 9.0
+speed = 11.0
+guard = 3
+weaknesses = Array[String](["blade", "fire", "light"])
+xp = 30
+coins = 20
+move_ids = Array[String](["f_bite", "f_slam"])
+move_weights = Array[int]([3, 2])

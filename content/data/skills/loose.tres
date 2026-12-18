@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/skill_def.gd" id="1_044fu"]
+
+[resource]
+script = ExtResource("1_044fu")
+id = "loose"
+display_name = "Loose"
+damage_type = "pierce"
+stat = "atk"
+power = 1.05
+basic = true
+info = "An arrow from the short bow."

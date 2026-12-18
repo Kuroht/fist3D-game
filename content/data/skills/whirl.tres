@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/skill_def.gd" id="1_cm8vd"]
+
+[resource]
+script = ExtResource("1_cm8vd")
+id = "whirl"
+display_name = "Whirl"
+damage_type = "blade"
+stat = "atk"
+power = 1.05
+sp_cost = 7
+target = "foes"
+info = "A cut through every enemy."

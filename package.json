@@ -1,0 +1,13 @@
+{
+  "name": "lanternspire",
+  "private": true,
+  "description": "Helper commands for the Godot project. No dependencies: these only run Node scripts in tools/.",
+  "scripts": {
+    "test": "node tools/test.js",
+    "content": "node tools/build_content.js",
+    "golden": "node tools/parity/make_golden.js",
+    "balance": "node tools/compare_balance.js",
+    "screenshot": "node tools/screenshot.js",
+    "game": "node tools/run_game.js"
+  }
+}

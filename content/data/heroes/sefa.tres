@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="HeroDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/hero_def.gd" id="1_hoby6"]
+
+[resource]
+script = ExtResource("1_hoby6")
+skill_ids = Array[String](["loose", "rime", "mend", "hail", "vigil"])
+skill_levels = Array[int]([1, 1, 1, 4, 6])
+id = "sefa"
+display_name = "Sefa"
+role = "Frost healer"
+hp = 56.0
+hp_growth = 8.5
+sp = 26.0
+sp_growth = 3.5
+atk = 10.0
+atk_growth = 1.5
+mag = 14.0
+mag_growth = 2.2
+defense = 4.0
+defense_growth = 0.8
+speed = 11.0

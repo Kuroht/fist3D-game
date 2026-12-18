@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FoeDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/foe_def.gd" id="1_kp8cq"]
+
+[resource]
+script = ExtResource("1_kp8cq")
+id = "chimer"
+display_name = "Chimer"
+hp = 215
+atk = 58.0
+defense = 8.0
+speed = 13.0
+guard = 4
+weaknesses = Array[String](["blunt", "pierce"])
+xp = 32
+coins = 22
+move_ids = Array[String](["f_chime", "f_bite"])
+move_weights = Array[int]([2, 2])

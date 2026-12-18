@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EventDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/event_option.gd" id="1_3y38y"]
+[ext_resource type="Script" path="res://content/defs/event_def.gd" id="2_gvrfo"]
+
+[sub_resource type="Resource" id="Resource_bjbff"]
+script = ExtResource("1_3y38y")
+label = "Walk her out for free"
+say = "She tells everyone. Comfort rises for good."
+comfort = 2
+
+[sub_resource type="Resource" id="Resource_tgjdo"]
+script = ExtResource("1_3y38y")
+label = "Charge a rescue fee"
+say = "She pays, and takes the long way home."
+coins = 35
+
+[resource]
+script = ExtResource("2_gvrfo")
+day = 2
+speaker = "sefa"
+title = "A lost adventurer"
+text = "A girl with a wooden sword has been going round and round the fungus hall since yesterday. She is hungry and very embarrassed."
+option_a = SubResource("Resource_bjbff")
+option_b = SubResource("Resource_tgjdo")

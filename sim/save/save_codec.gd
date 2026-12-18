@@ -1,0 +1,165 @@
+# Turns a GameState into versioned JSON and back.
+# Old saves must keep loading: when the format changes, bump CURRENT_VERSION
+# and add a step to _migrate() that upgrades the previous version.
+class_name SaveCodec
+extends RefCounted
+
+const CURRENT_VERSION := 1
+
+
+## Writes the save to a file, usually under user:// (the player's data folder).
+static func save_to_file(state: GameState, path: String) -> Error:
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		return FileAccess.get_open_error()
+	file.store_string(to_json(state))
+	file.close()
+	return OK
+
+
+## Reads a save file. Returns null if it is missing or unreadable.
+static func load_from_file(path: String) -> GameState:
+	if not FileAccess.file_exists(path):
+		return null
+	return from_json(FileAccess.get_file_as_string(path))
+
+
+static func to_json(state: GameState) -> String:
+	# full_precision keeps every digit of the HP ratios.
+	return JSON.stringify(to_dict(state), "\t", false, true)
+
+
+static func from_json(text: String) -> GameState:
+	var parsed: Variant = JSON.parse_string(text)
+	if not parsed is Dictionary:
+		return null
+	return from_dict(parsed)
+
+
+## An independent copy (changing one does not change the other).
+static func copy(state: GameState) -> GameState:
+	return from_dict(to_dict(state))
+
+
+static func to_dict(state: GameState) -> Dictionary:
+	var residents: Array = []
+	for resident: Resident in state.residents:
+		residents.append({
+			"id": resident.id,
+			"species": resident.species,
+			"tier": resident.tier,
+			"growth": resident.growth,
+			"floor": resident.floor_index,
+		})
+	var known: Dictionary = {}
+	for foe_id: String in state.known_weaknesses:
+		known[foe_id] = state.known_weaknesses[foe_id].duplicate()
+	return {
+		"version": CURRENT_VERSION,
+		"phase": state.phase,
+		"floor": state.floor_index,
+		"fight": state.fight_index,
+		"opened_chests": state.opened_chests.duplicate(),
+		"seen_talks": state.seen_talks.duplicate(),
+		"party": state.party.duplicate(),
+		"level": state.level,
+		"xp": state.xp,
+		"gear": state.gear,
+		"forge_progress": state.forge_progress,
+		"hp_ratio": state.hp_ratio.duplicate(),
+		"sp_ratio": state.sp_ratio.duplicate(),
+		"tonics": state.tonics,
+		"coins": state.coins,
+		"essence": state.essence,
+		"day": state.day,
+		"rank": state.rank,
+		"comfort": state.comfort,
+		"event_day": state.event_day,
+		"floor_uses": state.floor_uses.duplicate(),
+		"residents": residents,
+		"next_resident_id": state.next_resident_id,
+		"ally_id": state.ally_id,
+		"won": state.won,
+		"known_weaknesses": known,
+	}
+
+
+## Builds a GameState from saved data. Missing fields keep new-game values,
+## so a save from before a field existed still loads.
+## Returns null for a save made by a newer version of the game.
+static func from_dict(saved: Dictionary) -> GameState:
+	var data := _migrate(saved.duplicate(true))
+	if data.is_empty():
+		return null
+	var state := GameState.new_game()
+	# JSON turns every number into a float, hence the int() calls.
+	state.phase = str(data.get("phase", state.phase))
+	state.floor_index = int(data.get("floor", state.floor_index))
+	state.fight_index = int(data.get("fight", state.fight_index))
+	state.opened_chests = _int_list(data.get("opened_chests", []))
+	state.party = _text_list(data.get("party", state.party))
+	state.level = int(data.get("level", state.level))
+	state.xp = int(data.get("xp", state.xp))
+	state.gear = int(data.get("gear", state.gear))
+	state.forge_progress = int(data.get("forge_progress", state.forge_progress))
+	state.tonics = int(data.get("tonics", state.tonics))
+	state.coins = int(data.get("coins", state.coins))
+	state.essence = int(data.get("essence", state.essence))
+	state.day = int(data.get("day", state.day))
+	state.rank = int(data.get("rank", state.rank))
+	state.comfort = int(data.get("comfort", state.comfort))
+	state.event_day = int(data.get("event_day", state.event_day))
+	state.next_resident_id = int(data.get("next_resident_id", state.next_resident_id))
+	state.ally_id = int(data.get("ally_id", state.ally_id))
+	state.won = bool(data.get("won", state.won))
+	if data.has("floor_uses"):
+		state.floor_uses = _text_list(data["floor_uses"])
+	var seen: Dictionary = data.get("seen_talks", {})
+	for talk_id: String in seen:
+		state.seen_talks[talk_id] = bool(seen[talk_id])
+	var hp: Dictionary = data.get("hp_ratio", {})
+	for unit_key: String in hp:
+		state.hp_ratio[unit_key] = float(hp[unit_key])
+	var sp: Dictionary = data.get("sp_ratio", {})
+	for unit_key: String in sp:
+		state.sp_ratio[unit_key] = float(sp[unit_key])
+	var known: Dictionary = data.get("known_weaknesses", {})
+	for foe_id: String in known:
+		state.known_weaknesses[foe_id] = _text_list(known[foe_id])
+	for saved_resident: Dictionary in data.get("residents", []):
+		var resident := Resident.new(int(saved_resident["id"]), str(saved_resident["species"]), int(saved_resident["tier"]))
+		resident.growth = int(saved_resident.get("growth", 0))
+		resident.floor_index = int(saved_resident.get("floor", Resident.NOWHERE))
+		state.residents.append(resident)
+	return state
+
+
+# Upgrades older saves step by step to CURRENT_VERSION.
+# Returns {} if the save is from a newer game version.
+static func _migrate(data: Dictionary) -> Dictionary:
+	var version := int(data.get("version", 1))
+	if version > CURRENT_VERSION:
+		push_warning("Save version %d is newer than this game (%d)." % [version, CURRENT_VERSION])
+		return {}
+	# Future steps go here, for example:
+	# if version == 1:
+	#     data["new_field"] = default_value
+	#     version = 2
+	data["version"] = version
+	return data
+
+
+static func _text_list(values: Variant) -> Array[String]:
+	var result: Array[String] = []
+	if values is Array:
+		for value: Variant in values:
+			result.append(str(value))
+	return result
+
+
+static func _int_list(values: Variant) -> Array[int]:
+	var result: Array[int] = []
+	if values is Array:
+		for value: Variant in values:
+			result.append(int(value))
+	return result

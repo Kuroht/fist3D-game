@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/skill_def.gd" id="1_0ed0d"]
+
+[resource]
+script = ExtResource("1_0ed0d")
+id = "hew"
+display_name = "Hew"
+damage_type = "blade"
+stat = "atk"
+power = 1.0
+basic = true
+info = "A clean sword cut."

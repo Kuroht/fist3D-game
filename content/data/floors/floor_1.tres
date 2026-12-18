@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/fight_def.gd" id="1_0jnwk"]
+[ext_resource type="Script" path="res://content/defs/floor_def.gd" id="2_wm5xw"]
+
+[sub_resource type="Resource" id="Resource_1dh3p"]
+script = ExtResource("1_0jnwk")
+foe_ids = Array[String](["gloop", "gloop"])
+
+[resource]
+script = ExtResource("2_wm5xw")
+display_name = "Mossy cellar"
+theme = "cellar"
+fits = "garden"
+fights = Array[ExtResource("1_0jnwk")]([SubResource("Resource_1dh3p")])
+chest = Dictionary[String, int]({
+"tonics": 2
+})

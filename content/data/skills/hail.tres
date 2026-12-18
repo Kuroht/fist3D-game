@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/skill_def.gd" id="1_2keij"]
+
+[resource]
+script = ExtResource("1_2keij")
+id = "hail"
+display_name = "Hail"
+damage_type = "frost"
+stat = "mag"
+power = 1.1
+sp_cost = 8
+target = "foes"
+info = "Frost on every enemy."

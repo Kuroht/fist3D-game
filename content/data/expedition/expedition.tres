@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ExpeditionDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/floor_def.gd" id="1_hoi5a"]
+[ext_resource type="Resource" path="res://content/data/expedition/floor_1.tres" id="2_1et56"]
+[ext_resource type="Resource" path="res://content/data/expedition/floor_2.tres" id="3_vvtwy"]
+[ext_resource type="Resource" path="res://content/data/expedition/floor_3.tres" id="4_pgt0d"]
+[ext_resource type="Script" path="res://content/defs/expedition_def.gd" id="5_hhsan"]
+
+[resource]
+script = ExtResource("5_hhsan")
+display_name = "The Drowned Carillon"
+rule = "The bell tolls every third round. Anyone not defending is hurt, and every enemy recovers guard."
+floors = Array[ExtResource("1_hoi5a")]([ExtResource("2_1et56"), ExtResource("3_vvtwy"), ExtResource("4_pgt0d")])

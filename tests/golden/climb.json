@@ -1,0 +1,13317 @@
+[
+ {
+  "seed": 1,
+  "fights": [
+   {
+    "foes": [
+     "gloop",
+     "gloop"
+    ],
+    "events": [
+     {
+      "t": "round",
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "read",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "reveal",
+      "u": 3,
+      "n": 2
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 15,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 2,
+      "dmg": 14,
+      "type": "blade",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 1,
+      "dmg": 12,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 2
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 0
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 6,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 1,
+      "dmg": 6,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 3
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 2,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 2,
+      "dmg": 46,
+      "type": "fire",
+      "weak": true
+     },
+     {
+      "t": "shatter",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 2,
+      "dmg": 28,
+      "type": "blade",
+      "weak": true
+     },
+     {
+      "t": "ko",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 16,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 4
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 0
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 7,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 5
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "read",
+      "flames": 2,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "reveal",
+      "u": 3,
+      "n": 0
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 3,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 14,
+      "type": "blade",
+      "weak": true
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 16,
+      "type": "blade",
+      "weak": true
+     },
+     {
+      "t": "shatter",
+      "u": 3
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 26,
+      "type": "blade",
+      "weak": true
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 27,
+      "type": "blade",
+      "weak": true
+     },
+     {
+      "t": "ko",
+      "u": 3
+     },
+     {
+      "t": "end",
+      "win": true,
+      "xp": 22,
+      "coins": 10,
+      "ups": 0
+     }
+    ],
+    "after": {
+     "lv": 1,
+     "xp": 22,
+     "coins": 10,
+     "tonics": 2,
+     "gear": 0,
+     "hp": {
+      "tobin": 0.75625,
+      "maren": 1,
+      "ally": 1
+     },
+     "sp": {
+      "tobin": 0.95,
+      "maren": 1,
+      "ally": 1
+     },
+     "known": {
+      "gloop": [
+       "blade",
+       "fire"
+      ]
+     }
+    }
+   },
+   {
+    "foes": [
+     "capling",
+     "gloop"
+    ],
+    "events": [
+     {
+      "t": "round",
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "loose",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 10,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 10,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "shatter",
+      "u": 3
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 0
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 18,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 12,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 2
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "tonic",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 2,
+      "amt": 28,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "lamp",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 16,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "cast",
+      "flames": 3,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 96,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "ko",
+      "u": 3
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 2,
+      "dmg": 16,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 3
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "mend",
+      "flames": 1,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 2,
+      "amt": 41,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 2,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 4,
+      "dmg": 47,
+      "type": "fire",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 14,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 4
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "lamp",
+      "flames": 2,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 4,
+      "dmg": 9,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 4,
+      "dmg": 8,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 4
+     },
+     {
+      "t": "end",
+      "win": true,
+      "xp": 24,
+      "coins": 12,
+      "ups": 1
+     }
+    ],
+    "after": {
+     "lv": 2,
+     "xp": 12,
+     "coins": 22,
+     "tonics": 3,
+     "gear": 0,
+     "hp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1,
+      "sefa": 1
+     },
+     "sp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1,
+      "sefa": 1
+     },
+     "known": {
+      "gloop": [
+       "blade",
+       "fire"
+      ],
+      "capling": [
+       "pierce"
+      ]
+     }
+    }
+   },
+   {
+    "foes": [
+     "capling",
+     "gloop",
+     "capling"
+    ],
+    "events": [
+     {
+      "t": "round",
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "loose",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 12,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 11,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "shatter",
+      "u": 3
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "cast",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 70,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "ko",
+      "u": 3
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 0,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 4,
+      "dmg": 24,
+      "type": "fire",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_spore",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 0,
+      "dmg": 10,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 8,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 2,
+      "dmg": 10,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 2,
+      "dmg": 14,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 2
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "tonic",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 0,
+      "amt": 37,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "lamp",
+      "flames": 0,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 4,
+      "dmg": 10,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 2,
+      "dmg": 17,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 3,
+      "to": [
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 5,
+      "dmg": 11,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 5,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 5,
+      "dmg": 11,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 5,
+      "dmg": 12,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 12,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 3
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "mend",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 0,
+      "amt": 31,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 1,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 4,
+      "dmg": 40,
+      "type": "fire",
+      "weak": true
+     },
+     {
+      "t": "ko",
+      "u": 4
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 0,
+      "dmg": 15,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "bulwark",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "round",
+      "n": 4
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "loose",
+      "flames": 1,
+      "to": [
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 5,
+      "dmg": 11,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 5,
+      "dmg": 13,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "shatter",
+      "u": 5
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "read",
+      "flames": 1,
+      "to": [
+       5
+      ]
+     },
+     {
+      "t": "reveal",
+      "u": 5,
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 0,
+      "to": [
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 5,
+      "dmg": 21,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 5
+     },
+     {
+      "t": "end",
+      "win": true,
+      "xp": 37,
+      "coins": 19,
+      "ups": 0
+     }
+    ],
+    "after": {
+     "lv": 2,
+     "xp": 49,
+     "coins": 41,
+     "tonics": 2,
+     "gear": 0,
+     "hp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1,
+      "sefa": 0.7192307692307692
+     },
+     "sp": {
+      "tobin": 1,
+      "maren": 0.9055555555555556,
+      "ally": 1,
+      "sefa": 1
+     },
+     "known": {
+      "gloop": [
+       "blade",
+       "fire"
+      ],
+      "capling": [
+       "pierce",
+       "fire"
+      ]
+     }
+    }
+   },
+   {
+    "foes": [
+     "pagewing",
+     "capling"
+    ],
+    "events": [
+     {
+      "t": "round",
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 23,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "loose",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 11,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 13,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_spore",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 10,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 9,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 2,
+      "dmg": 10,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "read",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "reveal",
+      "u": 3,
+      "n": 2
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "cast",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 39,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "shatter",
+      "u": 3
+     },
+     {
+      "t": "round",
+      "n": 2
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "tonic",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 1,
+      "amt": 50,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "read",
+      "flames": 2,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "reveal",
+      "u": 3,
+      "n": 0
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_spore",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 9,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 8,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 2,
+      "dmg": 10,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "recover",
+      "u": 3
+     },
+     {
+      "t": "round",
+      "n": 3
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_page",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 14,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 6,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 7,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "lamp",
+      "flames": 1,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 4,
+      "dmg": 10,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 4,
+      "dmg": 10,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_spore",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 10,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 4,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 2,
+      "dmg": 5,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 4
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 19,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "rime",
+      "flames": 1,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 4,
+      "dmg": 28,
+      "type": "frost",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 0
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 7,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 5
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_page",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 7,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 6,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 14,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "tonic",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 0,
+      "amt": 37,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 16,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "cast",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 40,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "ko",
+      "u": 3
+     },
+     {
+      "t": "round",
+      "n": 6
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "read",
+      "flames": 1,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "reveal",
+      "u": 4,
+      "n": 0
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 16,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 7
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "read",
+      "flames": 2,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "reveal",
+      "u": 4,
+      "n": 0
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 1,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 4,
+      "dmg": 12,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 4,
+      "dmg": 12,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 4
+     },
+     {
+      "t": "end",
+      "win": true,
+      "xp": 29,
+      "coins": 16,
+      "ups": 1
+     }
+    ],
+    "after": {
+     "lv": 3,
+     "xp": 28,
+     "coins": 82,
+     "tonics": 0,
+     "gear": 0,
+     "hp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1,
+      "sefa": 1
+     },
+     "sp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1,
+      "sefa": 1
+     },
+     "known": {
+      "gloop": [
+       "blade",
+       "fire"
+      ],
+      "capling": [
+       "pierce",
+       "fire"
+      ],
+      "pagewing": [
+       "pierce",
+       "light",
+       "fire"
+      ]
+     }
+    }
+   },
+   {
+    "foes": [
+     "pagewing",
+     "capling",
+     "pagewing"
+    ],
+    "events": [
+     {
+      "t": "round",
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 2,
+      "dmg": 21,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_page",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 11,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "mend",
+      "flames": 1,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 2,
+      "amt": 50,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 29,
+      "type": "fire",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 15,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 2
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 0,
+      "dmg": 19,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_page",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 5,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 7,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "radiance",
+      "flames": 3,
+      "to": [
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 50,
+      "type": "light",
+      "weak": true
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 4,
+      "dmg": 41,
+      "type": "light",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 5,
+      "dmg": 53,
+      "type": "light",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "cast",
+      "flames": 2,
+      "to": [
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 5,
+      "dmg": 57,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "ko",
+      "u": 5
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 2,
+      "dmg": 8,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 3
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 19,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "mend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 2,
+      "amt": 35,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 1,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 4,
+      "dmg": 45,
+      "type": "fire",
+      "weak": true
+     },
+     {
+      "t": "ko",
+      "u": 4
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 3
+     },
+     {
+      "t": "end",
+      "win": true,
+      "xp": 45,
+      "coins": 25,
+      "ups": 1
+     }
+    ],
+    "after": {
+     "lv": 4,
+     "xp": 7,
+     "coins": 107,
+     "tonics": 0,
+     "gear": 0,
+     "hp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1,
+      "sefa": 1
+     },
+     "sp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1,
+      "sefa": 1
+     },
+     "known": {
+      "gloop": [
+       "blade",
+       "fire"
+      ],
+      "capling": [
+       "pierce",
+       "fire"
+      ],
+      "pagewing": [
+       "pierce",
+       "light",
+       "fire"
+      ]
+     }
+    }
+   },
+   {
+    "foes": [
+     "imp",
+     "pagewing"
+    ],
+    "events": [
+     {
+      "t": "round",
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "rime",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 38,
+      "type": "frost",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 19,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 18,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_hammer",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 27,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "round",
+      "n": 2
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "rime",
+      "flames": 3,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 68,
+      "type": "frost",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_page",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 5,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 2,
+      "dmg": 14,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "read",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "reveal",
+      "u": 3,
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "tonic",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 1,
+      "amt": 63,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 25,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 3
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 19,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "loose",
+      "flames": 0,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 4,
+      "dmg": 15,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "lamp",
+      "flames": 2,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 14,
+      "type": "blunt",
+      "weak": true
+     },
+     {
+      "t": "ko",
+      "u": 3
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "tonic",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 0,
+      "amt": 47,
+      "up": false
+     },
+     {
+      "t": "round",
+      "n": 4
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 0
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_page",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 6,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 11,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 2,
+      "dmg": 6,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "bulwark",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "round",
+      "n": 5
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "loose",
+      "flames": 1,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 4,
+      "dmg": 14,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 4,
+      "dmg": 15,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "shatter",
+      "u": 4
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 0,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 4,
+      "dmg": 56,
+      "type": "fire",
+      "weak": true
+     },
+     {
+      "t": "ko",
+      "u": 4
+     },
+     {
+      "t": "end",
+      "win": true,
+      "xp": 36,
+      "coins": 21,
+      "ups": 0
+     }
+    ],
+    "after": {
+     "lv": 4,
+     "xp": 43,
+     "coins": 128,
+     "tonics": 0,
+     "gear": 0,
+     "hp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1,
+      "sefa": 0.801219512195122
+     },
+     "sp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1,
+      "sefa": 1
+     },
+     "known": {
+      "gloop": [
+       "blade",
+       "fire"
+      ],
+      "capling": [
+       "pierce",
+       "fire"
+      ],
+      "pagewing": [
+       "pierce",
+       "light",
+       "fire"
+      ],
+      "imp": [
+       "frost",
+       "blunt"
+      ]
+     }
+    }
+   },
+   {
+    "foes": [
+     "imp",
+     "pagewing",
+     "imp"
+    ],
+    "events": [
+     {
+      "t": "round",
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_page",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 12,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 10,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 2,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "read",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "reveal",
+      "u": 3,
+      "n": 0
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "hail",
+      "flames": 0,
+      "to": [
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 19,
+      "type": "frost",
+      "weak": true
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 4,
+      "dmg": 17,
+      "type": "frost",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 5,
+      "dmg": 19,
+      "type": "frost",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_hammer",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 35,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 2,
+      "dmg": 23,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 2
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 8,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 18,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "rime",
+      "flames": 3,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 4,
+      "dmg": 61,
+      "type": "frost",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 2,
+      "dmg": 26,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 9,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "cast",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 31,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 3
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 17,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "radiance",
+      "flames": 0,
+      "to": [
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 15,
+      "type": "light",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 4,
+      "dmg": 22,
+      "type": "light",
+      "weak": true
+     },
+     {
+      "t": "ko",
+      "u": 4
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 5,
+      "dmg": 15,
+      "type": "light",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_hammer",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 0,
+      "dmg": 31,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_hammer",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 27,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 1,
+      "to": [
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 5,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 5,
+      "dmg": 12,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 4
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_hammer",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 24,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 0
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 20,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "whirl",
+      "flames": 2,
+      "to": [
+       3,
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 29,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 5,
+      "dmg": 27,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 5
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "radiance",
+      "flames": 0,
+      "to": [
+       3,
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 13,
+      "type": "light",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 5,
+      "dmg": 14,
+      "type": "light",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 0,
+      "dmg": 23,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 12,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 3
+     },
+     {
+      "t": "round",
+      "n": 6
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 0,
+      "to": [
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 5,
+      "dmg": 20,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 0,
+      "dmg": 23,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "cast",
+      "flames": 1,
+      "to": [
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 5,
+      "dmg": 30,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 5
+     },
+     {
+      "t": "end",
+      "win": true,
+      "xp": 56,
+      "coins": 33,
+      "ups": 1
+     }
+    ],
+    "after": {
+     "lv": 5,
+     "xp": 17,
+     "coins": 161,
+     "tonics": 0,
+     "gear": 0,
+     "hp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1,
+      "sefa": 1
+     },
+     "sp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1,
+      "sefa": 1
+     },
+     "known": {
+      "gloop": [
+       "blade",
+       "fire"
+      ],
+      "capling": [
+       "pierce",
+       "fire"
+      ],
+      "pagewing": [
+       "pierce",
+       "light",
+       "fire"
+      ],
+      "imp": [
+       "frost",
+       "blunt"
+      ]
+     }
+    }
+   },
+   {
+    "foes": [
+     "warden"
+    ],
+    "events": [
+     {
+      "t": "round",
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 0
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_key",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 13,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "whirl",
+      "flames": 2,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 30,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_key",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 14,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 2
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "loose",
+      "flames": 3,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 14,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 14,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 14,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 14,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 21,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 14,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 14,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_lift",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "charge",
+      "u": 3,
+      "text": "Shatter it before it swings!"
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_lock",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 38,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 34,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 39,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 3
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "rime",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 27,
+      "type": "frost",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "read",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "reveal",
+      "u": 3,
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "cast",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 28,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "shatter",
+      "u": 3
+     },
+     {
+      "t": "round",
+      "n": 4
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "rime",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 81,
+      "type": "frost",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 59,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "whirl",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 26,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "recover",
+      "u": 3
+     },
+     {
+      "t": "round",
+      "n": 5
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "radiance",
+      "flames": 2,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 42,
+      "type": "light",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 15,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 14,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_key",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 12,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_key",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 12,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 2
+     },
+     {
+      "t": "round",
+      "n": 6
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "lamp",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 11,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_lift",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "charge",
+      "u": 3,
+      "text": "Shatter it before it swings!"
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 15,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_lock",
+      "flames": 0,
+      "to": [
+       0,
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 40,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 31,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 7
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "radiance",
+      "flames": 2,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 44,
+      "type": "light",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "cast",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 30,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_key",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 20,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_key",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 21,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 8
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "read",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "reveal",
+      "u": 3,
+      "n": 0
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 14,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_lift",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "charge",
+      "u": 3,
+      "text": "Shatter it before it swings!"
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_lock",
+      "flames": 0,
+      "to": [
+       0,
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 41,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 0
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 33,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 1
+     },
+     {
+      "t": "end",
+      "win": false,
+      "xp": 0,
+      "coins": 0,
+      "ups": 0
+     }
+    ],
+    "after": {
+     "lv": 5,
+     "xp": 17,
+     "coins": 161,
+     "tonics": 0,
+     "gear": 1,
+     "hp": {
+      "tobin": 0.15,
+      "maren": 0.15,
+      "ally": 1,
+      "sefa": 0.15
+     },
+     "sp": {
+      "tobin": 0.125,
+      "maren": 0.08333333333333333,
+      "ally": 1,
+      "sefa": 0.8
+     },
+     "known": {
+      "gloop": [
+       "blade",
+       "fire"
+      ],
+      "capling": [
+       "pierce",
+       "fire"
+      ],
+      "pagewing": [
+       "pierce",
+       "light",
+       "fire"
+      ],
+      "imp": [
+       "frost",
+       "blunt"
+      ],
+      "warden": [
+       "pierce",
+       "frost",
+       "light"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "seed": 2,
+  "fights": [
+   {
+    "foes": [
+     "gloop",
+     "gloop"
+    ],
+    "events": [
+     {
+      "t": "round",
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 0
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 3,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 2,
+      "dmg": 15,
+      "type": "blade",
+      "weak": true
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 2,
+      "dmg": 14,
+      "type": "blade",
+      "weak": true
+     },
+     {
+      "t": "shatter",
+      "u": 2
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 2,
+      "dmg": 28,
+      "type": "blade",
+      "weak": true
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 2,
+      "dmg": 27,
+      "type": "blade",
+      "weak": true
+     },
+     {
+      "t": "ko",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 8,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 2
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "lamp",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 9,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 9,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 14,
+      "type": "blade",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 14,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 3
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "tonic",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 0,
+      "amt": 32,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 7,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 4
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "lamp",
+      "flames": 3,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 9,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 9,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 9,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 8,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 3
+     },
+     {
+      "t": "end",
+      "win": true,
+      "xp": 22,
+      "coins": 10,
+      "ups": 0
+     }
+    ],
+    "after": {
+     "lv": 1,
+     "xp": 22,
+     "coins": 10,
+     "tonics": 1,
+     "gear": 0,
+     "hp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1
+     },
+     "sp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1
+     },
+     "known": {
+      "gloop": [
+       "blade"
+      ]
+     }
+    }
+   },
+   {
+    "foes": [
+     "capling",
+     "gloop"
+    ],
+    "events": [
+     {
+      "t": "round",
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "rime",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 26,
+      "type": "frost",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "tonic",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 2,
+      "amt": 28,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_spore",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 10,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 4,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 11,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 16,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 2
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "tonic",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 2,
+      "amt": 28,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 2,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 40,
+      "type": "fire",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 17,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 15,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 3
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "loose",
+      "flames": 2,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 11,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "ko",
+      "u": 3
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "tonic",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 2,
+      "amt": 28,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 1,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 4,
+      "dmg": 15,
+      "type": "blade",
+      "weak": true
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 4,
+      "dmg": 15,
+      "type": "blade",
+      "weak": true
+     },
+     {
+      "t": "shatter",
+      "u": 4
+     },
+     {
+      "t": "round",
+      "n": 4
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "lamp",
+      "flames": 2,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 4,
+      "dmg": 16,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 4,
+      "dmg": 15,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 4,
+      "dmg": 15,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 4
+     },
+     {
+      "t": "end",
+      "win": true,
+      "xp": 24,
+      "coins": 12,
+      "ups": 1
+     }
+    ],
+    "after": {
+     "lv": 2,
+     "xp": 12,
+     "coins": 22,
+     "tonics": 0,
+     "gear": 0,
+     "hp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1,
+      "sefa": 1
+     },
+     "sp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1,
+      "sefa": 1
+     },
+     "known": {
+      "gloop": [
+       "blade"
+      ],
+      "capling": [
+       "fire",
+       "pierce"
+      ]
+     }
+    }
+   },
+   {
+    "foes": [
+     "capling",
+     "gloop",
+     "capling"
+    ],
+    "events": [
+     {
+      "t": "round",
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 9,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 2,
+      "dmg": 8,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 23,
+      "type": "fire",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 14,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 2
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_spore",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 9,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 4,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 5,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 3,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 64,
+      "type": "fire",
+      "weak": true
+     },
+     {
+      "t": "ko",
+      "u": 3
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_spore",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 0,
+      "dmg": 10,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 4,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 2,
+      "dmg": 5,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 0,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 4,
+      "dmg": 19,
+      "type": "blade",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 12,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 3
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "loose",
+      "flames": 2,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 4,
+      "dmg": 9,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 4,
+      "dmg": 9,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 4,
+      "dmg": 10,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 0
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "bulwark",
+      "flames": 2,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 7,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 7,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 4
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "rime",
+      "flames": 2,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 4,
+      "dmg": 42,
+      "type": "frost",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 4
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 0,
+      "to": [
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 5,
+      "dmg": 24,
+      "type": "fire",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 8,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "round",
+      "n": 5
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "lamp",
+      "flames": 3,
+      "to": [
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 5,
+      "dmg": 9,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 5,
+      "dmg": 9,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 5,
+      "dmg": 9,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 5,
+      "dmg": 9,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "mend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 2,
+      "amt": 32,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 4,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "round",
+      "n": 6
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 0
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_spore",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 0,
+      "dmg": 5,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 2,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 2,
+      "dmg": 5,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "round",
+      "n": 7
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "rime",
+      "flames": 2,
+      "to": [
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 5,
+      "dmg": 37,
+      "type": "frost",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 5
+     },
+     {
+      "t": "end",
+      "win": true,
+      "xp": 37,
+      "coins": 19,
+      "ups": 0
+     }
+    ],
+    "after": {
+     "lv": 2,
+     "xp": 49,
+     "coins": 41,
+     "tonics": 0,
+     "gear": 0,
+     "hp": {
+      "tobin": 0.8364864864864865,
+      "maren": 0.8651515151515151,
+      "ally": 1,
+      "sefa": 1
+     },
+     "sp": {
+      "tobin": 0.8282608695652174,
+      "maren": 1,
+      "ally": 1,
+      "sefa": 0.9166666666666666
+     },
+     "known": {
+      "gloop": [
+       "blade"
+      ],
+      "capling": [
+       "fire",
+       "pierce"
+      ]
+     }
+    }
+   },
+   {
+    "foes": [
+     "pagewing",
+     "capling"
+    ],
+    "events": [
+     {
+      "t": "round",
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_page",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 11,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 15,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "rime",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 27,
+      "type": "frost",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "read",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "reveal",
+      "u": 3,
+      "n": 2
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 13,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "round",
+      "n": 2
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 21,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 2,
+      "dmg": 8,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "lamp",
+      "flames": 2,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 9,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 10,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 10,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "cast",
+      "flames": 2,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 49,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "ko",
+      "u": 3
+     },
+     {
+      "t": "round",
+      "n": 3
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "mend",
+      "flames": 1,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 1,
+      "amt": 48,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 0,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 4,
+      "dmg": 23,
+      "type": "fire",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 2,
+      "dmg": 18,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 0,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 4,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 4
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "rime",
+      "flames": 1,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 4,
+      "dmg": 29,
+      "type": "frost",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 1,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 4,
+      "dmg": 39,
+      "type": "fire",
+      "weak": true
+     },
+     {
+      "t": "ko",
+      "u": 4
+     },
+     {
+      "t": "end",
+      "win": true,
+      "xp": 29,
+      "coins": 16,
+      "ups": 1
+     }
+    ],
+    "after": {
+     "lv": 3,
+     "xp": 28,
+     "coins": 82,
+     "tonics": 0,
+     "gear": 0,
+     "hp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1,
+      "sefa": 1
+     },
+     "sp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1,
+      "sefa": 1
+     },
+     "known": {
+      "gloop": [
+       "blade"
+      ],
+      "capling": [
+       "fire",
+       "pierce"
+      ],
+      "pagewing": [
+       "pierce",
+       "light"
+      ]
+     }
+    }
+   },
+   {
+    "foes": [
+     "pagewing",
+     "capling",
+     "pagewing"
+    ],
+    "events": [
+     {
+      "t": "round",
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "mend",
+      "flames": 1,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 2,
+      "amt": 51,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 21,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 2,
+      "dmg": 22,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "lamp",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 10,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_spore",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 9,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 4,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 2,
+      "dmg": 10,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 2
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 8,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "rime",
+      "flames": 2,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 41,
+      "type": "frost",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_page",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 0,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 5,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 2,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "lamp",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 10,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 11,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_spore",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 9,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 4,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 2,
+      "dmg": 9,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "bulwark",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "round",
+      "n": 3
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_page",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 12,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 6,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 14,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_page",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 0,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 6,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 2,
+      "dmg": 14,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 0
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 4,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 4
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 5,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 5,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "lamp",
+      "flames": 3,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 11,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 11,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 3
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 0,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 4,
+      "dmg": 14,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 7,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 5
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 17,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "radiance",
+      "flames": 3,
+      "to": [
+       4,
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 4,
+      "dmg": 40,
+      "type": "light",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 5,
+      "dmg": 54,
+      "type": "light",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_spore",
+      "flames": 0,
+      "to": [
+       0,
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 9,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 0
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 8,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "cast",
+      "flames": 0,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 4,
+      "dmg": 27,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "ko",
+      "u": 4
+     },
+     {
+      "t": "round",
+      "n": 6
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 17,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "cast",
+      "flames": 1,
+      "to": [
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 5,
+      "dmg": 41,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "ko",
+      "u": 5
+     },
+     {
+      "t": "end",
+      "win": true,
+      "xp": 45,
+      "coins": 25,
+      "ups": 1
+     }
+    ],
+    "after": {
+     "lv": 4,
+     "xp": 7,
+     "coins": 107,
+     "tonics": 0,
+     "gear": 0,
+     "hp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1,
+      "sefa": 1
+     },
+     "sp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1,
+      "sefa": 1
+     },
+     "known": {
+      "gloop": [
+       "blade"
+      ],
+      "capling": [
+       "fire",
+       "pierce"
+      ],
+      "pagewing": [
+       "pierce",
+       "light"
+      ]
+     }
+    }
+   },
+   {
+    "foes": [
+     "imp",
+     "pagewing"
+    ],
+    "events": [
+     {
+      "t": "round",
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 19,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "loose",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 9,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 10,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "radiance",
+      "flames": 0,
+      "to": [
+       3,
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 13,
+      "type": "light",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 4,
+      "dmg": 23,
+      "type": "light",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 26,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "tonic",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 1,
+      "amt": 63,
+      "up": false
+     },
+     {
+      "t": "round",
+      "n": 2
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_page",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 12,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 9,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 2,
+      "dmg": 14,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "hail",
+      "flames": 2,
+      "to": [
+       3,
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 41,
+      "type": "frost",
+      "weak": true
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 4,
+      "dmg": 34,
+      "type": "frost",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "bulwark",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 0
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_hammer",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 15,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 3
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_page",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 6,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 6,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 2,
+      "dmg": 6,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 2,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 38,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 11,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "cast",
+      "flames": 2,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 39,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 3
+     },
+     {
+      "t": "round",
+      "n": 4
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_page",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 6,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 2,
+      "dmg": 6,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "rime",
+      "flames": 0,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 4,
+      "dmg": 23,
+      "type": "frost",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "tonic",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 0,
+      "amt": 47,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "round",
+      "n": 5
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "loose",
+      "flames": 2,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 4,
+      "dmg": 15,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "ko",
+      "u": 4
+     },
+     {
+      "t": "end",
+      "win": true,
+      "xp": 36,
+      "coins": 21,
+      "ups": 0
+     }
+    ],
+    "after": {
+     "lv": 4,
+     "xp": 43,
+     "coins": 128,
+     "tonics": 0,
+     "gear": 0,
+     "hp": {
+      "tobin": 1,
+      "maren": 0.974,
+      "ally": 1,
+      "sefa": 0.7158536585365853
+     },
+     "sp": {
+      "tobin": 1,
+      "maren": 0.9863636363636363,
+      "ally": 1,
+      "sefa": 1
+     },
+     "known": {
+      "gloop": [
+       "blade"
+      ],
+      "capling": [
+       "fire",
+       "pierce"
+      ],
+      "pagewing": [
+       "pierce",
+       "light"
+      ],
+      "imp": [
+       "frost"
+      ]
+     }
+    }
+   },
+   {
+    "foes": [
+     "imp",
+     "pagewing",
+     "imp"
+    ],
+    "events": [
+     {
+      "t": "round",
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "loose",
+      "flames": 1,
+      "to": [
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 5,
+      "dmg": 9,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 5,
+      "dmg": 9,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 2,
+      "dmg": 20,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "radiance",
+      "flames": 2,
+      "to": [
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 28,
+      "type": "light",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 4,
+      "dmg": 50,
+      "type": "light",
+      "weak": true
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 5,
+      "dmg": 30,
+      "type": "light",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 23,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_hammer",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 0,
+      "dmg": 32,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 2
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_page",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 12,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 5,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 2,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "radiance",
+      "flames": 0,
+      "to": [
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 14,
+      "type": "light",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 4,
+      "dmg": 22,
+      "type": "light",
+      "weak": true
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 5,
+      "dmg": 14,
+      "type": "light",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 25,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "bulwark",
+      "flames": 2,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 11,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 3
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_page",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 12,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 6,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 2,
+      "dmg": 7,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "loose",
+      "flames": 1,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 4,
+      "dmg": 15,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "ko",
+      "u": 4
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "read",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "reveal",
+      "u": 3,
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_hammer",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 15,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 10,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "bulwark",
+      "flames": 1,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "round",
+      "n": 4
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "read",
+      "flames": 0,
+      "to": [
+       5
+      ]
+     },
+     {
+      "t": "reveal",
+      "u": 5,
+      "n": 0
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_hammer",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 15,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 11,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "round",
+      "n": 5
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "hail",
+      "flames": 0,
+      "to": [
+       3,
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 19,
+      "type": "frost",
+      "weak": true
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 5,
+      "dmg": 19,
+      "type": "frost",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 0
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 5,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 5,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 6
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 0
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_hammer",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 13,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 3,
+      "to": [
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 5,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 5,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 5,
+      "dmg": 14,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 5,
+      "dmg": 14,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 5
+     },
+     {
+      "t": "round",
+      "n": 7
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "read",
+      "flames": 2,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "reveal",
+      "u": 3,
+      "n": 0
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 10,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 8
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "lamp",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 14,
+      "type": "blunt",
+      "weak": true
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 14,
+      "type": "blunt",
+      "weak": true
+     },
+     {
+      "t": "shatter",
+      "u": 3
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "cast",
+      "flames": 2,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 77,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 3
+     },
+     {
+      "t": "end",
+      "win": true,
+      "xp": 56,
+      "coins": 33,
+      "ups": 1
+     }
+    ],
+    "after": {
+     "lv": 5,
+     "xp": 17,
+     "coins": 161,
+     "tonics": 0,
+     "gear": 0,
+     "hp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1,
+      "sefa": 1
+     },
+     "sp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1,
+      "sefa": 1
+     },
+     "known": {
+      "gloop": [
+       "blade"
+      ],
+      "capling": [
+       "fire",
+       "pierce"
+      ],
+      "pagewing": [
+       "pierce",
+       "light"
+      ],
+      "imp": [
+       "frost",
+       "blunt"
+      ]
+     }
+    }
+   },
+   {
+    "foes": [
+     "warden"
+    ],
+    "events": [
+     {
+      "t": "round",
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "hail",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 33,
+      "type": "frost",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 22,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "bulwark",
+      "flames": 1,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_key",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 12,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_key",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 12,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 2
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "rime",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 28,
+      "type": "frost",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "radiance",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 31,
+      "type": "light",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_lift",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "charge",
+      "u": 3,
+      "text": "Shatter it before it swings!"
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_lock",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 37,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 17,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 41,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 3
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "read",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "reveal",
+      "u": 3,
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "loose",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 14,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_key",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 6,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_key",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 5,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 4
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "rime",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 27,
+      "type": "frost",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 0
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "bulwark",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_lift",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "charge",
+      "u": 3,
+      "text": "Shatter it before it swings!"
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_lock",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 19,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 19,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 40,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 5
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "lamp",
+      "flames": 3,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 10,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 10,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 11,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 11,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_key",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 5,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_key",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 5,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 6
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "loose",
+      "flames": 3,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 13,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "shatter",
+      "u": 3
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 26,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 26,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 26,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 0
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "bulwark",
+      "flames": 1,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "round",
+      "n": 7
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 0
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "recover",
+      "u": 3
+     },
+     {
+      "t": "round",
+      "n": 8
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "mend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 1,
+      "amt": 46,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 32,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 3,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 14,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 14,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 15,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_lift",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "charge",
+      "u": 3,
+      "text": "Shatter it before it swings!"
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_lock",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 40,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 17,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 41,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 2
+     },
+     {
+      "t": "round",
+      "n": 9
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "lamp",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 10,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 11,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "bulwark",
+      "flames": 1,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_key",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 11,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_key",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 12,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 10
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 20,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "bulwark",
+      "flames": 1,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_lift",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "charge",
+      "u": 3,
+      "text": "Shatter it before it swings!"
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_lock",
+      "flames": 0,
+      "to": [
+       0,
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 41,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 0
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 19,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 11
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 14,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_key",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 11,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_key",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 11,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 12
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 14,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_lift",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "charge",
+      "u": 3,
+      "text": "Shatter it before it swings!"
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_lock",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 17,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 13
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_key",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 21,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 1
+     },
+     {
+      "t": "end",
+      "win": false,
+      "xp": 0,
+      "coins": 0,
+      "ups": 0
+     }
+    ],
+    "after": {
+     "lv": 5,
+     "xp": 17,
+     "coins": 161,
+     "tonics": 0,
+     "gear": 1,
+     "hp": {
+      "tobin": 0.15,
+      "maren": 0.15,
+      "ally": 1,
+      "sefa": 0.15
+     },
+     "sp": {
+      "tobin": 0.3125,
+      "maren": 0.16666666666666666,
+      "ally": 1,
+      "sefa": 0.475
+     },
+     "known": {
+      "gloop": [
+       "blade"
+      ],
+      "capling": [
+       "fire",
+       "pierce"
+      ],
+      "pagewing": [
+       "pierce",
+       "light"
+      ],
+      "imp": [
+       "frost",
+       "blunt"
+      ],
+      "warden": [
+       "frost",
+       "light",
+       "pierce"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "seed": 3,
+  "fights": [
+   {
+    "foes": [
+     "gloop",
+     "gloop"
+    ],
+    "events": [
+     {
+      "t": "round",
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 2,
+      "dmg": 20,
+      "type": "fire",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 0,
+      "dmg": 15,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 6,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 2
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 3,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 57,
+      "type": "fire",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 0,
+      "dmg": 14,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 6,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 3
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "lamp",
+      "flames": 2,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 2,
+      "dmg": 9,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 2,
+      "dmg": 9,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 2,
+      "dmg": 9,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "cast",
+      "flames": 1,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 2,
+      "dmg": 27,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 15,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 4
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "tonic",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 0,
+      "amt": 32,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "tonic",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 1,
+      "amt": 43,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 13,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 5
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 2,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 45,
+      "type": "fire",
+      "weak": true
+     },
+     {
+      "t": "ko",
+      "u": 3
+     },
+     {
+      "t": "end",
+      "win": true,
+      "xp": 22,
+      "coins": 10,
+      "ups": 0
+     }
+    ],
+    "after": {
+     "lv": 1,
+     "xp": 22,
+     "coins": 10,
+     "tonics": 0,
+     "gear": 0,
+     "hp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1
+     },
+     "sp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1
+     },
+     "known": {
+      "gloop": [
+       "fire"
+      ]
+     }
+    }
+   },
+   {
+    "foes": [
+     "capling",
+     "gloop"
+    ],
+    "events": [
+     {
+      "t": "round",
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "tonic",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 0,
+      "amt": 32,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_spore",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 11,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 8,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 5,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "tonic",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 1,
+      "amt": 43,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 13,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 2
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "rime",
+      "flames": 0,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 4,
+      "dmg": 17,
+      "type": "frost",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "lamp",
+      "flames": 3,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 8,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 8,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 8,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 8,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_spore",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 11,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 9,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 11,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 11,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 13,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 3
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "rime",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 25,
+      "type": "frost",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 17,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 31,
+      "type": "fire",
+      "weak": true
+     },
+     {
+      "t": "ko",
+      "u": 3
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "cast",
+      "flames": 0,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 4,
+      "dmg": 16,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 16,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 4
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "rime",
+      "flames": 0,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 4,
+      "dmg": 16,
+      "type": "frost",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 0,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 4,
+      "dmg": 22,
+      "type": "fire",
+      "weak": true
+     },
+     {
+      "t": "ko",
+      "u": 4
+     },
+     {
+      "t": "end",
+      "win": true,
+      "xp": 24,
+      "coins": 12,
+      "ups": 1
+     }
+    ],
+    "after": {
+     "lv": 2,
+     "xp": 12,
+     "coins": 22,
+     "tonics": 0,
+     "gear": 0,
+     "hp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1,
+      "sefa": 1
+     },
+     "sp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1,
+      "sefa": 1
+     },
+     "known": {
+      "gloop": [
+       "fire"
+      ],
+      "capling": [
+       "fire"
+      ]
+     }
+    }
+   },
+   {
+    "foes": [
+     "capling",
+     "gloop",
+     "capling"
+    ],
+    "events": [
+     {
+      "t": "round",
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "rime",
+      "flames": 1,
+      "to": [
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 5,
+      "dmg": 29,
+      "type": "frost",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "lamp",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 9,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_spore",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 9,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 8,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 10,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_spore",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 0,
+      "dmg": 10,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 8,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 2,
+      "dmg": 11,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "bulwark",
+      "flames": 1,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 7,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 2
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "mend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 2,
+      "amt": 32,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "read",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "reveal",
+      "u": 3,
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_spore",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 10,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 5,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 10,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_spore",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 0,
+      "dmg": 9,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 5,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 2,
+      "dmg": 10,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "bulwark",
+      "flames": 2,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 7,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 3
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "read",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "reveal",
+      "u": 3,
+      "n": 0
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "rime",
+      "flames": 1,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 4,
+      "dmg": 32,
+      "type": "frost",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_spore",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 0,
+      "dmg": 10,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 4,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 2,
+      "dmg": 11,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_spore",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 10,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 4,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 10,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 7,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 4
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 0
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "cast",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 25,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 8,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 7,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 6,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 5
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "loose",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 12,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "shatter",
+      "u": 3
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "lamp",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 18,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 3
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 7,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 3,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 6
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "rime",
+      "flames": 3,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 4,
+      "dmg": 54,
+      "type": "frost",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 4
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 1,
+      "to": [
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 5,
+      "dmg": 36,
+      "type": "fire",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 0,
+      "dmg": 16,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 0
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "round",
+      "n": 7
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "loose",
+      "flames": 1,
+      "to": [
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 5,
+      "dmg": 12,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "ko",
+      "u": 5
+     },
+     {
+      "t": "end",
+      "win": true,
+      "xp": 37,
+      "coins": 19,
+      "ups": 0
+     }
+    ],
+    "after": {
+     "lv": 2,
+     "xp": 49,
+     "coins": 41,
+     "tonics": 0,
+     "gear": 0,
+     "hp": {
+      "tobin": 0.5,
+      "maren": 0.5,
+      "ally": 1,
+      "sefa": 0.7192307692307692
+     },
+     "sp": {
+      "tobin": 1,
+      "maren": 0.6833333333333333,
+      "ally": 1,
+      "sefa": 0.7833333333333333
+     },
+     "known": {
+      "gloop": [
+       "fire"
+      ],
+      "capling": [
+       "fire",
+       "pierce"
+      ]
+     }
+    }
+   },
+   {
+    "foes": [
+     "pagewing",
+     "capling"
+    ],
+    "events": [
+     {
+      "t": "round",
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 22,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "mend",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 0,
+      "amt": 30,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 23,
+      "type": "fire",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "bulwark",
+      "flames": 1,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 7,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 2
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 10,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "mend",
+      "flames": 2,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 0,
+      "amt": 59,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 7,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 0,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 4,
+      "dmg": 24,
+      "type": "fire",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 11,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 3
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_page",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 7,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 7,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 0
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "bulwark",
+      "flames": 1,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 8,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 4
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 9,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 0
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_spore",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 5,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 4,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 2,
+      "dmg": 5,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "cast",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 36,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "round",
+      "n": 5
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_page",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 7,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 6,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 7,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "mend",
+      "flames": 3,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 2,
+      "amt": 73,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 7,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 37,
+      "type": "fire",
+      "weak": true
+     },
+     {
+      "t": "ko",
+      "u": 3
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "round",
+      "n": 6
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "lamp",
+      "flames": 0,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 4,
+      "dmg": 9,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "bulwark",
+      "flames": 3,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_spore",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 10,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 4,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 2,
+      "dmg": 5,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 7
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "rime",
+      "flames": 3,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 4,
+      "dmg": 50,
+      "type": "frost",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 4
+     },
+     {
+      "t": "end",
+      "win": true,
+      "xp": 29,
+      "coins": 16,
+      "ups": 1
+     }
+    ],
+    "after": {
+     "lv": 3,
+     "xp": 28,
+     "coins": 82,
+     "tonics": 0,
+     "gear": 0,
+     "hp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1,
+      "sefa": 1
+     },
+     "sp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1,
+      "sefa": 1
+     },
+     "known": {
+      "gloop": [
+       "fire"
+      ],
+      "capling": [
+       "fire",
+       "pierce"
+      ],
+      "pagewing": [
+       "fire",
+       "pierce"
+      ]
+     }
+    }
+   },
+   {
+    "foes": [
+     "pagewing",
+     "capling",
+     "pagewing"
+    ],
+    "events": [
+     {
+      "t": "round",
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 21,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "lamp",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 10,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 0,
+      "dmg": 19,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 2,
+      "dmg": 8,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "cast",
+      "flames": 3,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 71,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "round",
+      "n": 2
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_page",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 0,
+      "dmg": 12,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 11,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 2,
+      "dmg": 7,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_page",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 10,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 7,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "mend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 2,
+      "amt": 35,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 2,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 4,
+      "dmg": 54,
+      "type": "fire",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_spore",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 9,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 8,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 2,
+      "dmg": 9,
+      "type": "pierce",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "round",
+      "n": 3
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 2,
+      "dmg": 20,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "mend",
+      "flames": 1,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 2,
+      "amt": 54,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_page",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 6,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 14,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 0
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 8,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "round",
+      "n": 4
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "mend",
+      "flames": 1,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 2,
+      "amt": 50,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 8,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_page",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 6,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 6,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 14,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 0
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 6,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "bulwark",
+      "flames": 3,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "round",
+      "n": 5
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 9,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "rime",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 33,
+      "type": "frost",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 3
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 9,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "radiance",
+      "flames": 2,
+      "to": [
+       4,
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 4,
+      "dmg": 30,
+      "type": "light",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 4
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 5,
+      "dmg": 43,
+      "type": "light",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "bulwark",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "round",
+      "n": 6
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 9,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 0
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "rime",
+      "flames": 3,
+      "to": [
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 5,
+      "dmg": 53,
+      "type": "frost",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 5
+     },
+     {
+      "t": "end",
+      "win": true,
+      "xp": 45,
+      "coins": 25,
+      "ups": 1
+     }
+    ],
+    "after": {
+     "lv": 4,
+     "xp": 7,
+     "coins": 107,
+     "tonics": 0,
+     "gear": 0,
+     "hp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1,
+      "sefa": 1
+     },
+     "sp": {
+      "tobin": 1,
+      "maren": 1,
+      "ally": 1,
+      "sefa": 1
+     },
+     "known": {
+      "gloop": [
+       "fire"
+      ],
+      "capling": [
+       "fire",
+       "pierce"
+      ],
+      "pagewing": [
+       "fire",
+       "pierce",
+       "light"
+      ]
+     }
+    }
+   },
+   {
+    "foes": [
+     "imp",
+     "pagewing"
+    ],
+    "events": [
+     {
+      "t": "round",
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 28,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "tonic",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 2,
+      "amt": 41,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_page",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 12,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 11,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 2,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_hammer",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 32,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "bulwark",
+      "flames": 1,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "round",
+      "n": 2
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 9,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "tonic",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 0,
+      "amt": 47,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_hammer",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 14,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "whirl",
+      "flames": 1,
+      "to": [
+       3,
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 20,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 4,
+      "dmg": 23,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 3
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "hail",
+      "flames": 2,
+      "to": [
+       3,
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 39,
+      "type": "frost",
+      "weak": true
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 4,
+      "dmg": 34,
+      "type": "frost",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 9,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "lamp",
+      "flames": 0,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 4,
+      "dmg": 12,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 10,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "cast",
+      "flames": 1,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 4,
+      "dmg": 48,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "ko",
+      "u": 4
+     },
+     {
+      "t": "round",
+      "n": 4
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 19,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 13,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 3
+     },
+     {
+      "t": "end",
+      "win": true,
+      "xp": 36,
+      "coins": 21,
+      "ups": 0
+     }
+    ],
+    "after": {
+     "lv": 4,
+     "xp": 43,
+     "coins": 128,
+     "tonics": 0,
+     "gear": 0,
+     "hp": {
+      "tobin": 1,
+      "maren": 0.9259999999999999,
+      "ally": 1,
+      "sefa": 1
+     },
+     "sp": {
+      "tobin": 1,
+      "maren": 0.6681818181818182,
+      "ally": 1,
+      "sefa": 1
+     },
+     "known": {
+      "gloop": [
+       "fire"
+      ],
+      "capling": [
+       "fire",
+       "pierce"
+      ],
+      "pagewing": [
+       "fire",
+       "pierce",
+       "light"
+      ],
+      "imp": [
+       "frost"
+      ]
+     }
+    }
+   },
+   {
+    "foes": [
+     "imp",
+     "pagewing",
+     "imp"
+    ],
+    "events": [
+     {
+      "t": "round",
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 2,
+      "dmg": 21,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "rime",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 38,
+      "type": "frost",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "read",
+      "flames": 0,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "reveal",
+      "u": 4,
+      "n": 0
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_hammer",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 35,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 18,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "whirl",
+      "flames": 1,
+      "to": [
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 22,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 4,
+      "dmg": 27,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 5,
+      "dmg": 22,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 2
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 2,
+      "dmg": 10,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 1,
+      "to": [
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 5,
+      "dmg": 31,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_hammer",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 33,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 2,
+      "dmg": 12,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 1,
+      "to": [
+       5
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 5,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 5,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 3
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 0,
+      "dmg": 20,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "read",
+      "flames": 2,
+      "to": [
+       4
+      ]
+     },
+     {
+      "t": "reveal",
+      "u": 4,
+      "n": 0
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_hammer",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 32,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_hammer",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 0,
+      "dmg": 30,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 0
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 12,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 4
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 2,
+      "dmg": 10,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "bulwark",
+      "flames": 1,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 10,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_hammer",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 14,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 5
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 9,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_hammer",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 14,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 10,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "bulwark",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "round",
+      "n": 6
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 8,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_hammer",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 15,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_hammer",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 14,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 7
+     },
+     {
+      "t": "use",
+      "u": 4,
+      "skill": "f_slam",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 4,
+      "to": 1,
+      "dmg": 9,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 5,
+      "skill": "f_hammer",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 5,
+      "to": 1,
+      "dmg": 13,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 1
+     },
+     {
+      "t": "end",
+      "win": false,
+      "xp": 0,
+      "coins": 0,
+      "ups": 0
+     }
+    ],
+    "after": {
+     "lv": 4,
+     "xp": 43,
+     "coins": 128,
+     "tonics": 0,
+     "gear": 0,
+     "hp": {
+      "tobin": 0.15,
+      "maren": 0.15,
+      "ally": 1,
+      "sefa": 0.15
+     },
+     "sp": {
+      "tobin": 0.7241379310344828,
+      "maren": 0.3181818181818182,
+      "ally": 1,
+      "sefa": 0.8918918918918919
+     },
+     "known": {
+      "gloop": [
+       "fire"
+      ],
+      "capling": [
+       "fire",
+       "pierce"
+      ],
+      "pagewing": [
+       "fire",
+       "pierce",
+       "light"
+      ],
+      "imp": [
+       "frost"
+      ]
+     }
+    }
+   },
+   {
+    "foes": [
+     "warden"
+    ],
+    "events": [
+     {
+      "t": "round",
+      "n": 1
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "hail",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 31,
+      "type": "frost",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       0
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 0
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "bulwark",
+      "flames": 1,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_key",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 11,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_key",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 11,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 2
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "loose",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 13,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "lamp",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 10,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_lift",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "charge",
+      "u": 3,
+      "text": "Shatter it before it swings!"
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "cast",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 38,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_lock",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 41,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 19,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 43,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 3
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "mend",
+      "flames": 2,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 1,
+      "amt": 82,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "lamp",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 10,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "cast",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 40,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_key",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 12,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_key",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 12,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 4
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "loose",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 13,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "radiance",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 19,
+      "type": "light",
+      "weak": true
+     },
+     {
+      "t": "shatter",
+      "u": 3
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "bulwark",
+      "flames": 3,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "round",
+      "n": 5
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 2
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "read",
+      "flames": 2,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "reveal",
+      "u": 3,
+      "n": 0
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "cast",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 44,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "recover",
+      "u": 3
+     },
+     {
+      "t": "round",
+      "n": 6
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "mend",
+      "flames": 1,
+      "to": [
+       2
+      ]
+     },
+     {
+      "t": "heal",
+      "to": 2,
+      "amt": 64,
+      "up": false
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "kindle",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 17,
+      "type": "fire",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_lift",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "charge",
+      "u": 3,
+      "text": "Shatter it before it swings!"
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_lock",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 42,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 10,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 45,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 7
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "loose",
+      "flames": 3,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 12,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 13,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 13,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 12,
+      "type": "pierce",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "lamp",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 0,
+      "to": 3,
+      "dmg": 10,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_key",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 6,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 12,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_key",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 12,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 8
+     },
+     {
+      "t": "use",
+      "u": 2,
+      "skill": "hail",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 2,
+      "to": 3,
+      "dmg": 20,
+      "type": "frost",
+      "weak": true
+     },
+     {
+      "t": "use",
+      "u": 0,
+      "skill": "read",
+      "flames": 2,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "reveal",
+      "u": 3,
+      "n": 0
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_lift",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "charge",
+      "u": 3,
+      "text": "Shatter it before it swings!"
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "defend",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "guard",
+      "u": 1
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_lock",
+      "flames": 0,
+      "to": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 0,
+      "dmg": 41,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 0
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 16,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 2,
+      "dmg": 43,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 2
+     },
+     {
+      "t": "round",
+      "n": 9
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 1,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_key",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 21,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_key",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 22,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "round",
+      "n": 10
+     },
+     {
+      "t": "use",
+      "u": 1,
+      "skill": "hew",
+      "flames": 2,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 12,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "hit",
+      "u": 1,
+      "to": 3,
+      "dmg": 13,
+      "type": "blade",
+      "weak": false
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_lift",
+      "flames": 0,
+      "to": [
+       3
+      ]
+     },
+     {
+      "t": "charge",
+      "u": 3,
+      "text": "Shatter it before it swings!"
+     },
+     {
+      "t": "use",
+      "u": 3,
+      "skill": "f_lock",
+      "flames": 0,
+      "to": [
+       1
+      ]
+     },
+     {
+      "t": "hit",
+      "u": 3,
+      "to": 1,
+      "dmg": 36,
+      "type": "blunt",
+      "weak": false
+     },
+     {
+      "t": "ko",
+      "u": 1
+     },
+     {
+      "t": "end",
+      "win": false,
+      "xp": 0,
+      "coins": 0,
+      "ups": 0
+     }
+    ],
+    "after": {
+     "lv": 4,
+     "xp": 43,
+     "coins": 128,
+     "tonics": 0,
+     "gear": 1,
+     "hp": {
+      "tobin": 0.15,
+      "maren": 0.15,
+      "ally": 1,
+      "sefa": 0.15
+     },
+     "sp": {
+      "tobin": 0.4482758620689655,
+      "maren": 0.09090909090909091,
+      "ally": 1,
+      "sefa": 0.2972972972972973
+     },
+     "known": {
+      "gloop": [
+       "fire"
+      ],
+      "capling": [
+       "fire",
+       "pierce"
+      ],
+      "pagewing": [
+       "fire",
+       "pierce",
+       "light"
+      ],
+      "imp": [
+       "frost"
+      ],
+      "warden": [
+       "frost",
+       "pierce",
+       "light"
+      ]
+     }
+    }
+   }
+  ]
+ }
+]

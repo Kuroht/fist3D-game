@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/skill_def.gd" id="1_wblbc"]
+
+[resource]
+script = ExtResource("1_wblbc")
+id = "engulf"
+display_name = "Engulf"
+stat = "atk"
+sp_cost = 4
+target = "self"
+wall_rounds = 2
+info = "Draws every attack and takes 45% less damage for 2 rounds."

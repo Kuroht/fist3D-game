@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/skill_def.gd" id="1_a2ig3"]
+
+[resource]
+script = ExtResource("1_a2ig3")
+id = "f_lift"
+display_name = "Raises the great key"
+target = "self"
+charge_move = "f_lock"
+tell = "Shatter it before it swings!"

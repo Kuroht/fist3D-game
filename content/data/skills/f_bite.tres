@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/skill_def.gd" id="1_vm3di"]
+
+[resource]
+script = ExtResource("1_vm3di")
+id = "f_bite"
+display_name = "Cold bite"
+damage_type = "frost"
+stat = "atk"
+power = 1.15

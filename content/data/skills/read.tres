@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/skill_def.gd" id="1_d4h6r"]
+
+[resource]
+script = ExtResource("1_d4h6r")
+id = "read"
+display_name = "Read"
+stat = "mag"
+sp_cost = 2
+reveal = true
+info = "Reveals two weaknesses."

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/skill_def.gd" id="1_kou07"]
+
+[resource]
+script = ExtResource("1_kou07")
+id = "f_swell"
+display_name = "Draws in the tide"
+target = "self"
+charge_move = "f_wave"
+tell = "Shatter it, or defend!"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FoeDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/foe_def.gd" id="1_dth2p"]
+
+[resource]
+script = ExtResource("1_dth2p")
+id = "gloop"
+display_name = "Gloop"
+hp = 62
+atk = 21.0
+defense = 3.0
+speed = 5.0
+guard = 2
+weaknesses = Array[String](["blade", "fire"])
+xp = 11
+coins = 5
+move_ids = Array[String](["f_slam"])
+move_weights = Array[int]([1])

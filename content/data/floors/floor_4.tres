@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="FloorDef" format=3]
+
+[ext_resource type="Script" path="res://content/defs/fight_def.gd" id="1_ndf0f"]
+[ext_resource type="Script" path="res://content/defs/floor_def.gd" id="2_m2wis"]
+
+[sub_resource type="Resource" id="Resource_uxrva"]
+script = ExtResource("1_ndf0f")
+foe_ids = Array[String](["imp", "pagewing"])
+
+[sub_resource type="Resource" id="Resource_aianj"]
+script = ExtResource("1_ndf0f")
+foe_ids = Array[String](["imp", "pagewing", "imp"])
+
+[resource]
+script = ExtResource("2_m2wis")
+display_name = "Cold forge"
+theme = "forge"
+fits = "forge"
+fights = Array[ExtResource("1_ndf0f")]([SubResource("Resource_uxrva"), SubResource("Resource_aianj")])
+chest = Dictionary[String, int]({
+"gear": 1
+})

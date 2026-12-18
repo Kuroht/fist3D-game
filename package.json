@@ -5,6 +5,7 @@
   "scripts": {
     "test": "node tools/test.js",
     "content": "node tools/build_content.js",
+    "art": "node tools/make_art.js",
     "golden": "node tools/parity/make_golden.js",
     "balance": "node tools/compare_balance.js",
     "screenshot": "node tools/screenshot.js",

@@ -41,18 +41,36 @@ JS names are noted in brackets in comments, e.g. `shatter_turns  # [shat]`.
   `CURRENT_VERSION` and add a migration step; old saves must keep loading.
 - Full play with keyboard, mouse and gamepad (use input actions, not raw keys).
 
-## Look (from milestone 2)
+## Look: HD-2D (the cellar is the template)
 
-HD-2D: pixel-art `Sprite3D` characters in lit 3D dioramas. Forward+, camera FOV
-25-30 and ~20 degree pitch, 16 pixels per world unit everywhere, nearest filtering,
-Y-billboard, alpha cut, shaded. Depth of field via `CameraAttributesPractical`.
-`WorldEnvironment` with glow, volumetric fog, SSAO. One shadowed key light per
-room, a few warm small lights, one palette and signature light per floor.
+Pixel-art sprites in lit 3D dioramas. `game/world/rooms/cellar/cellar_room.tscn`
+is the reference room: copy it for new rooms. What every room must have
+(`tests/game/test_rooms.gd` checks the starred ones; add new rooms to its `ROOMS`):
+
+- * The `Player` and `DioramaCamera` scenes (FOV 27, 20 degree pitch, depth of
+  field that follows the player via `CameraAttributesPractical`).
+- * One `WorldEnvironment` with its own `environments/<room>_environment.tres`
+  (glow, volumetric fog, SSAO, the room's palette in ambient and fog colours).
+- * Exactly one shadowed light: the room's key light and signature light source
+  (cellar: daylight through a grate, a `SpotLight3D` with a projector texture).
+- A few small warm lights (`wall_lantern.tscn`, `FlickeringLight`), no shadows.
+  Tobin carries a warm lantern light of his own.
+- * 16 pixels per world unit: sprites are `PixelSprite3D` (pixel_size 1/16);
+  environment materials are world-triplanar with `uv1_scale = 16 / texture size`
+  (see `game/world/materials/README.md`).
+- Sprites use `game/world/sprites/pixel_sprite.gdshader`: Y-billboard, shaded with an
+  upward-tilted normal (so overhead lights reach standing sprites), alpha cut, shadows.
+- Open front like a diorama, a band of floor in front of an invisible `FrontFence`
+  with blurred foreground props, and the camera's `follow_min/max` set so the frame
+  never shows past the room.
+- Characters are on render layer 2; floor decals use cull mask 1 so they don't
+  paint onto sprites.
 
 ## Art, names, credits
 
-Placeholder sprites are generated at the right size and density so they can be
-swapped by replacing files. Ask before adding any asset pack (prefer CC0) and
+Placeholder art is drawn by `tools/make_placeholder_art.gd` into `game/art/` at the
+right size and density; swap it by replacing a PNG with one of the same size.
+Textures import lossless with mipmaps (`importer_defaults` in `project.godot`). Ask before adding any asset pack (prefer CC0) and
 record it in `CREDITS.md`. Don't copy characters, names, art, UI or music from
 any existing game, manga or anime.
 
@@ -66,10 +84,12 @@ another one. All commands run from the project folder:
 |----------------------------------|-------------------------------------------------------------|
 | `npm test`                       | Imports the project, runs all headless tests               |
 | `npm run content`                | Rebuilds `content/data/*.tres` from `reference/data.js`    |
+| `npm run art`                    | Draws missing placeholder art (`-- --force` redraws all)  |
 | `npm run golden`                 | Re-records `tests/golden/*.json` from the JS reference     |
 | `npm run balance`                | Runs the balance bot in Node and Godot, compares win rates |
 | `npm run game`                   | Starts the game                                             |
 | `npm run screenshot -- name.png` | Starts the game, saves `screenshots/name.png`, quits       |
+|   `... --hold=move_left --frames=90` | Holds input actions first (to check walking)          |
 
 Headless runs need the class cache, so the scripts run `--import` first.
 New test files must be added to `TEST_FILES` in `tests/run_tests.gd`.
@@ -79,5 +99,5 @@ New test files must be added to `TEST_FILES` in `tests/run_tests.gd`.
 One milestone at a time. At the end of each: `npm test`, take a screenshot and
 look at it, commit, tell the user what to try, then stop and wait.
 
-1. Rules (done)  2. One good-looking room  3. One full battle  4. The climb
+1. Rules (done)  2. One good-looking room (done)  3. One full battle  4. The climb
 5. The tower  6. The expedition  7. Polish

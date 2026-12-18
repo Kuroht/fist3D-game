@@ -13,6 +13,7 @@ const TEST_FILES: Array[String] = [
 	"res://tests/sim/test_tower.gd",
 	"res://tests/sim/test_save.gd",
 	"res://tests/parity/test_parity.gd",
+	"res://tests/game/test_rooms.gd",
 ]
 
 
@@ -31,6 +32,12 @@ class ErrorCounter:
 
 
 func _initialize() -> void:
+	# Wait for the first frame: before it, the scene tree isn't running yet,
+	# so nodes that tests add to it wouldn't get their _ready() call.
+	process_frame.connect(_run_all, CONNECT_ONE_SHOT)
+
+
+func _run_all() -> void:
 	var errors := ErrorCounter.new()
 	OS.add_logger(errors)
 	var passed := 0

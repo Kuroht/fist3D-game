@@ -1,0 +1,148 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://game/world/rooms/room.gd" id="1_room"]
+[ext_resource type="Script" path="res://game/world/rooms/room_geometry.gd" id="2_geometry"]
+[ext_resource type="Material" path="res://game/world/materials/cellar_floor.tres" id="3_floor"]
+[ext_resource type="Material" path="res://game/world/materials/cellar_wall.tres" id="4_wall"]
+[ext_resource type="Material" path="res://game/world/materials/stone_block.tres" id="5_stone"]
+[ext_resource type="PackedScene" path="res://game/world/player/player.tscn" id="6_player"]
+[ext_resource type="PackedScene" path="res://game/world/camera/diorama_camera.tscn" id="7_camera"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_front"]
+size = Vector3(17, 3, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_stairs"]
+size = Vector3(1.8, 2, 1.2)
+
+; Every floor of the tower is built on this shell: a 16 x 9 unit room, open
+; at the front like a diorama, with stairs up behind a doorway at the back
+; right. A floor's room inherits this scene and adds its own environment,
+; key light, warm lights, props and materials (set on Geometry).
+; Copy game/world/rooms/cellar/cellar_room.tscn to start a new one.
+[node name="RoomShell" type="Node3D"]
+script = ExtResource("1_room")
+
+[node name="Geometry" type="Node3D" parent="."]
+script = ExtResource("2_geometry")
+floor_material = ExtResource("3_floor")
+wall_material = ExtResource("4_wall")
+trim_material = ExtResource("5_stone")
+
+[node name="Floor" type="CSGBox3D" parent="Geometry" groups=["floor_surface"]]
+position = Vector3(0, -0.75, 0.75)
+use_collision = true
+size = Vector3(16, 1.5, 11.5)
+
+[node name="FrontLip" type="CSGBox3D" parent="Geometry" groups=["trim_surface"]]
+position = Vector3(0, -0.78, 6.7)
+size = Vector3(16.4, 1.6, 0.4)
+
+[node name="BackWall" type="CSGCombiner3D" parent="Geometry"]
+use_collision = true
+
+[node name="Wall" type="CSGBox3D" parent="Geometry/BackWall" groups=["wall_surface"]]
+position = Vector3(0, 2.5, -5)
+size = Vector3(17, 5, 1)
+
+[node name="Doorway" type="CSGBox3D" parent="Geometry/BackWall"]
+position = Vector3(5.5, 1.5, -5)
+operation = 2
+size = Vector3(2, 3, 1.4)
+
+[node name="LeftWall" type="CSGBox3D" parent="Geometry" groups=["wall_surface"]]
+position = Vector3(-8.5, 2.5, 0.5)
+use_collision = true
+size = Vector3(1, 5, 12)
+
+[node name="RightWall" type="CSGBox3D" parent="Geometry" groups=["wall_surface"]]
+position = Vector3(8.5, 2.5, 0.5)
+use_collision = true
+size = Vector3(1, 5, 12)
+
+[node name="PillarLeft" type="CSGBox3D" parent="Geometry" groups=["trim_surface"]]
+position = Vector3(-4, 2.5, -4.2)
+use_collision = true
+size = Vector3(1, 5, 0.6)
+
+[node name="PillarRight" type="CSGBox3D" parent="Geometry" groups=["trim_surface"]]
+position = Vector3(1.5, 2.5, -4.2)
+use_collision = true
+size = Vector3(1, 5, 0.6)
+
+[node name="DoorJambLeft" type="CSGBox3D" parent="Geometry" groups=["trim_surface"]]
+position = Vector3(4.3, 1.5, -4.3)
+use_collision = true
+size = Vector3(0.4, 3, 0.4)
+
+[node name="DoorJambRight" type="CSGBox3D" parent="Geometry" groups=["trim_surface"]]
+position = Vector3(6.7, 1.5, -4.3)
+use_collision = true
+size = Vector3(0.4, 3, 0.4)
+
+[node name="DoorLintel" type="CSGBox3D" parent="Geometry" groups=["trim_surface"]]
+position = Vector3(5.5, 3.25, -4.3)
+size = Vector3(2.8, 0.5, 0.5)
+
+[node name="StairFloor" type="CSGBox3D" parent="Geometry" groups=["trim_surface"]]
+position = Vector3(5.5, -0.75, -7.5)
+size = Vector3(3, 1.5, 4)
+
+[node name="Step1" type="CSGBox3D" parent="Geometry" groups=["trim_surface"]]
+position = Vector3(5.5, 0.25, -6.5)
+size = Vector3(2, 0.5, 1)
+
+[node name="Step2" type="CSGBox3D" parent="Geometry" groups=["trim_surface"]]
+position = Vector3(5.5, 0.5, -7.5)
+size = Vector3(2, 1, 1)
+
+[node name="Step3" type="CSGBox3D" parent="Geometry" groups=["trim_surface"]]
+position = Vector3(5.5, 0.75, -8.5)
+size = Vector3(2, 1.5, 1)
+
+[node name="StairWallLeft" type="CSGBox3D" parent="Geometry" groups=["wall_surface"]]
+position = Vector3(4.25, 2.5, -7.5)
+size = Vector3(0.5, 5, 4)
+
+[node name="StairWallRight" type="CSGBox3D" parent="Geometry" groups=["wall_surface"]]
+position = Vector3(6.75, 2.5, -7.5)
+size = Vector3(0.5, 5, 4)
+
+[node name="StairWallBack" type="CSGBox3D" parent="Geometry" groups=["wall_surface"]]
+position = Vector3(5.5, 2.5, -9.25)
+size = Vector3(3, 5, 0.5)
+
+[node name="FrontFence" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.5, 5)
+
+[node name="Shape" type="CollisionShape3D" parent="FrontFence"]
+shape = SubResource("BoxShape3D_front")
+
+[node name="StairsUp" type="Area3D" parent="."]
+position = Vector3(5.5, 1, -5.6)
+
+[node name="Shape" type="CollisionShape3D" parent="StairsUp"]
+shape = SubResource("BoxShape3D_stairs")
+
+[node name="Arrival" type="Marker3D" parent="."]
+position = Vector3(-6, 0, 2.5)
+
+[node name="ChestSpot" type="Marker3D" parent="."]
+position = Vector3(7, 0, -3.2)
+
+[node name="FightSpot1" type="Marker3D" parent="."]
+position = Vector3(-1.5, 0, 1)
+
+[node name="FightSpot2" type="Marker3D" parent="."]
+position = Vector3(3.5, 0, -1.8)
+
+[node name="BattleSpot" type="Marker3D" parent="."]
+position = Vector3(0, 0, -0.8)
+
+[node name="Player" parent="." instance=ExtResource("6_player")]
+position = Vector3(-6, 0, 2.5)
+
+[node name="DioramaCamera" parent="." instance=ExtResource("7_camera")]
+target_path = NodePath("../Player")
+follow_min = Vector2(-3, -2.5)
+follow_max = Vector2(3, -1)
+current = true

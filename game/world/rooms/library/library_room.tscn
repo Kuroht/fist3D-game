@@ -1,0 +1,112 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="PackedScene" path="res://game/world/rooms/room_shell.tscn" id="1_shell"]
+[ext_resource type="Environment" path="res://game/world/environments/library_environment.tres" id="2_env"]
+[ext_resource type="Material" path="res://game/world/materials/library_floor.tres" id="3_floor"]
+[ext_resource type="Material" path="res://game/world/materials/library_wall.tres" id="4_wall"]
+[ext_resource type="Material" path="res://game/world/materials/library_trim.tres" id="5_trim"]
+[ext_resource type="Texture2D" path="res://game/art/lights/window_projector.png" id="6_window"]
+[ext_resource type="PackedScene" path="res://game/world/props/candles.tscn" id="7_candles"]
+[ext_resource type="Script" path="res://game/world/props/flickering_light.gd" id="8_flicker"]
+
+[sub_resource type="StandardMaterial3D" id="Material_water"]
+transparency = 1
+albedo_color = Color(0.22, 0.42, 0.55, 0.55)
+metallic = 0.6
+roughness = 0.02
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_water"]
+material = SubResource("Material_water")
+size = Vector2(8, 6)
+
+; Floor 3: the Flooded library. Shelves of hand-written lists of names, half
+; under water. Signature light: cold moonlight through a tall arched window
+; on the left (KeyLight, the only shadow-casting light, with a window-shaped
+; projector so the bars show in the fog), against warm candles.
+[node name="LibraryRoom" instance=ExtResource("1_shell")]
+floor_index = 2
+arrival_talk = "library"
+
+[node name="Geometry" parent="." index="0"]
+floor_material = ExtResource("3_floor")
+wall_material = ExtResource("4_wall")
+trim_material = ExtResource("5_trim")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("2_env")
+
+[node name="KeyLight" type="SpotLight3D" parent="."]
+position = Vector3(-7.5, 7, -1)
+rotation_degrees = Vector3(-46.8, -98.7, 0)
+light_color = Color(0.72, 0.82, 1, 1)
+light_energy = 6.0
+light_volumetric_fog_energy = 2.5
+light_projector = ExtResource("6_window")
+shadow_enabled = true
+shadow_blur = 1.5
+spot_range = 18.0
+spot_attenuation = 0.6
+spot_angle = 22.0
+spot_angle_attenuation = 1.4
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="ShelfA" type="CSGBox3D" parent="Props"]
+position = Vector3(-6.2, 1.5, -4.1)
+use_collision = true
+size = Vector3(2.6, 3, 0.8)
+material = ExtResource("4_wall")
+
+[node name="ShelfB" type="CSGBox3D" parent="Props"]
+position = Vector3(-1.3, 1.25, -4.1)
+use_collision = true
+size = Vector3(3.2, 2.5, 0.8)
+material = ExtResource("4_wall")
+
+[node name="ShelfSide" type="CSGBox3D" parent="Props"]
+position = Vector3(7.6, 1.25, -1)
+use_collision = true
+size = Vector3(0.8, 2.5, 2.6)
+material = ExtResource("4_wall")
+
+[node name="Table" type="CSGBox3D" parent="Props"]
+position = Vector3(3, 0.4, -2.6)
+use_collision = true
+size = Vector3(1.8, 0.8, 0.9)
+material = ExtResource("5_trim")
+
+[node name="ForegroundShelf" type="CSGBox3D" parent="Props"]
+position = Vector3(6.3, 1.5, 5.8)
+size = Vector3(2.4, 3, 0.8)
+material = ExtResource("4_wall")
+
+[node name="ForegroundBooks" type="CSGBox3D" parent="Props"]
+position = Vector3(-5.6, 0.3, 5.7)
+size = Vector3(1.6, 0.6, 1)
+material = ExtResource("4_wall")
+
+[node name="Water" type="MeshInstance3D" parent="."]
+position = Vector3(-4, 0.03, 2)
+mesh = SubResource("PlaneMesh_water")
+
+[node name="CandlesTable" parent="." instance=ExtResource("7_candles")]
+position = Vector3(3, 0.8, -2.6)
+
+[node name="CandlesShelf" parent="." instance=ExtResource("7_candles")]
+position = Vector3(-1.3, 2.5, -3.8)
+
+[node name="CandlesSide" parent="." instance=ExtResource("7_candles")]
+position = Vector3(7.6, 2.5, -1)
+
+[node name="StairGlow" type="OmniLight3D" parent="."]
+position = Vector3(5.5, 2.8, -8)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 1.0
+omni_range = 4.0
+script = ExtResource("8_flicker")
+
+[node name="FrontFill" type="OmniLight3D" parent="."]
+position = Vector3(2, 1.8, 3)
+light_color = Color(0.6, 0.7, 1, 1)
+light_energy = 0.9
+omni_range = 6.0

@@ -1,0 +1,143 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="PackedScene" path="res://game/world/rooms/room_shell.tscn" id="1_shell"]
+[ext_resource type="Environment" path="res://game/world/environments/forge_environment.tres" id="2_env"]
+[ext_resource type="Material" path="res://game/world/materials/forge_floor.tres" id="3_floor"]
+[ext_resource type="Material" path="res://game/world/materials/forge_wall.tres" id="4_wall"]
+[ext_resource type="Material" path="res://game/world/materials/forge_trim.tres" id="5_trim"]
+[ext_resource type="Material" path="res://game/world/materials/embers.tres" id="6_embers"]
+[ext_resource type="Script" path="res://game/world/sprites/pixel_sprite_3d.gd" id="7_sprite"]
+[ext_resource type="Texture2D" path="res://game/art/props/anvil.png" id="8_anvil"]
+[ext_resource type="PackedScene" path="res://game/world/props/wall_lantern.tscn" id="9_lantern"]
+[ext_resource type="Script" path="res://game/world/props/flickering_light.gd" id="10_flicker"]
+
+[sub_resource type="StandardMaterial3D" id="Material_spark"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.6, 0.25, 1)
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_spark"]
+material = SubResource("Material_spark")
+size = Vector2(0.0625, 0.0625)
+
+[sub_resource type="Gradient" id="Gradient_spark"]
+colors = PackedColorArray(1, 0.85, 0.5, 1, 1, 0.3, 0.1, 0)
+
+; Floor 4: the Cold forge. Racks of old tools in grey-blue cold air.
+; Signature light: the last embers of the great hearth in the back wall
+; (KeyLight, the only shadow-casting light), with sparks drifting up.
+[node name="ForgeRoom" instance=ExtResource("1_shell")]
+floor_index = 3
+
+[node name="Geometry" parent="." index="0"]
+floor_material = ExtResource("3_floor")
+wall_material = ExtResource("4_wall")
+trim_material = ExtResource("5_trim")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("2_env")
+
+[node name="KeyLight" type="OmniLight3D" parent="."]
+position = Vector3(-1.2, 1.3, -3.1)
+light_color = Color(1, 0.48, 0.2, 1)
+light_energy = 2.6
+light_volumetric_fog_energy = 1.2
+shadow_enabled = true
+shadow_blur = 1.5
+omni_range = 12.0
+omni_attenuation = 1.0
+script = ExtResource("10_flicker")
+flicker_amount = 0.12
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Hearth" type="CSGBox3D" parent="Props"]
+position = Vector3(-1.2, 0.35, -4.15)
+use_collision = true
+size = Vector3(2.2, 0.7, 0.9)
+material = ExtResource("6_embers")
+
+[node name="HearthLeft" type="CSGBox3D" parent="Props"]
+position = Vector3(-2.6, 0.8, -4.1)
+use_collision = true
+size = Vector3(0.6, 1.6, 1)
+material = ExtResource("5_trim")
+
+[node name="HearthRight" type="CSGBox3D" parent="Props"]
+position = Vector3(0.2, 0.8, -4.1)
+use_collision = true
+size = Vector3(0.6, 1.6, 1)
+material = ExtResource("5_trim")
+
+[node name="Hood" type="CSGBox3D" parent="Props"]
+position = Vector3(-1.2, 2.6, -4.05)
+size = Vector3(3.6, 1.2, 1.1)
+material = ExtResource("5_trim")
+
+[node name="Chimney" type="CSGBox3D" parent="Props"]
+position = Vector3(-1.2, 4, -4.25)
+size = Vector3(2, 1.8, 0.8)
+material = ExtResource("5_trim")
+
+[node name="Rack" type="CSGBox3D" parent="Props"]
+position = Vector3(2.9, 1.3, -4.3)
+size = Vector3(1.8, 0.15, 0.4)
+material = ExtResource("5_trim")
+
+[node name="Quench" type="CSGCylinder3D" parent="Props"]
+position = Vector3(-6.6, 0.45, -3.4)
+use_collision = true
+radius = 0.6
+height = 0.9
+sides = 12
+material = ExtResource("5_trim")
+
+[node name="ForegroundBlock" type="CSGBox3D" parent="Props"]
+position = Vector3(-5.8, 0.6, 5.7)
+size = Vector3(1.6, 1.2, 1)
+material = ExtResource("5_trim")
+
+[node name="ForegroundPillar" type="CSGBox3D" parent="Props"]
+position = Vector3(7.2, 2.5, 6)
+size = Vector3(1, 5, 1)
+material = ExtResource("5_trim")
+
+[node name="Anvil" type="Sprite3D" parent="Props"]
+layers = 2
+position = Vector3(1.4, 0, -2.6)
+texture = ExtResource("8_anvil")
+script = ExtResource("7_sprite")
+
+[node name="Sparks" type="CPUParticles3D" parent="."]
+position = Vector3(-1.2, 0.8, -4)
+amount = 24
+lifetime = 2.2
+mesh = SubResource("QuadMesh_spark")
+emission_shape = 3
+emission_box_extents = Vector3(0.9, 0.1, 0.3)
+direction = Vector3(0, 1, 0.3)
+spread = 20.0
+gravity = Vector3(0, 0.25, 0)
+initial_velocity_min = 0.4
+initial_velocity_max = 0.9
+color_ramp = SubResource("Gradient_spark")
+
+[node name="LanternRight" parent="." instance=ExtResource("9_lantern")]
+position = Vector3(1.5, 2.6, -3.85)
+
+[node name="StairGlow" type="OmniLight3D" parent="."]
+position = Vector3(5.5, 2.8, -8)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 1.0
+omni_range = 4.0
+script = ExtResource("10_flicker")
+
+[node name="FrontFill" type="OmniLight3D" parent="."]
+position = Vector3(2, 1.8, 3)
+light_color = Color(0.6, 0.7, 0.9, 1)
+light_energy = 1.0
+omni_range = 6.0

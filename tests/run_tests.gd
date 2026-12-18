@@ -12,9 +12,11 @@ const TEST_FILES: Array[String] = [
 	"res://tests/sim/test_battle.gd",
 	"res://tests/sim/test_tower.gd",
 	"res://tests/sim/test_save.gd",
+	"res://tests/sim/test_climb.gd",
 	"res://tests/parity/test_parity.gd",
 	"res://tests/game/test_rooms.gd",
 	"res://tests/game/test_battle_stage.gd",
+	"res://tests/game/test_climb_rooms.gd",
 ]
 
 
@@ -39,6 +41,8 @@ func _initialize() -> void:
 
 
 func _run_all() -> void:
+	# Tests must never overwrite the player's save.
+	root.get_node("Session").set("autosave", false)
 	var errors := ErrorCounter.new()
 	OS.add_logger(errors)
 	var passed := 0

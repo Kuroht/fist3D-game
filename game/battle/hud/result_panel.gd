@@ -38,7 +38,7 @@ func show_victory(end_event: BattleEvent, state: GameState) -> void:
 
 func show_defeat() -> void:
 	_set_lines(["The party has fallen."], 32)
-	_add_line("Back to before the fight, to try again.")
+	_add_line("They fall back, rest, and can try again.")
 	_open("Try again")
 
 

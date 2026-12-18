@@ -6,6 +6,10 @@ extends TestCase
 ## Add each new room here.
 const ROOMS: Array[String] = [
 	"res://game/world/rooms/cellar/cellar_room.tscn",
+	"res://game/world/rooms/fungus/fungus_room.tscn",
+	"res://game/world/rooms/library/library_room.tscn",
+	"res://game/world/rooms/forge/forge_room.tscn",
+	"res://game/world/rooms/core/core_room.tscn",
 ]
 
 

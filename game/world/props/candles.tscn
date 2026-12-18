@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game/world/sprites/pixel_sprite_3d.gd" id="1_sprite"]
+[ext_resource type="Texture2D" path="res://game/art/props/candles.png" id="2_candles"]
+[ext_resource type="Script" path="res://game/world/props/flickering_light.gd" id="3_flicker"]
+
+; A few candles with a small warm light. No shadows (the room's key light
+; is the only one that casts them).
+[node name="Candles" type="Node3D"]
+
+[node name="Sprite" type="Sprite3D" parent="."]
+texture = ExtResource("2_candles")
+script = ExtResource("1_sprite")
+emission_energy = 1.5
+
+[node name="Light" type="OmniLight3D" parent="."]
+position = Vector3(0, 0.6, 0.2)
+light_color = Color(1, 0.7, 0.4, 1)
+light_energy = 1.2
+light_volumetric_fog_energy = 0.8
+omni_range = 3.5
+omni_attenuation = 1.4
+script = ExtResource("3_flicker")

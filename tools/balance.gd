@@ -42,27 +42,30 @@ func _initialize() -> void:
 func _play_run(run: int, smart: bool, rows: Dictionary[String, Row]) -> void:
 	var rng := Rng.new(run * 7 + 1)
 	var state := GameState.new_game()
-	var floors := Content.data().floors
-	for floor_index: int in floors.size():
-		var floor_def := floors[floor_index]
-		if floor_index == 1:
-			state.party.append("sefa")
-		PartyRules.rest(state)
-		for fight_index: int in floor_def.fights.size():
+	# The climb goes through sim/climb.gd, the same rules the game uses.
+	Climb.arrive(state)
+	while true:
+		while not Climb.floor_cleared(state):
+			var label := "F%d.%d" % [state.floor_index + 1, state.fight_index + 1]
 			var tries := 0
 			while true:
-				var result := _fight(state, floor_def.fights[fight_index].foe_ids, rng, smart, false)
+				var result := _fight(state, Climb.next_foes(state), rng, smart, false)
 				if tries == 0:
-					_add(rows, "F%d.%d" % [floor_index + 1, fight_index + 1], result, state.level)
+					_add(rows, label, result, state.level)
 				if result.win:
+					Climb.win_fight(state)
 					break
-				PartyRules.rest(state)
+				Climb.lose_fight(state)
 				tries += 1
 				if tries >= MAX_RETRIES:
+					# The bot gives up on a fight it can't win and moves on (a player can't).
+					state.fight_index += 1
 					break
-		for item_name: String in floor_def.chest:
-			state.add_item(item_name, floor_def.chest[item_name])
-	Tower.claim(state)
+		Climb.open_chest(state)
+		if Climb.is_last_floor(state):
+			break
+		Climb.go_up(state)
+	Climb.finish(state)
 
 	for days: int in MANAGE_DAYS:
 		var copy := SaveCodec.copy(state)

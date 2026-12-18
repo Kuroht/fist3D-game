@@ -1,0 +1,128 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="PackedScene" path="res://game/world/rooms/room_shell.tscn" id="1_shell"]
+[ext_resource type="Environment" path="res://game/world/environments/fungus_environment.tres" id="2_env"]
+[ext_resource type="Material" path="res://game/world/materials/fungus_floor.tres" id="3_floor"]
+[ext_resource type="Material" path="res://game/world/materials/fungus_wall.tres" id="4_wall"]
+[ext_resource type="Material" path="res://game/world/materials/stone_block.tres" id="5_stone"]
+[ext_resource type="Script" path="res://game/world/sprites/pixel_sprite_3d.gd" id="6_sprite"]
+[ext_resource type="Texture2D" path="res://game/art/props/giant_cap.png" id="7_cap"]
+[ext_resource type="PackedScene" path="res://game/world/props/glow_mushrooms.tscn" id="8_mushrooms"]
+[ext_resource type="PackedScene" path="res://game/world/props/wall_lantern.tscn" id="9_lantern"]
+[ext_resource type="Texture2D" path="res://game/art/decals/moss.png" id="10_moss"]
+[ext_resource type="Script" path="res://game/world/props/flickering_light.gd" id="11_flicker"]
+
+; Floor 2: the Fungus hall. A violet cave where Sefa has been lost since the
+; light went out. Signature light: a giant frostcap glowing cold blue in the
+; back left corner (KeyLight, the only shadow-casting light), against one
+; warm lantern and green mushroom clusters.
+[node name="FungusRoom" instance=ExtResource("1_shell")]
+floor_index = 1
+arrival_talk = "sefa"
+
+[node name="Geometry" parent="." index="0"]
+floor_material = ExtResource("3_floor")
+wall_material = ExtResource("4_wall")
+trim_material = ExtResource("5_stone")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("2_env")
+
+[node name="KeyLight" type="OmniLight3D" parent="."]
+position = Vector3(-5.2, 2.6, -2.2)
+light_color = Color(0.5, 0.82, 1, 1)
+light_energy = 2.6
+light_volumetric_fog_energy = 1.6
+shadow_enabled = true
+shadow_blur = 1.5
+omni_range = 12.0
+omni_attenuation = 0.9
+script = ExtResource("11_flicker")
+flicker_amount = 0.04
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="GiantCap" type="Sprite3D" parent="Props"]
+layers = 2
+position = Vector3(-5.6, 0, -3.3)
+texture = ExtResource("7_cap")
+script = ExtResource("6_sprite")
+emission_energy = 1.4
+
+[node name="SmallCap" type="Sprite3D" parent="Props"]
+layers = 2
+position = Vector3(-7, 0, -1.6)
+scale = Vector3(0.5, 0.5, 0.5)
+texture = ExtResource("7_cap")
+script = ExtResource("6_sprite")
+emission_energy = 1.2
+
+[node name="ForegroundCap" type="Sprite3D" parent="Props"]
+layers = 2
+position = Vector3(6.2, 0, 5.8)
+scale = Vector3(1.3, 1.3, 1.3)
+texture = ExtResource("7_cap")
+script = ExtResource("6_sprite")
+emission_energy = 0.8
+
+[node name="BoulderA" type="CSGSphere3D" parent="Props"]
+position = Vector3(-1.5, 0.2, -3.6)
+use_collision = true
+radius = 0.9
+rings = 8
+radial_segments = 10
+material = ExtResource("4_wall")
+
+[node name="BoulderB" type="CSGSphere3D" parent="Props"]
+position = Vector3(7.2, 0.1, -0.5)
+use_collision = true
+radius = 0.8
+rings = 8
+radial_segments = 10
+material = ExtResource("4_wall")
+
+[node name="ForegroundRock" type="CSGSphere3D" parent="Props"]
+position = Vector3(-5.5, 0.1, 5.7)
+radius = 1.1
+rings = 8
+radial_segments = 10
+material = ExtResource("4_wall")
+
+[node name="MushroomsA" parent="." instance=ExtResource("8_mushrooms")]
+position = Vector3(-2.6, 0, -3.9)
+
+[node name="MushroomsB" parent="." instance=ExtResource("8_mushrooms")]
+position = Vector3(7.4, 0, 1.6)
+
+[node name="MushroomsC" parent="." instance=ExtResource("8_mushrooms")]
+position = Vector3(2.6, 0, -3.8)
+
+[node name="LanternRight" parent="." instance=ExtResource("9_lantern")]
+position = Vector3(1.5, 2.6, -3.85)
+
+[node name="FrontFill" type="OmniLight3D" parent="."]
+position = Vector3(1, 1.8, 3)
+light_color = Color(0.85, 0.6, 1, 1)
+light_energy = 0.7
+omni_range = 6.0
+
+[node name="StairGlow" type="OmniLight3D" parent="."]
+position = Vector3(5.5, 2.8, -8)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 1.0
+omni_range = 4.0
+script = ExtResource("11_flicker")
+
+[node name="MossA" type="Decal" parent="."]
+position = Vector3(-4.5, 0, -1.5)
+size = Vector3(3.5, 0.6, 3)
+modulate = Color(0.6, 0.5, 1, 1)
+texture_albedo = ExtResource("10_moss")
+cull_mask = 1
+
+[node name="MossB" type="Decal" parent="."]
+position = Vector3(3.5, 0, 2.5)
+size = Vector3(2.5, 0.6, 2)
+modulate = Color(0.6, 0.5, 1, 1)
+texture_albedo = ExtResource("10_moss")
+cull_mask = 1

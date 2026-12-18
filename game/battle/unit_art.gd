@@ -16,9 +16,27 @@ static func is_hero(unit: Unit) -> bool:
 static func texture(unit: Unit) -> Texture2D:
 	if is_hero(unit):
 		return load(HERO_PATH % unit.art) as Texture2D
-	if ResourceLoader.exists(MONSTER_PATH % unit.art):
-		return load(MONSTER_PATH % unit.art) as Texture2D
+	return monster_texture(unit.art)
+
+
+## A monster's sheet (2 frames side by side), by foe or species id.
+static func monster_texture(art_id: String) -> Texture2D:
+	if ResourceLoader.exists(MONSTER_PATH % art_id):
+		return load(MONSTER_PATH % art_id) as Texture2D
 	return load(MONSTER_PATH % FALLBACK_MONSTER) as Texture2D
+
+
+## A speaker's face for the dialogue box: a hero's front view or a monster's
+## first frame.
+static func speaker_portrait(speaker_id: String) -> AtlasTexture:
+	var atlas := AtlasTexture.new()
+	if ResourceLoader.exists(HERO_PATH % speaker_id):
+		atlas.atlas = load(HERO_PATH % speaker_id) as Texture2D
+		atlas.region = Rect2(0, 0, 16, 24)
+	else:
+		atlas.atlas = monster_texture(speaker_id)
+		atlas.region = Rect2(0, 0, atlas.atlas.get_width() / 2.0, atlas.atlas.get_height())
+	return atlas
 
 
 ## Columns and rows of the sheet: heroes have walk cycles, monsters 2 idle frames.

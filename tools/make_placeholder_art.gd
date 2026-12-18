@@ -34,6 +34,20 @@ const MAREN_PALETTE: Dictionary[String, Color] = {
 	"k": Color("2e2218"),
 }
 
+## Sefa, the frost healer: a pale hood, a deep blue coat and a white scarf.
+const SEFA_PALETTE: Dictionary[String, Color] = {
+	"o": Color("1a1c24"),
+	"h": Color("c9d8e6"),  # hood
+	"s": Color("e8b896"),
+	"e": Color("1c2030"),
+	"r": Color("f0f4f8"),  # scarf
+	"c": Color("2e4f8c"),  # coat
+	"d": Color("1f3766"),
+	"b": Color("6a8ab0"),
+	"p": Color("3a3f55"),
+	"k": Color("2a2430"),
+}
+
 # Heroes, 16 x 24 pixels per frame. Rows 0-17 are the body, 18-23 the legs.
 const HERO_FRONT_BODY: Array[String] = [
 	"................",
@@ -157,7 +171,14 @@ func _initialize() -> void:
 	_force = OS.get_cmdline_user_args().has("--force")
 	_save(_hero_sheet(HERO_PALETTE), "characters/tobin.png")
 	_save(_hero_sheet(MAREN_PALETTE), "characters/maren.png")
+	_save(_hero_sheet(SEFA_PALETTE), "characters/sefa.png")
 	_save(CreatureArt.gloop_sheet(), "foes/gloop.png")
+	_save(MonsterArt.capling(), "foes/capling.png")
+	_save(MonsterArt.pagewing(), "foes/pagewing.png")
+	_save(MonsterArt.imp(), "foes/imp.png")
+	_save(MonsterArt.warden(), "foes/warden.png")
+	_save(MonsterArt.chest(), "props/chest.png")
+	_draw_floor_art()
 	for icon_name: String in UiIconArt.ICONS:
 		var rows: Array[String] = []
 		rows.assign(UiIconArt.ICONS[icon_name])
@@ -173,6 +194,27 @@ func _initialize() -> void:
 	_save(_blob_shadow(), "decals/blob_shadow.png")
 	_save(_grate(), "lights/grate_projector.png")
 	quit(0)
+
+
+# Floors 2-5: each its own palette.
+func _draw_floor_art() -> void:
+	_save(FloorArt.flagstones(21, Color("3a3348"), Color("15121c"), Color("3f7a96"), 0.015), "environment/fungus_floor.png")
+	_save(FloorArt.rock(22, Color("352e42"), Color("5a4a7a")), "environment/fungus_wall.png")
+	_save(FloorArt.planks(31, Color("5e4230")), "environment/library_floor.png")
+	_save(FloorArt.bookshelves(32), "environment/library_wall.png")
+	_save(FloorArt.blocks(33, Color("4a3424"), Color("1e140c"), Color("5a4030")), "environment/library_trim.png")
+	_save(FloorArt.iron_plates(41, Color("4a4c54")), "environment/forge_floor.png")
+	_save(FloorArt.bricks(42, Color("3c3a40"), Color("141216")), "environment/forge_wall.png")
+	_save(FloorArt.blocks(43, Color("55575e"), Color("1a1b1f"), Color("6a3a22")), "environment/forge_trim.png")
+	_save(FloorArt.flagstones(51, Color("2c2840"), Color("5a4820"), Color("4a4070"), 0.03), "environment/core_floor.png")
+	_save(FloorArt.bricks(52, Color("352f4a"), Color("6a5420")), "environment/core_wall.png")
+	_save(FloorArt.blocks(53, Color("3e3858"), Color("6a5420"), Color("8a7440")), "environment/core_trim.png")
+	_save(FloorArt.giant_cap(), "props/giant_cap.png")
+	_save(FloorArt.candles(), "props/candles.png")
+	_save(FloorArt.anvil(), "props/anvil.png")
+	_save(FloorArt.core_crystal(), "props/core_crystal.png")
+	_save(FloorArt.embers(44), "environment/embers.png")
+	_save(FloorArt.window_projector(), "lights/window_projector.png")
 
 
 func _save(image: Image, relative_path: String) -> void:

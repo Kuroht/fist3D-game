@@ -45,8 +45,13 @@ JS names are noted in brackets in comments, e.g. `shatter_turns  # [shat]`.
 
 ## Look: HD-2D (the cellar is the template)
 
-Pixel-art sprites in lit 3D dioramas. `game/world/rooms/cellar/cellar_room.tscn`
-is the reference room: copy it for new rooms. What every room must have
+Pixel-art sprites in lit 3D dioramas. Every floor's room inherits
+`game/world/rooms/room_shell.tscn` (walls, doorway, stairs, fence, player, camera,
+fight/chest/arrival markers) and sets its three materials on `Geometry`
+(`RoomGeometry`: floor, wall, trim). The room adds its own environment, key light,
+warm lights and props under `Props`. Rooms live at
+`game/world/rooms/<theme>/<theme>_room.tscn` (the floor's `theme` in the content).
+`cellar_room.tscn` is the reference: copy it for new rooms. What every room must have
 (`tests/game/test_rooms.gd` checks the starred ones; add new rooms to its `ROOMS`):
 
 - * The `Player` and `DioramaCamera` scenes (FOV 27, 20 degree pitch, depth of
@@ -68,6 +73,17 @@ is the reference room: copy it for new rooms. What every room must have
 - Characters are on render layer 2; floor decals use cull mask 1 so they don't
   paint onto sprites.
 
+## The climb
+
+`sim/climb.gd` holds the climb's rules, taken from the loop in `reference/balance.js`
+(the balance bot now climbs through it, and still matches the JS exactly):
+a full rest on arriving at each floor, Sefa joins on floor 2, fights in order,
+a loss means a full rest and a retry, the chest pays out after the fights,
+beating the Warden claims the tower. `Room` (`game/world/rooms/room.gd`) shows the
+next fight as an `Encounter`, the `Chest` and the stairs, and plays the floor's
+conversations (`arrival_talk`, `last_fight_talk`, `cleared_talk`) in a `DialogueBox`.
+`Session` autosaves to `user://save.json`; the title screen is the main scene.
+
 ## Battles (`game/battle/`)
 
 Fights are staged inside the room, no separate battle map. Walking into an
@@ -81,7 +97,7 @@ add a `BattleStage` at its `BattleSpot` marker and point the camera at it.
 - `hud/` is one small script per part (turn order, foe tags, menu, target
   prompt, flames, party, result). `TargetRules` decides what the menu offers;
   the sim still has the final say.
-- Losing goes back to the save from just before the fight (`Try again`).
+- Losing rests the party fully and the fight starts again (the climb's rule).
 
 ## Art, names, credits
 
@@ -109,6 +125,7 @@ another one. All commands run from the project folder:
 |   `... --hold=move_left --frames=90` | Holds input actions first (to check walking)          |
 |   `... --start-battle --autoplay`  | Starts the room's first fight; the bot plays the party   |
 |   `... --seed=3 --party-hp=0.05 --tonics=0` | Repeatable fights; a weak party (to see defeat) |
+|   `... --floor=3 --skip-talk`     | Starts on a floor (the bot plays the floors before it); no conversations |
 
 Headless runs need the class cache, so the scripts run `--import` first.
 New test files must be added to `TEST_FILES` in `tests/run_tests.gd`.
@@ -118,5 +135,5 @@ New test files must be added to `TEST_FILES` in `tests/run_tests.gd`.
 One milestone at a time. At the end of each: `npm test`, take a screenshot and
 look at it, commit, tell the user what to try, then stop and wait.
 
-1. Rules (done)  2. One good-looking room (done)  3. One full battle (done)  4. The climb
+1. Rules (done)  2. One good-looking room (done)  3. One full battle (done)  4. The climb (done)
 5. The tower  6. The expedition  7. Polish

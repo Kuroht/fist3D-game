@@ -1,0 +1,95 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="PackedScene" path="res://game/world/rooms/room_shell.tscn" id="1_shell"]
+[ext_resource type="Environment" path="res://game/world/environments/core_environment.tres" id="2_env"]
+[ext_resource type="Material" path="res://game/world/materials/core_floor.tres" id="3_floor"]
+[ext_resource type="Material" path="res://game/world/materials/core_wall.tres" id="4_wall"]
+[ext_resource type="Material" path="res://game/world/materials/core_trim.tres" id="5_trim"]
+[ext_resource type="Script" path="res://game/world/sprites/pixel_sprite_3d.gd" id="6_sprite"]
+[ext_resource type="Texture2D" path="res://game/art/props/core_crystal.png" id="7_crystal"]
+[ext_resource type="PackedScene" path="res://game/world/props/wall_lantern.tscn" id="8_lantern"]
+[ext_resource type="Script" path="res://game/world/props/flickering_light.gd" id="9_flicker"]
+
+; Floor 5: the Core chamber, where the Hollow Warden guards the tower's
+; heart. Signature light: the golden core crystal floating over its plinth
+; (KeyLight, the only shadow-casting light), in violet dark.
+[node name="CoreRoom" instance=ExtResource("1_shell")]
+floor_index = 4
+last_fight_talk = "warden"
+cleared_talk = "claim"
+
+[node name="Geometry" parent="." index="0"]
+floor_material = ExtResource("3_floor")
+wall_material = ExtResource("4_wall")
+trim_material = ExtResource("5_trim")
+
+[node name="FightSpot1" parent="." index="6"]
+position = Vector3(-3, 0, -0.6)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("2_env")
+
+[node name="KeyLight" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.4, -2.6)
+light_color = Color(1, 0.84, 0.5, 1)
+light_energy = 3.2
+light_volumetric_fog_energy = 2.5
+shadow_enabled = true
+shadow_blur = 1.5
+omni_range = 13.0
+omni_attenuation = 0.9
+script = ExtResource("9_flicker")
+flicker_amount = 0.03
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Plinth" type="CSGCylinder3D" parent="Props"]
+position = Vector3(0, 0.4, -3.6)
+use_collision = true
+radius = 0.9
+height = 0.8
+sides = 16
+material = ExtResource("5_trim")
+
+[node name="PlinthStep" type="CSGCylinder3D" parent="Props"]
+position = Vector3(0, 0.1, -3.6)
+use_collision = true
+radius = 1.3
+height = 0.2
+sides = 16
+material = ExtResource("5_trim")
+
+[node name="ForegroundPillarLeft" type="CSGBox3D" parent="Props"]
+position = Vector3(-7.2, 2.5, 6)
+size = Vector3(1, 5, 1)
+material = ExtResource("5_trim")
+
+[node name="ForegroundPillarRight" type="CSGBox3D" parent="Props"]
+position = Vector3(7.2, 2.5, 6)
+size = Vector3(1, 5, 1)
+material = ExtResource("5_trim")
+
+[node name="Crystal" type="Sprite3D" parent="Props"]
+position = Vector3(0, 1.1, -3.6)
+texture = ExtResource("7_crystal")
+script = ExtResource("6_sprite")
+emission_energy = 1.1
+
+[node name="LanternLeft" parent="." instance=ExtResource("8_lantern")]
+position = Vector3(-4, 2.6, -3.85)
+
+[node name="LanternRight" parent="." instance=ExtResource("8_lantern")]
+position = Vector3(1.5, 2.6, -3.85)
+
+[node name="StairGlow" type="OmniLight3D" parent="."]
+position = Vector3(5.5, 2.8, -8)
+light_color = Color(1, 0.8, 0.5, 1)
+light_energy = 1.0
+omni_range = 4.0
+script = ExtResource("9_flicker")
+
+[node name="FrontFill" type="OmniLight3D" parent="."]
+position = Vector3(2, 1.8, 3)
+light_color = Color(0.8, 0.6, 1, 1)
+light_energy = 0.6
+omni_range = 6.0

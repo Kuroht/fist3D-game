@@ -16,6 +16,8 @@ var _name_label: Label
 var _hp_bar: ProgressBar
 var _pips := HBoxContainer.new()
 var _weaknesses := HBoxContainer.new()
+## Names the big attack a boss is winding up, until it lands or is shattered.
+var _warning := BattleIcons.make_label("", 14)
 ## Guard pips shown right now (moves ahead of the sim during animation).
 var _shown_guard: int = 0
 
@@ -32,7 +34,9 @@ func setup(view: BattleUnitView, camera: Camera3D) -> void:
 	_weaknesses.alignment = BoxContainer.ALIGNMENT_CENTER
 	_pips.add_theme_constant_override("separation", 1)
 	_weaknesses.add_theme_constant_override("separation", 3)
-	for part: Control in [_name_label, _hp_bar, _pips, _weaknesses]:
+	_warning.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_warning.modulate = Color(1.0, 0.45, 0.35)
+	for part: Control in [_name_label, _hp_bar, _pips, _weaknesses, _warning]:
 		add_child(part)
 	gui_input.connect(_on_gui_input)
 	sync(view.unit)
@@ -51,6 +55,9 @@ func sync(unit: Unit) -> void:
 	_hp_bar.max_value = unit.hp_max
 	_hp_bar.value = unit.hp
 	_show_guard(unit.guard, unit.guard_max)
+	_warning.visible = unit.charge_move != ""
+	if _warning.visible:
+		_warning.text = "! " + Content.data().skill(unit.charge_move).display_name
 	for child: Node in _weaknesses.get_children():
 		child.queue_free()
 	for weakness: String in unit.weaknesses:

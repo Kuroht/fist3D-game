@@ -19,9 +19,16 @@ var _click_target: Variant = null
 ## Hides and freezes the explorer while a battle is staged, and brings it back.
 func set_exploring(exploring: bool) -> void:
 	visible = exploring
-	set_physics_process(exploring)
-	set_process_unhandled_input(exploring)
+	set_frozen(not exploring)
+
+
+## Stops walking but stays visible (during conversations).
+func set_frozen(frozen: bool) -> void:
+	set_physics_process(not frozen)
+	set_process_unhandled_input(not frozen)
 	_click_target = null
+	if frozen:
+		_sprite.show_movement(Vector2.ZERO, 0.0)
 
 
 func _unhandled_input(event: InputEvent) -> void:

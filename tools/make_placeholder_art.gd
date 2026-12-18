@@ -48,6 +48,25 @@ const SEFA_PALETTE: Dictionary[String, Color] = {
 	"k": Color("2a2430"),
 }
 
+## Adventurers who visit the tower: the hero shape in three outfits.
+const ADVENTURER_PALETTES: Array[Dictionary] = [
+	{
+		"o": Color("1c1a1a"), "h": Color("4a3020"), "s": Color("e0b088"), "e": Color("1c1a24"),
+		"r": Color("d8b040"), "c": Color("3f7a3a"), "d": Color("2c5628"), "b": Color("5a3820"),
+		"p": Color("5a4a38"), "k": Color("3a2818"),
+	},
+	{
+		"o": Color("1c1a22"), "h": Color("e8d070"), "s": Color("f0c8a8"), "e": Color("1c1a24"),
+		"r": Color("e0e0f0"), "c": Color("6a3a8a"), "d": Color("4a2866"), "b": Color("c0a040"),
+		"p": Color("3a3048"), "k": Color("2a2030"),
+	},
+	{
+		"o": Color("1e1614"), "h": Color("2a2020"), "s": Color("b07a58"), "e": Color("1c1a24"),
+		"r": Color("3a8a8a"), "c": Color("a8682a"), "d": Color("7a4a1c"), "b": Color("3a2a1c"),
+		"p": Color("4c4038"), "k": Color("2e2218"),
+	},
+]
+
 # Heroes, 16 x 24 pixels per frame. Rows 0-17 are the body, 18-23 the legs.
 const HERO_FRONT_BODY: Array[String] = [
 	"................",
@@ -172,6 +191,10 @@ func _initialize() -> void:
 	_save(_hero_sheet(HERO_PALETTE), "characters/tobin.png")
 	_save(_hero_sheet(MAREN_PALETTE), "characters/maren.png")
 	_save(_hero_sheet(SEFA_PALETTE), "characters/sefa.png")
+	for number: int in ADVENTURER_PALETTES.size():
+		var palette: Dictionary[String, Color] = {}
+		palette.assign(ADVENTURER_PALETTES[number])
+		_save(_hero_sheet(palette), "characters/adventurer_%d.png" % (number + 1))
 	_save(CreatureArt.gloop_sheet(), "foes/gloop.png")
 	_save(MonsterArt.capling(), "foes/capling.png")
 	_save(MonsterArt.pagewing(), "foes/pagewing.png")
@@ -215,6 +238,11 @@ func _draw_floor_art() -> void:
 	_save(FloorArt.core_crystal(), "props/core_crystal.png")
 	_save(FloorArt.embers(44), "environment/embers.png")
 	_save(FloorArt.window_projector(), "lights/window_projector.png")
+	_save(UseArt.stall(), "props/use_town.png")
+	_save(UseArt.planter(), "props/use_garden.png")
+	_save(UseArt.lectern(), "props/use_school.png")
+	_save(UseArt.nest(), "props/use_den.png")
+	_save(UseArt.weapon_rack(), "props/use_forge.png")
 
 
 func _save(image: Image, relative_path: String) -> void:

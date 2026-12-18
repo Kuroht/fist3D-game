@@ -1,5 +1,6 @@
 # The first screen: New game, Continue (if there is a save) and Quit.
-# Debug: "--floor=N" (1-5) or "--start-battle" skip straight into a floor.
+# Debug: "--floor=N" (1-5) or "--start-battle" skip straight into a floor;
+# "--tower" skips the climb ("--days=N": the bot runs the tower N days first).
 extends Control
 
 @onready var _continue_button: Button = %ContinueButton
@@ -29,15 +30,18 @@ func _on_continue() -> void:
 		_continue_button.text = "Save could not be read"
 		_continue_button.disabled = true
 		return
-	if Session.state.phase != "climb":
-		# The climb is over; running the tower comes in milestone 5.
-		_continue_button.text = "The tower is yours (more soon)"
-		_continue_button.disabled = true
-		return
 	Session.go_to_current_floor()
 
 
 func _skip_to_debug_floor() -> bool:
+	if DebugArgs.has("tower"):
+		Session.autosave = false
+		Session.state = GameState.skip_to_tower()
+		var days := DebugArgs.value("days")
+		if days != "":
+			TowerBot.manage(Session.state, int(days))
+		Session.go_to_current_floor()
+		return true
 	var floor_text := DebugArgs.value("floor")
 	if floor_text == "" and not DebugArgs.has("start-battle"):
 		return false

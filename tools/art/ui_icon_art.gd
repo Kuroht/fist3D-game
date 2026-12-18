@@ -1,4 +1,5 @@
-# Placeholder battle icons: damage types, unknown weakness, flames, guard pips.
+# Placeholder icons: damage types, unknown weakness, flames, guard pips,
+# and the tower's resources (coins, essence, tonics, experience, gear).
 # One letter per pixel; "." is see-through.
 class_name UiIconArt
 extends RefCounted
@@ -18,6 +19,11 @@ const PALETTE: Dictionary[String, Color] = {
 	"e": Color("5a4a55"),  # empty flame edge
 	"s": Color("7fb8ff"),  # guard pip
 	"S": Color("d0e6ff"),  # guard pip shine
+	"k": Color("c89a2a"),  # coin shade
+	"v": Color("b06ae0"),  # essence
+	"V": Color("e8c8ff"),  # essence shine
+	"t": Color("e04a6a"),  # tonic
+	"x": Color("7ad07a"),  # experience
 }
 
 const ICONS: Dictionary[String, Array] = {
@@ -134,5 +140,55 @@ const ICONS: Dictionary[String, Array] = {
 		"d....d",
 		".d..d.",
 		"..dd..",
+	],
+	"res_coins": [
+		"..yyyy..",
+		".yWyyky.",
+		"yWyyyyky",
+		"yyykkyky",
+		"yyykkyky",
+		"yyyyyyky",
+		".ykkkky.",
+		"..yyyy..",
+	],
+	"res_essence": [
+		"...v....",
+		"...vv...",
+		"..vVv...",
+		".vVVvv..",
+		"vvVvvvv.",
+		"vvvvvvv.",
+		".vvvvv..",
+		"..vvv...",
+	],
+	"res_tonics": [
+		"...bb...",
+		"...ww...",
+		"..wttw..",
+		".wttttw.",
+		".tWtttt.",
+		".tttttt.",
+		".tttttt.",
+		"..tttt..",
+	],
+	"res_xp": [
+		"...x....",
+		"...x....",
+		"..xxx...",
+		"xxxWxxx.",
+		".xxxxx..",
+		"..xxx...",
+		".xx.xx..",
+		".x...x..",
+	],
+	"res_gear": [
+		".wwww...",
+		"wwggww..",
+		".wwgww..",
+		"...bw...",
+		"...b....",
+		"..b.....",
+		".b......",
+		"b.......",
 	],
 }

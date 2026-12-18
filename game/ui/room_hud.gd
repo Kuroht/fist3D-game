@@ -69,12 +69,12 @@ func show_message(text: String) -> void:
 func show_end_card() -> void:
 	var layout := VBoxContainer.new()
 	layout.add_theme_constant_override("separation", 12)
-	for line: String in ["The tower is yours.", "Every floor you climbed is now a floor you run.", "Running the tower comes in the next milestone."]:
+	for line: String in ["The tower is yours.", "Every floor you climbed is now a floor you run."]:
 		var label := BattleIcons.make_label(line, 36 if layout.get_child_count() == 0 else 18)
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		layout.add_child(label)
 	var button := Button.new()
-	button.text = "Back to the title"
+	button.text = "Run the tower"
 	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	button.pressed.connect(func() -> void: end_card_closed.emit())
 	layout.add_child(button)

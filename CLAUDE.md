@@ -84,6 +84,18 @@ next fight as an `Encounter`, the `Chest` and the stairs, and plays the floor's
 conversations (`arrival_talk`, `last_fight_talk`, `cleared_talk`) in a `DialogueBox`.
 `Session` autosaves to `user://save.json`; the title screen is the main scene.
 
+## The tower (`game/tower/`)
+
+Beating the Warden runs `Tower.claim` and the "Run the tower" card; from then on
+(`phase == "manage"`) `Session` opens `tower_screen.tscn` instead of a room.
+`TowerScreen` shows one floor's room with `Room.tower_mode = true`: no explorer,
+a wide camera, and `FloorLife` (the use prop, residents and adventurers as
+`Wanderer`s; residents with no floor wait in the core). `hud/` is one script per
+part (`ResourceBar`, `FloorPanel`, `ForecastPanel`, and the `TowerCard` pop-ups
+`UsePicker`, `ResidentPanel`, `DayPopUps`). Panels call `Tower` directly, then
+the screen saves and redraws. `TowerBot` (`sim/bot/`) is the balance bot's way of
+running the tower, shared by `tools/balance.gd` and `--tower --days=N`.
+
 ## Battles (`game/battle/`)
 
 Fights are staged inside the room, no separate battle map. Walking into an
@@ -126,6 +138,8 @@ another one. All commands run from the project folder:
 |   `... --start-battle --autoplay`  | Starts the room's first fight; the bot plays the party   |
 |   `... --seed=3 --party-hp=0.05 --tonics=0` | Repeatable fights; a weak party (to see defeat) |
 |   `... --floor=3 --skip-talk`     | Starts on a floor (the bot plays the floors before it); no conversations |
+|   `... --tower --days=4 --floor=2` | Skips to running the tower (the bot runs it 4 days); shows floor 2 |
+|   `... --open=uses`              | With `--tower`: opens a pop-up (`uses`, `residents`, `end-day`, `event`) |
 
 Headless runs need the class cache, so the scripts run `--import` first.
 New test files must be added to `TEST_FILES` in `tests/run_tests.gd`.
@@ -135,5 +149,5 @@ New test files must be added to `TEST_FILES` in `tests/run_tests.gd`.
 One milestone at a time. At the end of each: `npm test`, take a screenshot and
 look at it, commit, tell the user what to try, then stop and wait.
 
-1. Rules (done)  2. One good-looking room (done)  3. One full battle (done)  4. The climb (done)
-5. The tower  6. The expedition  7. Polish
+1. Rules (done)  2. One good-looking room (done)  3. One full battle (done)  4. The climb (done)  5. The tower (done)
+6. The expedition  7. Polish

@@ -1,0 +1,90 @@
+# Running the tower: shows one floor's room in tower mode with the TowerHud
+# over it. The player switches floors, sets uses, moves residents and ends
+# the day. All rules are in sim/tower/tower.gd; this calls them, saves, and
+# redraws. Session opens this scene whenever the game is in the "manage" phase.
+class_name TowerScreen
+extends Node
+
+## The floor on screen. Only for viewing: it is not part of the save.
+var floor_index: int = 0
+var hud := TowerHud.new()
+var _room: Room = null
+
+
+func _ready() -> void:
+	# "--tower --floor=N" opens on floor N.
+	var floor_text := DebugArgs.value("floor")
+	if floor_text != "":
+		floor_index = clampi(int(floor_text) - 1, 0, Content.data().floors.size() - 1)
+	add_child(hud)
+	hud.floor_step.connect(_on_floor_step)
+	hud.end_day_pressed.connect(end_day)
+	hud.floor_panel.change_use_pressed.connect(func() -> void: hud.use_picker.open_for(Session.state, floor_index))
+	hud.floor_panel.residents_pressed.connect(func() -> void: hud.resident_panel.open_for(Session.state, floor_index))
+	hud.forecast_panel.rank_up_pressed.connect(_on_rank_up)
+	hud.use_picker.changed.connect(_after_change)
+	hud.resident_panel.changed.connect(_after_change)
+	show_floor(floor_index)
+	hud.focus_main()
+	_open_debug_pop_up.call_deferred()
+
+
+## Swaps the room on screen for another floor's.
+func show_floor(index: int) -> void:
+	floor_index = index
+	if _room != null:
+		_room.queue_free()
+	_room = (load(Session.room_path(floor_index)) as PackedScene).instantiate() as Room
+	_room.tower_mode = true
+	add_child(_room)
+	hud.show_tower(Session.state, floor_index)
+
+
+## Passes one day: the report, then the day's event if there is one.
+func end_day() -> void:
+	var report := Tower.pass_day(Session.state)
+	Session.save()
+	_redraw()
+	await hud.day_pop_ups.show_report(report, Session.state)
+	if Session.state.event_day != 0:
+		await hud.day_pop_ups.show_event(Session.state)
+		Session.save()
+		_redraw()
+
+
+func _on_floor_step(step: int) -> void:
+	var next := floor_index + step
+	if next >= 0 and next < Content.data().floors.size():
+		show_floor(next)
+
+
+func _on_rank_up() -> void:
+	if Tower.rank_up(Session.state):
+		_after_change()
+	hud.focus_main()
+
+
+# Something changed the state: save it and show the new numbers and residents.
+func _after_change() -> void:
+	Session.save()
+	_redraw()
+
+
+func _redraw() -> void:
+	hud.show_tower(Session.state, floor_index)
+	_room.life.show_floor(Session.state, floor_index)
+
+
+# Debug: "--open=uses|residents|end-day|event" opens that pop-up (for
+# screenshots). "event" shows the first event in the content.
+func _open_debug_pop_up() -> void:
+	match DebugArgs.value("open"):
+		"uses":
+			hud.use_picker.open_for(Session.state, floor_index)
+		"residents":
+			hud.resident_panel.open_for(Session.state, floor_index)
+		"end-day":
+			end_day()
+		"event":
+			Session.state.event_day = Content.data().events.keys()[0]
+			hud.day_pop_ups.show_event(Session.state)

@@ -1,0 +1,89 @@
+# What a floor looks like while the player runs the tower: a prop for the
+# floor's use, the residents posted here and some of tomorrow's adventurers.
+# The core chamber holds the residents who have no floor yet.
+# `show_floor()` rebuilds it all from the GameState, so call it after any change.
+class_name FloorLife
+extends Node3D
+
+const USE_PROP_PATH := "res://game/art/props/use_%s.png"
+const ADVENTURER_PATH := "res://game/art/characters/adventurer_%d.png"
+const ADVENTURER_LOOKS := 3
+## Never more than this many adventurers on one floor (to keep it readable).
+const MAX_ADVENTURERS := 5
+## Evolved residents are drawn this much bigger.
+const EVOLVED_SCALE := 1.3
+
+## Where the use prop stands (the climb's chest spot).
+var prop_spot: Vector3 = Vector3.ZERO
+## Where adventurers come in.
+var entrance: Vector3 = Vector3.ZERO
+
+
+func show_floor(state: GameState, floor_index: int) -> void:
+	for child: Node in get_children():
+		child.queue_free()
+	var use := state.floor_uses[floor_index]
+	if use != Tower.USE_NONE:
+		_add_use_prop(use)
+	for resident: Resident in residents_here(state, floor_index):
+		_add_resident(resident)
+	var forecast := Tower.forecast(state)
+	for number: int in adventurers_on(state, floor_index, forecast):
+		_add_adventurer(number, forecast.mood)
+
+
+## Residents shown on a floor: the ones posted there, and on the core floor
+## the ones with no floor (not counting the one in the party).
+static func residents_here(state: GameState, floor_index: int) -> Array[Resident]:
+	var found: Array[Resident] = []
+	for resident: Resident in state.residents:
+		var unplaced := resident.floor_index == Resident.NOWHERE and resident.id != state.ally_id
+		if resident.floor_index == floor_index or (unplaced and floor_index == Tower.CORE_FLOOR):
+			found.append(resident)
+	return found
+
+
+## Adventurers shown on a floor: tomorrow's visitors shared between the
+## floors that have a use.
+static func adventurers_on(state: GameState, floor_index: int, forecast: Forecast) -> int:
+	if state.floor_uses[floor_index] == Tower.USE_NONE:
+		return 0
+	var used_floors := 0
+	for use: String in state.floor_uses:
+		if use != Tower.USE_NONE:
+			used_floors += 1
+	return mini(MAX_ADVENTURERS, ceili(forecast.visitors / float(used_floors)))
+
+
+func _add_use_prop(use: String) -> void:
+	var sprite := PixelSprite3D.new()
+	sprite.texture = load(USE_PROP_PATH % use) as Texture2D
+	sprite.position = prop_spot
+	add_child(sprite)
+
+
+func _add_resident(resident: Resident) -> void:
+	var sprite := PixelSprite3D.new()
+	sprite.texture = UnitArt.monster_texture(resident.species)
+	sprite.hframes = 2
+	sprite.idle_fps = randf_range(2.0, 3.0)
+	if resident.tier >= 2 and resident.species != "warden":
+		sprite.scale = Vector3.ONE * EVOLVED_SCALE
+	var wanderer := Wanderer.new()
+	wanderer.walk_speed = 0.6
+	wanderer.position = Wanderer.random_spot()
+	wanderer.setup(sprite)
+	add_child(wanderer)
+
+
+# Keen adventurers stroll; scared ones hurry about.
+func _add_adventurer(number: int, mood: String) -> void:
+	var sprite := CharacterSprite3D.new()
+	sprite.texture = load(ADVENTURER_PATH % (number % ADVENTURER_LOOKS + 1)) as Texture2D
+	var wanderer := Wanderer.new()
+	wanderer.walk_speed = 2.6 if mood == Forecast.MOOD_SCARED else 1.4
+	wanderer.pause_max = 1.0 if mood == Forecast.MOOD_SCARED else 3.0
+	# The first one is just coming in; the rest are already about.
+	wanderer.position = entrance if number == 0 else Wanderer.random_spot()
+	wanderer.setup(sprite)
+	add_child(wanderer)

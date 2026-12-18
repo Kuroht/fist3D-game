@@ -7,6 +7,7 @@ extends Node
 const SAVE_PATH := "user://save.json"
 const ROOM_PATH := "res://game/world/rooms/%s/%s_room.tscn"
 const TITLE_PATH := "res://game/title/title_screen.tscn"
+const TOWER_PATH := "res://game/tower/tower_screen.tscn"
 
 var state: GameState
 var rng: Rng
@@ -51,8 +52,10 @@ func room_path(floor_index: int) -> String:
 	return ROOM_PATH % [theme, theme]
 
 
+## The climb's current floor, or the tower screen once the tower is claimed.
 func go_to_current_floor() -> void:
-	get_tree().change_scene_to_file.call_deferred(room_path(state.floor_index))
+	var path := TOWER_PATH if state.phase == "manage" else room_path(state.floor_index)
+	get_tree().change_scene_to_file.call_deferred(path)
 
 
 func go_to_title() -> void:

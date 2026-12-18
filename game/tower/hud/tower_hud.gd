@@ -1,12 +1,14 @@
 # Everything drawn over the tower while running it: resources on top, the
 # floor on the left, tomorrow's forecast on the right, and along the bottom
-# the floor switcher and End day. Pop-ups (uses, residents, the day's report
-# and events) open in the middle. The TowerScreen does the work; this shows it.
+# the floor switcher, End day and Set out (the expedition). Pop-ups (uses,
+# residents, the day's report, events, setting out) open in the middle.
+# The TowerScreen does the work; this shows it.
 class_name TowerHud
 extends CanvasLayer
 
 signal floor_step(step: int)
 signal end_day_pressed
+signal set_out_pressed
 
 var resource_bar := ResourceBar.new()
 var floor_panel := FloorPanel.new()
@@ -14,7 +16,9 @@ var forecast_panel := ForecastPanel.new()
 var use_picker := UsePicker.new()
 var resident_panel := ResidentPanel.new()
 var day_pop_ups := DayPopUps.new()
+var expedition_card := ExpeditionCard.new()
 var end_day_button := Button.new()
+var set_out_button := Button.new()
 var _floor_label := BattleIcons.make_label("", 20)
 var _down_button := Button.new()
 var _up_button := Button.new()
@@ -31,7 +35,7 @@ func _ready() -> void:
 	forecast_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	forecast_panel.position.y = 64
 	_build_bottom_bar()
-	for card: TowerCard in [use_picker, resident_panel, day_pop_ups]:
+	for card: TowerCard in [use_picker, resident_panel, day_pop_ups, expedition_card]:
 		add_child(card)
 		card.closed.connect(focus_main)
 
@@ -52,6 +56,8 @@ func show_tower(state: GameState, floor_index: int) -> void:
 	floor_panel.show_floor(state, floor_index, forecast)
 	forecast_panel.show_forecast(state, forecast)
 	_floor_label.text = "Floor %d: %s" % [floor_index + 1, Content.data().floors[floor_index].display_name]
+	set_out_button.disabled = not Climb.can_set_out(state)
+	set_out_button.text = "Carillon conquered" if state.won else "Set out"
 	_down_button.disabled = floor_index == 0
 	_up_button.disabled = floor_index == Content.data().floors.size() - 1
 
@@ -73,7 +79,10 @@ func _build_bottom_bar() -> void:
 	end_day_button.text = "End day"
 	end_day_button.custom_minimum_size.x = 150
 	end_day_button.pressed.connect(func() -> void: end_day_pressed.emit())
-	for part: Control in [_down_button, _floor_label, _up_button, end_day_button]:
+	set_out_button.custom_minimum_size.x = 150
+	set_out_button.tooltip_text = "Lead an expedition to the " + Content.data().expedition.display_name
+	set_out_button.pressed.connect(func() -> void: set_out_pressed.emit())
+	for part: Control in [_down_button, _floor_label, _up_button, end_day_button, set_out_button]:
 		bar.add_child(part)
 	var panel := PanelContainer.new()
 	panel.add_child(bar)
@@ -84,4 +93,4 @@ func _build_bottom_bar() -> void:
 
 
 func _pop_up_open() -> bool:
-	return use_picker.visible or resident_panel.visible or day_pop_ups.visible
+	return use_picker.visible or resident_panel.visible or day_pop_ups.visible or expedition_card.visible

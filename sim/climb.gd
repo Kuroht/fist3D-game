@@ -1,25 +1,53 @@
-# The rules of climbing the first tower, floor by floor. sim.js has no climb
-# function; these follow the loop in reference/balance.js, which is how the
-# numbers were balanced:
+# The rules of climbing a tower, floor by floor: the home tower (phase "climb")
+# or the expedition's tower (phase "expedition"). sim.js has no climb function;
+# these follow the loops in reference/balance.js, which is how the numbers were
+# balanced:
 #   - arriving on a floor rests the party fully (Sefa joins on floor 2),
 #   - each fight on a floor is fought in order,
-#   - losing rests the party fully and the same fight is tried again,
-#   - the chest pays out once the floor's fights are won,
-#   - beating the last floor claims the tower.
+#   - home tower: losing rests the party and the same fight is tried again;
+#     expedition: losing ends the attempt (balance.js stops the run there),
+#     so the party goes home to run the tower and can set out again later,
+#   - the chest pays out once the floor's fights are won (once per chest),
+#   - beating the home tower claims it; beating the expedition wins the game.
+# On an expedition, floor_index and fight_index count the expedition's floors.
 class_name Climb
 extends RefCounted
 
 ## Sefa joins the party when it reaches this floor (the Fungus hall).
 const JOIN_FLOOR := 1
 const JOINING_HERO := "sefa"
+const PHASE_CLIMB := "climb"
+const PHASE_MANAGE := "manage"
+const PHASE_EXPEDITION := "expedition"
+
+
+## The floors of the tower being climbed.
+static func floors(state: GameState) -> Array[FloorDef]:
+	if on_expedition(state):
+		return Content.data().expedition.floors
+	return Content.data().floors
+
+
+static func on_expedition(state: GameState) -> bool:
+	return state.phase == PHASE_EXPEDITION
 
 
 static func floor_def(state: GameState) -> FloorDef:
-	return Content.data().floors[state.floor_index]
+	return floors(state)[state.floor_index]
 
 
 static func is_last_floor(state: GameState) -> bool:
-	return state.floor_index == Content.data().floors.size() - 1
+	return state.floor_index == floors(state).size() - 1
+
+
+## The fight that ends the tower: the last fight of the last floor.
+static func is_final_fight(state: GameState) -> bool:
+	return is_last_floor(state) and state.fight_index == floor_def(state).fights.size() - 1
+
+
+## The expedition's rule: a bell tolls every third round.
+static func bell_tolls(state: GameState) -> bool:
+	return on_expedition(state)
 
 
 static func floor_cleared(state: GameState) -> bool:
@@ -45,13 +73,30 @@ static func win_fight(state: GameState) -> void:
 	state.fight_index += 1
 
 
-## A full rest, so the same fight can be tried again.
-static func lose_fight(state: GameState) -> void:
+## A full rest. Returns true if the same fight is tried again (home tower),
+## false if the expedition is over and the party is back home.
+static func lose_fight(state: GameState) -> bool:
 	PartyRules.rest(state)
+	if on_expedition(state):
+		_go_home(state)
+		return false
+	return true
+
+
+## Leaves the home tower for the expedition's first floor (from the tower).
+static func set_out(state: GameState) -> void:
+	state.phase = PHASE_EXPEDITION
+	state.floor_index = 0
+	state.fight_index = 0
+	arrive(state)
+
+
+static func can_set_out(state: GameState) -> bool:
+	return state.phase == PHASE_MANAGE and not state.won
 
 
 static func chest_opened(state: GameState) -> bool:
-	return state.opened_chests.has(state.floor_index)
+	return _opened_chests(state).has(state.floor_index)
 
 
 ## Can the chest be opened now? Only after the floor's fights, and only once.
@@ -67,7 +112,7 @@ static func open_chest(state: GameState) -> Dictionary[String, int]:
 	found = floor_def(state).chest.duplicate()
 	for item_name: String in found:
 		state.add_item(item_name, found[item_name])
-	state.opened_chests.append(state.floor_index)
+	_opened_chests(state).append(state.floor_index)
 	return found
 
 
@@ -78,8 +123,13 @@ static func go_up(state: GameState) -> void:
 	arrive(state)
 
 
-## The last floor is won: the tower and its floors belong to the party.
+## The last floor is won. The home tower becomes the party's; beating the
+## expedition wins the game, and the party goes home.
 static func finish(state: GameState) -> void:
+	if on_expedition(state):
+		state.won = true
+		_go_home(state)
+		return
 	Tower.claim(state)
 
 
@@ -89,3 +139,14 @@ static func see_talk(state: GameState, talk_id: String) -> bool:
 		return false
 	state.seen_talks[talk_id] = true
 	return true
+
+
+static func _go_home(state: GameState) -> void:
+	state.phase = PHASE_MANAGE
+	state.floor_index = 0
+	state.fight_index = 0
+
+
+# The home tower and the expedition keep their opened chests apart.
+static func _opened_chests(state: GameState) -> Array[int]:
+	return state.expedition_chests if on_expedition(state) else state.opened_chests

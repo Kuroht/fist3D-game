@@ -49,6 +49,24 @@ func test_old_save_missing_fields_still_loads() -> void:
 	check_equal(loaded.floor_uses.size(), 5, "floors filled in")
 
 
+func test_version_1_save_gets_expedition_fields() -> void:
+	var loaded := SaveCodec.from_json('{"version": 1, "phase": "manage", "opened_chests": [0, 1]}')
+	check(loaded != null, "loaded")
+	check(loaded.expedition_chests.is_empty(), "no expedition chests yet")
+	check_equal(SaveCodec.to_dict(loaded)["version"], SaveCodec.CURRENT_VERSION, "saved as the new version")
+
+
+func test_expedition_progress_round_trips() -> void:
+	var state := GameState.skip_to_tower()
+	Climb.set_out(state)
+	state.expedition_chests.append(0)
+	state.fight_index = 1
+	var loaded := SaveCodec.from_json(SaveCodec.to_json(state))
+	check_equal(loaded.phase, Climb.PHASE_EXPEDITION, "still on the expedition")
+	check_equal(loaded.expedition_chests, [0], "chests kept")
+	check_equal(loaded.fight_index, 1, "fight kept")
+
+
 func test_newer_save_is_refused() -> void:
 	var loaded := SaveCodec.from_json('{"version": 999}')
 	check(loaded == null, "refused, not half-loaded")

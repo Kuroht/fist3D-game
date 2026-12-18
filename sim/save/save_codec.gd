@@ -4,7 +4,7 @@
 class_name SaveCodec
 extends RefCounted
 
-const CURRENT_VERSION := 1
+const CURRENT_VERSION := 2
 
 
 ## Writes the save to a file, usually under user:// (the player's data folder).
@@ -60,6 +60,7 @@ static func to_dict(state: GameState) -> Dictionary:
 		"floor": state.floor_index,
 		"fight": state.fight_index,
 		"opened_chests": state.opened_chests.duplicate(),
+		"expedition_chests": state.expedition_chests.duplicate(),
 		"seen_talks": state.seen_talks.duplicate(),
 		"party": state.party.duplicate(),
 		"level": state.level,
@@ -97,6 +98,7 @@ static func from_dict(saved: Dictionary) -> GameState:
 	state.floor_index = int(data.get("floor", state.floor_index))
 	state.fight_index = int(data.get("fight", state.fight_index))
 	state.opened_chests = _int_list(data.get("opened_chests", []))
+	state.expedition_chests = _int_list(data.get("expedition_chests", []))
 	state.party = _text_list(data.get("party", state.party))
 	state.level = int(data.get("level", state.level))
 	state.xp = int(data.get("xp", state.xp))
@@ -141,10 +143,10 @@ static func _migrate(data: Dictionary) -> Dictionary:
 	if version > CURRENT_VERSION:
 		push_warning("Save version %d is newer than this game (%d)." % [version, CURRENT_VERSION])
 		return {}
-	# Future steps go here, for example:
-	# if version == 1:
-	#     data["new_field"] = default_value
-	#     version = 2
+	# Version 2 added the expedition (its phase and opened chests).
+	if version == 1:
+		data["expedition_chests"] = []
+		version = 2
 	data["version"] = version
 	return data
 

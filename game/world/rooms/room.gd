@@ -10,17 +10,16 @@ extends Node3D
 
 ## Which floor of the tower this room is (0 = Mossy cellar).
 @export var floor_index: int = 0
+## A room of the expedition's tower. One room serves all of its floors, so
+## floor_index comes from the save, and nodes in the group "only_on_floor_N"
+## show on floor N only.
+@export var expedition_room: bool = false
 ## Conversation the first time the party arrives here ("" = none).
 @export var arrival_talk: String = ""
-## Conversation just before the floor's last fight, such as the boss's ("" = none).
+## Conversation just before the tower's final fight, the boss's ("" = none).
 @export var last_fight_talk: String = ""
-## Conversation after the floor's last fight ("" = none).
+## Conversation after the tower's final fight ("" = none).
 @export var cleared_talk: String = ""
-
-## Camera distance for looking at the whole floor in tower mode.
-const TOWER_CAMERA_DISTANCE := 25.0
-## Where the floor's use prop stands, unless the room has a UseSpot marker.
-const DEFAULT_USE_SPOT := Vector3(1.5, 0.0, -3.3)
 
 ## Set before the room enters the tree: show the floor being run, not climbed.
 var tower_mode: bool = false
@@ -47,9 +46,10 @@ func _ready() -> void:
 		return
 	_hud = RoomHud.new()
 	add_child(_hud)
-	if Session.state.floor_index != floor_index or Session.state.phase != "climb":
-		# Opened straight from the editor (F6) or with --floor: play up to here.
-		Session.state = ClimbSkip.state_at_floor(floor_index, Session.rng)
+	# Opened straight from the editor (F6) or with --floor / --expedition:
+	# the bot plays up to this floor first.
+	floor_index = ClimbSkip.prepare_room(floor_index, expedition_room)
+	_show_floor_only_props()
 	_player.global_position = ($Arrival as Marker3D).global_position
 	_place_chest()
 	_place_next_encounter()
@@ -57,32 +57,29 @@ func _ready() -> void:
 	_arrive.call_deferred()
 
 
+func _show_floor_only_props() -> void:
+	for floor_number: int in Climb.floors(Session.state).size():
+		for node: Node in get_tree().get_nodes_in_group("only_on_floor_%d" % floor_number):
+			if node is Node3D and is_ancestor_of(node):
+				(node as Node3D).visible = floor_number == floor_index
+
+
 func _start_tower_mode() -> void:
 	_player.set_exploring(false)
 	life = FloorLife.new()
 	var use_spot := get_node_or_null("UseSpot") as Marker3D
-	life.prop_spot = use_spot.position if use_spot != null else DEFAULT_USE_SPOT
+	life.prop_spot = use_spot.position if use_spot != null else FloorLife.DEFAULT_USE_SPOT
 	life.entrance = ($Arrival as Marker3D).position
-	add_child(life)
+	life.place_in(self, _camera)
 	life.show_floor(Session.state, floor_index)
-	# Look at the middle of the floor from further back.
-	var middle := Marker3D.new()
-	middle.position = Vector3(0.0, 0.0, -0.5)
-	add_child(middle)
-	_camera.distance = TOWER_CAMERA_DISTANCE
-	_camera.follow(middle)
-	# Tobin's lantern is gone, so a soft light from above stands in for it.
-	var overview_light := OmniLight3D.new()
-	overview_light.position = Vector3(0.0, 5.0, 1.5)
-	overview_light.light_color = Color(1.0, 0.9, 0.75)
-	overview_light.light_energy = 0.9
-	overview_light.omni_range = 14.0
-	add_child(overview_light)
 
 
 func _arrive() -> void:
 	var floor_def := Climb.floor_def(Session.state)
-	_hud.show_floor_title(floor_index + 1, floor_def.display_name)
+	var place := "Floor %d" % (floor_index + 1)
+	if expedition_room:
+		place = "%s, floor %d" % [Content.data().expedition.display_name, floor_index + 1]
+	_hud.show_floor_title(place, floor_def.display_name)
 	Session.save()
 	await _talk(arrival_talk)
 	if DebugArgs.has("start-battle"):
@@ -121,20 +118,23 @@ func _on_encounter_triggered(encounter: Encounter) -> void:
 	if _busy:
 		return
 	_busy = true
-	var is_last_fight := Session.state.fight_index == Climb.floor_def(Session.state).fights.size() - 1
-	if is_last_fight:
+	if Climb.is_final_fight(Session.state):
 		# The monsters are still standing there while they speak.
 		await _talk(last_fight_talk)
 	encounter.set_active(false)
-	_apply_debug_options()
-	await FightRunner.run(self, encounter.foe_ids, _battle_spot, _player, _camera, autoplay_battles)
-	if Climb.floor_cleared(Session.state) and cleared_talk != "":
-		# The beaten guardian stays standing to speak (and hand over the tower).
+	ClimbSkip.apply_fight_options(Session.state)
+	var won := await FightRunner.run(self, encounter.foe_ids, _battle_spot, _player, _camera, autoplay_battles)
+	if not won:
+		await _retreat()
+		return
+	var tower_beaten := Climb.floor_cleared(Session.state) and Climb.is_last_floor(Session.state)
+	if tower_beaten and cleared_talk != "":
+		# The beaten boss stays standing to speak (the Warden hands over the tower).
 		encounter.visible = true
 		await _talk(cleared_talk)
 	encounter.queue_free()
 	_encounter = null
-	if Climb.floor_cleared(Session.state) and Climb.is_last_floor(Session.state):
+	if tower_beaten:
 		await _finish_climb()
 		return
 	_place_next_encounter()
@@ -168,9 +168,18 @@ func _on_stairs_entered(body: Node3D) -> void:
 	Session.go_to_current_floor()
 
 
+# Lost on the expedition: the party is already home in the save.
+func _retreat() -> void:
+	Session.save()
+	_hud.show_message("The party retreats to Lanternspire.")
+	await get_tree().create_timer(2.0).timeout
+	Session.go_to_current_floor()
+
+
 # The claim: the key light flares, the card says the tower is yours, and
 # the game moves on to running it (Session opens the tower screen).
 func _finish_climb() -> void:
+	var was_expedition := Climb.on_expedition(Session.state)
 	Climb.finish(Session.state)
 	Session.save()
 	_player.set_frozen(true)
@@ -180,7 +189,10 @@ func _finish_climb() -> void:
 		tween.tween_property(key_light, "light_energy", key_light.light_energy * 3.0, 1.2)
 		tween.tween_property(key_light, "light_energy", key_light.light_energy * 1.5, 1.0)
 		await tween.finished
-	_hud.show_end_card()
+	if was_expedition:
+		_hud.show_end_card("The bell is silent.", ["Two lamps are lit on the horizon.", "Somewhere out there, a third one should be."], "Back to Lanternspire")
+	else:
+		_hud.show_end_card("The tower is yours.", ["Every floor you climbed is now a floor you run."], "Run the tower")
 	await _hud.end_card_closed
 	Session.go_to_current_floor()
 
@@ -195,14 +207,3 @@ func _talk(talk_id: String) -> void:
 	await _hud.dialogue.play(Content.data().talk[talk_id])
 	_player.set_frozen(false)
 
-
-# Debug: "--party-hp=0.1" and "--tonics=0" set up a fight that is hard to win
-# (to see the defeat screen).
-func _apply_debug_options() -> void:
-	var party_hp := DebugArgs.value("party-hp")
-	if party_hp != "":
-		for hero_id: String in Session.state.party:
-			Session.state.hp_ratio[hero_id] = float(party_hp)
-	var tonics := DebugArgs.value("tonics")
-	if tonics != "":
-		Session.state.tonics = int(tonics)

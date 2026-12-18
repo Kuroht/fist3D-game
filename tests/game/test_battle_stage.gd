@@ -26,6 +26,17 @@ func test_a_hopeless_fight_ends_in_defeat() -> void:
 	check_equal(outcome, "lose", "party with 2% health and no tonics loses")
 
 
+func test_bell_warning_comes_the_round_before_it_tolls() -> void:
+	var hud := BattleHud.new()
+	_tree().root.add_child(hud)
+	check(not hud.show_round(1, true), "round 1: bell in 2 rounds")
+	check(hud.show_round(2, true), "round 2: it tolls as round 3 begins")
+	check(not hud.show_round(3, true), "round 3: just rang")
+	check(hud.show_round(5, true), "round 5: tolls before round 6")
+	check(not hud.show_round(2, false), "no bell outside the expedition")
+	hud.free()
+
+
 func test_menu_offers_skills_then_defend_and_tonic() -> void:
 	var battle := _battle_on_hero_turn(GameState.new_game())
 	var menu := CommandMenu.new()

@@ -46,15 +46,18 @@ func load_save() -> bool:
 	return true
 
 
-## The room scene for a floor, named after the floor's theme in the content.
+## The room scene for a floor of the home tower, named after its theme.
 func room_path(floor_index: int) -> String:
-	var theme := Content.data().floors[floor_index].theme
+	return _room_for_theme(Content.data().floors[floor_index].theme)
+
+
+func _room_for_theme(theme: String) -> String:
 	return ROOM_PATH % [theme, theme]
 
 
-## The climb's current floor, or the tower screen once the tower is claimed.
+## The floor being climbed (home tower or expedition), or the tower screen.
 func go_to_current_floor() -> void:
-	var path := TOWER_PATH if state.phase == "manage" else room_path(state.floor_index)
+	var path := TOWER_PATH if state.phase == Climb.PHASE_MANAGE else _room_for_theme(Climb.floor_def(state).theme)
 	get_tree().change_scene_to_file.call_deferred(path)
 
 

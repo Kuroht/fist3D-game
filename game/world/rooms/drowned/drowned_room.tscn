@@ -1,0 +1,133 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="PackedScene" path="res://game/world/rooms/room_shell.tscn" id="1_shell"]
+[ext_resource type="Environment" path="res://game/world/environments/drowned_environment.tres" id="2_env"]
+[ext_resource type="Material" path="res://game/world/materials/drowned_floor.tres" id="3_floor"]
+[ext_resource type="Material" path="res://game/world/materials/drowned_wall.tres" id="4_wall"]
+[ext_resource type="Material" path="res://game/world/materials/drowned_trim.tres" id="5_trim"]
+[ext_resource type="Texture2D" path="res://game/art/lights/caustics_projector.png" id="6_caustics"]
+[ext_resource type="Script" path="res://game/world/sprites/pixel_sprite_3d.gd" id="7_sprite"]
+[ext_resource type="Texture2D" path="res://game/art/props/bell_ropes.png" id="8_ropes"]
+[ext_resource type="PackedScene" path="res://game/world/props/wall_lantern.tscn" id="9_lantern"]
+[ext_resource type="Script" path="res://game/world/props/flickering_light.gd" id="10_flicker"]
+
+[sub_resource type="StandardMaterial3D" id="Material_sea"]
+transparency = 1
+albedo_color = Color(0.16, 0.42, 0.4, 0.6)
+metallic = 0.6
+roughness = 0.03
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_pool"]
+material = SubResource("Material_sea")
+size = Vector2(9, 4)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_tide"]
+material = SubResource("Material_sea")
+size = Vector2(16, 5)
+
+; The Drowned Carillon, the expedition's tower under the sea. One room serves
+; its three floors (expedition_room): the Tidal steps (the sea comes in over
+; the floor), the Rope loft (bell ropes hang from above) and the Belfry (the
+; beam the Tidebell hangs from). Nodes in "only_on_floor_N" show on floor N only.
+; Signature light: sunlight rippling down through the water from far above
+; (KeyLight, the only shadow-casting light, with a caustics projector),
+; against two warm lanterns someone left burning.
+[node name="DrownedRoom" instance=ExtResource("1_shell")]
+expedition_room = true
+arrival_talk = "carillon"
+last_fight_talk = "tidebell"
+cleared_talk = "ending"
+
+[node name="Geometry" parent="." index="0"]
+floor_material = ExtResource("3_floor")
+wall_material = ExtResource("4_wall")
+trim_material = ExtResource("5_trim")
+
+[node name="FightSpot1" parent="." index="6"]
+position = Vector3(-2, 0, -0.8)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("2_env")
+
+[node name="KeyLight" type="SpotLight3D" parent="."]
+position = Vector3(-1, 9, 1)
+rotation_degrees = Vector3(-80, 0, 0)
+light_color = Color(0.78, 1, 0.95, 1)
+light_energy = 8.0
+light_volumetric_fog_energy = 1.2
+light_projector = ExtResource("6_caustics")
+shadow_enabled = true
+shadow_blur = 1.5
+spot_range = 16.0
+spot_attenuation = 0.5
+spot_angle = 30.0
+spot_angle_attenuation = 1.2
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="TidePool" type="MeshInstance3D" parent="Props"]
+position = Vector3(-2.5, 0.03, 2.4)
+mesh = SubResource("PlaneMesh_pool")
+
+[node name="TideIn" type="MeshInstance3D" parent="Props" groups=["only_on_floor_0"]]
+position = Vector3(0, 0.05, 3.5)
+mesh = SubResource("PlaneMesh_tide")
+
+[node name="RopesLeft" type="Sprite3D" parent="Props" groups=["only_on_floor_1"]]
+position = Vector3(-4.5, 0.6, -2.6)
+texture = ExtResource("8_ropes")
+script = ExtResource("7_sprite")
+
+[node name="RopesRight" type="Sprite3D" parent="Props" groups=["only_on_floor_1"]]
+position = Vector3(2.8, 0.9, -3.2)
+texture = ExtResource("8_ropes")
+script = ExtResource("7_sprite")
+
+[node name="BelfryBeam" type="CSGBox3D" parent="Props" groups=["only_on_floor_2"]]
+position = Vector3(-2, 4.6, -3.6)
+size = Vector3(7, 0.5, 0.6)
+material = ExtResource("5_trim")
+
+[node name="BelfryPostLeft" type="CSGBox3D" parent="Props" groups=["only_on_floor_2"]]
+position = Vector3(-5.3, 2.3, -3.6)
+use_collision = true
+size = Vector3(0.5, 4.6, 0.5)
+material = ExtResource("5_trim")
+
+[node name="BelfryPostRight" type="CSGBox3D" parent="Props" groups=["only_on_floor_2"]]
+position = Vector3(1.3, 2.3, -3.6)
+use_collision = true
+size = Vector3(0.5, 4.6, 0.5)
+material = ExtResource("5_trim")
+
+[node name="Rubble" type="CSGBox3D" parent="Props"]
+position = Vector3(6.8, 0.35, -2.2)
+rotation_degrees = Vector3(0, 20, 8)
+use_collision = true
+size = Vector3(1.4, 0.7, 1.1)
+material = ExtResource("4_wall")
+
+[node name="ForegroundRock" type="CSGBox3D" parent="Props"]
+position = Vector3(6.8, 0.6, 6)
+rotation_degrees = Vector3(0, 15, 0)
+size = Vector3(1.8, 1.2, 1)
+material = ExtResource("4_wall")
+
+[node name="LanternLeft" parent="." instance=ExtResource("9_lantern")]
+position = Vector3(-4, 2.6, -3.85)
+
+[node name="LanternRight" parent="." instance=ExtResource("9_lantern")]
+position = Vector3(1.5, 2.6, -3.85)
+
+[node name="StairGlow" type="OmniLight3D" parent="."]
+position = Vector3(5.5, 2.8, -8)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 1.0
+omni_range = 4.0
+script = ExtResource("10_flicker")
+
+[node name="FrontFill" type="OmniLight3D" parent="."]
+position = Vector3(2, 1.8, 3)
+light_color = Color(1, 0.88, 0.72, 1)
+light_energy = 0.8
+omni_range = 6.0

@@ -62,7 +62,8 @@ func _play(event: BattleEvent) -> void:
 			_view(event.unit).sync_state()
 			await _wait(0.3)
 		BattleEvent.ROUND:
-			hud.show_round(event.count)
+			if hud.show_round(event.count, _stage.battle.toll):
+				await hud.announce("The bell will toll before the next round. Defend!", 1.4)
 		BattleEvent.TOLL:
 			await hud.announce("The bell tolls!", 0.9)
 		BattleEvent.END:

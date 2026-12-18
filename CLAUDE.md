@@ -96,6 +96,19 @@ part (`ResourceBar`, `FloorPanel`, `ForecastPanel`, and the `TowerCard` pop-ups
 the screen saves and redraws. `TowerBot` (`sim/bot/`) is the balance bot's way of
 running the tower, shared by `tools/balance.gd` and `--tower --days=N`.
 
+## The expedition
+
+`Set out` on the tower screen calls `Climb.set_out`: phase `"expedition"`, and
+`floor_index`/`fight_index` now count the expedition's floors. The same `Climb`
+functions run it (`Climb.floors(state)` picks the tower), with three differences
+taken from balance.js: the bell tolls (`Climb.bell_tolls` -> `Battle`), a loss
+ends the attempt and sends the party home (`lose_fight` returns false), and
+winning sets `won` instead of claiming. Expedition chests are kept in
+`expedition_chests` (save version 2). All three floors share
+`rooms/drowned/drowned_room.tscn` (`expedition_room = true`; nodes in the group
+`only_on_floor_N` show on floor N only). Room talks: `last_fight_talk` and
+`cleared_talk` play around the tower's final fight (`Climb.is_final_fight`).
+
 ## Battles (`game/battle/`)
 
 Fights are staged inside the room, no separate battle map. Walking into an
@@ -139,7 +152,8 @@ another one. All commands run from the project folder:
 |   `... --seed=3 --party-hp=0.05 --tonics=0` | Repeatable fights; a weak party (to see defeat) |
 |   `... --floor=3 --skip-talk`     | Starts on a floor (the bot plays the floors before it); no conversations |
 |   `... --tower --days=4 --floor=2` | Skips to running the tower (the bot runs it 4 days); shows floor 2 |
-|   `... --open=uses`              | With `--tower`: opens a pop-up (`uses`, `residents`, `end-day`, `event`) |
+|   `... --open=uses`              | With `--tower`: opens a pop-up (`uses`, `residents`, `end-day`, `event`, `set-out`) |
+|   `... --expedition --floor=3 --days=18` | Starts on an expedition floor (the bot runs the tower N days, default 10) |
 
 Headless runs need the class cache, so the scripts run `--import` first.
 New test files must be added to `TEST_FILES` in `tests/run_tests.gd`.
@@ -149,5 +163,5 @@ New test files must be added to `TEST_FILES` in `tests/run_tests.gd`.
 One milestone at a time. At the end of each: `npm test`, take a screenshot and
 look at it, commit, tell the user what to try, then stop and wait.
 
-1. Rules (done)  2. One good-looking room (done)  3. One full battle (done)  4. The climb (done)  5. The tower (done)
-6. The expedition  7. Polish
+1. Rules (done)  2. One good-looking room (done)  3. One full battle (done)  4. The climb (done)  5. The tower (done)  6. The expedition (done)
+7. Polish

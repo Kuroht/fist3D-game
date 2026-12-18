@@ -19,6 +19,7 @@ func _ready() -> void:
 	add_child(hud)
 	hud.floor_step.connect(_on_floor_step)
 	hud.end_day_pressed.connect(end_day)
+	hud.set_out_pressed.connect(_on_set_out)
 	hud.floor_panel.change_use_pressed.connect(func() -> void: hud.use_picker.open_for(Session.state, floor_index))
 	hud.floor_panel.residents_pressed.connect(func() -> void: hud.resident_panel.open_for(Session.state, floor_index))
 	hud.forecast_panel.rank_up_pressed.connect(_on_rank_up)
@@ -52,6 +53,17 @@ func end_day() -> void:
 		_redraw()
 
 
+## Asks first, then leaves for the expedition's first floor.
+func _on_set_out() -> void:
+	if not Climb.can_set_out(Session.state):
+		return
+	if not await hud.expedition_card.ask(Session.state):
+		return
+	Climb.set_out(Session.state)
+	Session.save()
+	Session.go_to_current_floor()
+
+
 func _on_floor_step(step: int) -> void:
 	var next := floor_index + step
 	if next >= 0 and next < Content.data().floors.size():
@@ -75,7 +87,7 @@ func _redraw() -> void:
 	_room.life.show_floor(Session.state, floor_index)
 
 
-# Debug: "--open=uses|residents|end-day|event" opens that pop-up (for
+# Debug: "--open=uses|residents|end-day|event|set-out" opens that pop-up (for
 # screenshots). "event" shows the first event in the content.
 func _open_debug_pop_up() -> void:
 	match DebugArgs.value("open"):
@@ -85,6 +97,8 @@ func _open_debug_pop_up() -> void:
 			hud.resident_panel.open_for(Session.state, floor_index)
 		"end-day":
 			end_day()
+		"set-out":
+			_on_set_out()
 		"event":
 			Session.state.event_day = Content.data().events.keys()[0]
 			hud.day_pop_ups.show_event(Session.state)

@@ -36,8 +36,13 @@ func show_victory(end_event: BattleEvent, state: GameState) -> void:
 	_open("Continue")
 
 
-func show_defeat() -> void:
+## On the expedition a loss sends the party home instead of retrying.
+func show_defeat(retreat: bool) -> void:
 	_set_lines(["The party has fallen."], 32)
+	if retreat:
+		_add_line("They retreat to Lanternspire to grow stronger.")
+		_open("Go home")
+		return
 	_add_line("They fall back, rest, and can try again.")
 	_open("Try again")
 

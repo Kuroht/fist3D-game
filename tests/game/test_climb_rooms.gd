@@ -16,6 +16,14 @@ func test_every_floor_has_a_room_named_after_its_theme() -> void:
 		room.free()
 
 
+func test_expedition_floors_have_a_room() -> void:
+	var state := GameState.skip_to_tower()
+	Climb.set_out(state)
+	for floor_def: FloorDef in Content.data().expedition.floors:
+		var path := Session.ROOM_PATH % [floor_def.theme, floor_def.theme]
+		check(ResourceLoader.exists(path), "room for " + floor_def.display_name)
+
+
 func test_room_shows_the_next_fight_from_the_content() -> void:
 	var room := _open_cellar()
 	var encounters := room.find_children("*", "Encounter", true, false)

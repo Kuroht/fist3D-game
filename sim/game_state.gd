@@ -4,11 +4,13 @@
 class_name GameState
 extends RefCounted
 
-## "climb" (fighting up the tower) or "manage" (running it).
+## "climb" (fighting up the tower), "manage" (running it) or "expedition".
 var phase: String = "climb"
 var floor_index: int = 0  # [floor]
 var fight_index: int = 0  # [fight]
 var opened_chests: Array[int] = []  # [chests]
+## Expedition floors whose chest was opened (not in the JS: its runs never repeat).
+var expedition_chests: Array[int] = []
 ## Conversations already shown, by id. [seen]
 var seen_talks: Dictionary[String, bool] = {}
 ## Hero ids in the party.

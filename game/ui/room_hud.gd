@@ -42,8 +42,8 @@ func _ready() -> void:
 
 
 ## "Floor 2" over "Fungus hall", fading in and out.
-func show_floor_title(floor_number: int, floor_name: String) -> void:
-	_floor_subtitle.text = "Floor %d" % floor_number
+func show_floor_title(place: String, floor_name: String) -> void:
+	_floor_subtitle.text = place
 	_floor_title.text = floor_name
 	var title_box := _floor_title.get_parent() as Control
 	var tween := create_tween()
@@ -65,16 +65,18 @@ func show_message(text: String) -> void:
 	_message_tween.tween_property(_message, "modulate:a", 0.0, 0.5)
 
 
-## The card after the Warden: the climb is over and the tower is yours.
-func show_end_card() -> void:
+## The card after a tower's boss: a title, a few lines and one button.
+func show_end_card(title: String, lines: Array[String], button_text: String) -> void:
 	var layout := VBoxContainer.new()
 	layout.add_theme_constant_override("separation", 12)
-	for line: String in ["The tower is yours.", "Every floor you climbed is now a floor you run."]:
+	var texts: Array[String] = [title]
+	texts.append_array(lines)
+	for line: String in texts:
 		var label := BattleIcons.make_label(line, 36 if layout.get_child_count() == 0 else 18)
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		layout.add_child(label)
 	var button := Button.new()
-	button.text = "Run the tower"
+	button.text = button_text
 	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	button.pressed.connect(func() -> void: end_card_closed.emit())
 	layout.add_child(button)

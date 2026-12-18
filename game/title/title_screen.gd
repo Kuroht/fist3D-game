@@ -1,6 +1,7 @@
 # The first screen: New game, Continue (if there is a save) and Quit.
 # Debug: "--floor=N" (1-5) or "--start-battle" skip straight into a floor;
-# "--tower" skips the climb ("--days=N": the bot runs the tower N days first).
+# "--tower" skips the climb ("--days=N": the bot runs the tower N days first);
+# "--expedition" (with "--floor=N", 1-3, and "--days=N") skips to the expedition.
 extends Control
 
 @onready var _continue_button: Button = %ContinueButton
@@ -34,6 +35,13 @@ func _on_continue() -> void:
 
 
 func _skip_to_debug_floor() -> bool:
+	if DebugArgs.has("expedition"):
+		Session.autosave = false
+		var target := DebugArgs.value("floor")
+		var days := DebugArgs.value("days")
+		Session.state = ClimbSkip.state_on_expedition(int(target) - 1 if target != "" else 0, Session.rng, int(days) if days != "" else ClimbSkip.EXPEDITION_DAYS)
+		Session.go_to_current_floor()
+		return true
 	if DebugArgs.has("tower"):
 		Session.autosave = false
 		Session.state = GameState.skip_to_tower()

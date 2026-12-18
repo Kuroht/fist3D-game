@@ -12,11 +12,32 @@ const ADVENTURER_LOOKS := 3
 const MAX_ADVENTURERS := 5
 ## Evolved residents are drawn this much bigger.
 const EVOLVED_SCALE := 1.3
+## Camera distance for looking at the whole floor.
+const CAMERA_DISTANCE := 25.0
+## Where the use prop stands, unless the room has a UseSpot marker.
+const DEFAULT_USE_SPOT := Vector3(1.5, 0.0, -3.3)
 
 ## Where the use prop stands (the climb's chest spot).
 var prop_spot: Vector3 = Vector3.ZERO
 ## Where adventurers come in.
 var entrance: Vector3 = Vector3.ZERO
+
+
+## Joins a room in tower mode: the camera pulls back to see the whole floor,
+## and a soft light stands in for Tobin's lantern (he is not there).
+func place_in(room: Node3D, camera: DioramaCamera) -> void:
+	room.add_child(self)
+	var middle := Marker3D.new()
+	middle.position = Vector3(0.0, 0.0, -0.5)
+	room.add_child(middle)
+	camera.distance = CAMERA_DISTANCE
+	camera.follow(middle)
+	var overview_light := OmniLight3D.new()
+	overview_light.position = Vector3(0.0, 5.0, 1.5)
+	overview_light.light_color = Color(1.0, 0.9, 0.75)
+	overview_light.light_energy = 0.9
+	overview_light.omni_range = 14.0
+	room.add_child(overview_light)
 
 
 func show_floor(state: GameState, floor_index: int) -> void:

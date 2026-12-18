@@ -1,0 +1,33 @@
+[gd_resource type="Environment" format=3]
+
+; The Drowned Carillon's mood: a sunken tower, sea-green murk lit from above.
+[resource]
+background_mode = 1
+background_color = Color(0.01, 0.03, 0.035, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.3, 0.4, 0.44, 1)
+ambient_light_energy = 0.75
+tonemap_mode = 3
+tonemap_exposure = 1.05
+ssao_enabled = true
+ssao_radius = 1.2
+ssao_intensity = 2.5
+ssao_power = 1.6
+glow_enabled = true
+glow_levels/2 = 0.6
+glow_levels/3 = 1.0
+glow_levels/5 = 0.6
+glow_intensity = 0.9
+glow_strength = 1.1
+glow_bloom = 0.04
+glow_blend_mode = 1
+glow_hdr_threshold = 0.85
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.018
+volumetric_fog_albedo = Color(0.6, 0.82, 0.8, 1)
+volumetric_fog_anisotropy = 0.1
+volumetric_fog_length = 40.0
+volumetric_fog_ambient_inject = 0.15
+adjustment_enabled = true
+adjustment_contrast = 1.05
+adjustment_saturation = 1.1

@@ -15,6 +15,8 @@ var _foe_tags: Dictionary[int, FoeTag] = {}
 
 var _turn_order := TurnOrderBar.new()
 var _round_label := BattleIcons.make_label("", 16)
+## The expedition's bell: how long until it tolls (hidden elsewhere).
+var _bell_label := BattleIcons.make_label("", 18)
 var _banner := PanelContainer.new()
 var _banner_label := BattleIcons.make_label("", 22)
 var _command_menu := CommandMenu.new()
@@ -30,7 +32,11 @@ func _ready() -> void:
 	_world_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_add(_world_layer, Control.PRESET_FULL_RECT)
 	_add(_turn_order, Control.PRESET_CENTER_TOP)
-	_add(_round_label, Control.PRESET_TOP_LEFT)
+	var corner := VBoxContainer.new()
+	corner.add_child(_round_label)
+	corner.add_child(_bell_label)
+	_bell_label.hide()
+	_add(corner, Control.PRESET_TOP_LEFT)
 	_banner.add_child(_banner_label)
 	_banner.hide()
 	_add(_banner, Control.PRESET_CENTER_TOP, 84)
@@ -85,8 +91,22 @@ func hide_turn() -> void:
 	_party_panel.set_active(-1)
 
 
-func show_round(round_number: int) -> void:
+## The round number and, on the expedition, the bell's countdown. Returns
+## true when the bell tolls at the start of the next round.
+func show_round(round_number: int, bell_tolls: bool) -> bool:
 	_round_label.text = "Round %d" % round_number
+	_bell_label.visible = bell_tolls
+	if not bell_tolls:
+		return false
+	# The bell rings as every third round begins (Battle.TOLL_EVERY).
+	var rounds_left := Battle.TOLL_EVERY - round_number % Battle.TOLL_EVERY
+	if rounds_left == 1:
+		_bell_label.text = "Bell tolls next round: Defend!"
+		_bell_label.modulate = Color(1.0, 0.55, 0.4)
+		return true
+	_bell_label.text = "Bell in %d rounds" % rounds_left
+	_bell_label.modulate = Color(0.75, 0.85, 1.0)
+	return false
 
 
 ## Shows a message under the turn order for a moment, and waits for it.
@@ -146,7 +166,7 @@ func show_result(end_event: BattleEvent, won: bool, state: GameState) -> void:
 	if won:
 		_result_panel.show_victory(end_event, state)
 	else:
-		_result_panel.show_defeat()
+		_result_panel.show_defeat(Climb.on_expedition(state))
 	await _result_panel.closed
 
 

@@ -10,6 +10,9 @@ signal finished(won: bool)
 const ENEMY_THINK_SECONDS := 0.45
 ## Space between fighters on the same side.
 const ROW_SPACING := 1.5
+## A side never spreads deeper than this, so a fourth fighter (the party's
+## monster) still fits on screen.
+const MAX_SIDE_DEPTH := 3.0
 
 ## The bot plays the party's turns (debug, screenshots and tests).
 var autoplay: bool = false
@@ -32,7 +35,7 @@ func start(state: GameState, foe_ids: Array[String], rng: Rng) -> void:
 
 ## Sets up the fighters and the HUD without starting the fight (tests use this).
 func prepare(state: GameState, foe_ids: Array[String], rng: Rng) -> void:
-	battle = Battle.new(state, foe_ids, rng)
+	battle = Battle.new(state, foe_ids, rng, Climb.bell_tolls(state))
 	_place_units()
 	hud.setup(battle, views, get_viewport().get_camera_3d())
 	_event_player = BattleEventPlayer.new(self)
@@ -86,6 +89,7 @@ func _place_units() -> void:
 
 
 static func _spot(row: int, count: int, direction: float) -> Vector3:
-	var depth := (row - (count - 1) / 2.0) * ROW_SPACING
+	var spacing := ROW_SPACING if count <= 3 else MAX_SIDE_DEPTH / (count - 1)
+	var depth := (row - (count - 1) / 2.0) * spacing
 	# Front units stand further out, so the back ones stay visible between them.
 	return Vector3(direction * (2.4 + depth * 0.9), 0.0, depth)

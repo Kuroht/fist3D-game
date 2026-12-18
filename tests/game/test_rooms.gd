@@ -10,6 +10,7 @@ const ROOMS: Array[String] = [
 	"res://game/world/rooms/library/library_room.tscn",
 	"res://game/world/rooms/forge/forge_room.tscn",
 	"res://game/world/rooms/core/core_room.tscn",
+	"res://game/world/rooms/drowned/drowned_room.tscn",
 ]
 
 

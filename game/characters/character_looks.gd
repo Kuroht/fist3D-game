@@ -68,8 +68,10 @@ const BOY_FACE := {"eyes": Vector2(1.15, 1.35), "brows": 0.75, "shine": true}
 ##     rest, how turned (degrees) and sized. Ears are given for the right side; the left is mirrored.
 ##   height: standing height in world units. turn: degrees to face +Z (the camera).
 const LOOKS: Dictionary[String, Dictionary] = {
-	# Tobin, reborn, the lamplighter: a young human with a lantern staff
-	# (his Lamp strike) and fire magic; dark hair, a navy tunic with a red scarf and cape (the Knight's head on the Ranger's outfit).
+	# Tobin, reborn, the lamplighter: a Dragon-Spirit Sovereign (first evolution,
+	# the Hatchling: small golden horns, a crimson dragon tail with a spirit wisp
+	# burning at its tip) with a lantern staff (his Lamp strike) and fire magic;
+	# dark hair, a navy tunic with a red scarf and cape (the Knight's head on the Ranger's outfit).
 	"tobin": {
 		"parts": [KAYKIT + "characters/Knight.glb", KAYKIT + "characters/Ranger.glb"],
 		"hidden": ["Knight_Body", "Knight_ArmLeft", "Knight_ArmRight", "Knight_LegLeft", "Knight_LegRight",
@@ -93,8 +95,14 @@ const LOOKS: Dictionary[String, Dictionary] = {
 		"slim": SLIM,
 		"legs": LEGS,
 		"face": BOY_FACE,
-		"tints": {"Hair_": Color(0.95, 0.5, 0.2)},
+		"tints": {
+			"DragonHorn": Color(0.98, 0.84, 0.52),
+			"DragonSpine": Color(0.98, 0.84, 0.52),
+			"DragonTail": Color(0.66, 0.16, 0.16),
+		},
 		"held": {"handslot.r": KAYKIT + "items/staff.gltf"},
+		"ears": {"parts": ["DragonHorn"], "at": Vector3(0.24, 2.0, 0.06), "turn": Vector3(-8.0, 0.0, -10.0), "size": 1.9},
+		"tail": {"parts": ["DragonTail", "DragonSpine", "DragonTailGlow"], "at": Vector3(0.0, 0.46, -0.24), "turn": Vector3(0.0, 0.0, 0.0), "size": 1.4},
 		"hung": {"bone": "handslot.r", "parts": ["LanternFrame", "LanternGlow"], "at": Vector3(0.3, 0.98, 0.0), "size": 1.25},
 		"height": 2.0,
 		"turn": 0.0,

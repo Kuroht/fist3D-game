@@ -1,11 +1,12 @@
 """Models the parts we add to KayKit characters: beast-folk ears and tails,
-elf ears, Tobin's lantern, Maren's throwing spear. Writes
+elf ears, Tobin's dragon horns and tail, his lantern, Maren's throwing spear. Writes
 game/art/models/custom/character_parts.glb, one object per part, each with
 its base at the origin. CharacterExtras fixes them to the head and hip
 bones, so they move with every animation.
 
-Names matter: "BeastEar" and "BeastTail" parts are white so a look's
-tint gives their colour; "InnerEar", "TailTip", "ElfEar" and the lantern keep their own.
+Names matter: "BeastEar", "BeastTail" and "Dragon" parts are white so a look's
+tint gives their colour; "InnerEar", "TailTip", "ElfEar" and the lantern keep
+their own; parts ending in "Glow" are drawn glowing (CharacterExtras).
 Run: node tools/blender.js character_parts.py"""
 import os
 import sys
@@ -43,6 +44,8 @@ def main(project_dir, log, rest):
     # A thin cat tail with a curl at the end.
     _tail("BeastTail_Cat", [(0, 0, 0), (0, 0.2, 0.02), (0, 0.34, 0.2), (0, 0.32, 0.42), (0, 0.2, 0.52), (0, 0.12, 0.46)],
           [1.0, 1.0, 0.95, 0.9, 0.8, 0.5], 0.04, FUR)
+    _dragon_horn()
+    _dragon_tail()
     _lantern()
     _spear()
     out_dir = os.path.join(project_dir, "game", "art", "models", "custom")
@@ -50,6 +53,27 @@ def main(project_dir, log, rest):
     path = os.path.join(out_dir, "character_parts.glb")
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", export_apply=True)
     log("wrote", path, [obj.name for obj in bpy.data.objects])
+
+
+def _dragon_horn():
+    """One small dragon horn (the right one; the left is mirrored): it rises
+    from its base, then sweeps back to a point."""
+    points = [(0, 0, 0), (0, 0.0, 0.1), (0, 0.06, 0.2), (0, 0.16, 0.27), (0, 0.27, 0.29)]
+    _tail("DragonHorn", points, [1.0, 0.85, 0.65, 0.4, 0.0], 0.065, FUR)
+
+
+def _dragon_tail():
+    """A dragon's tail: thick at the hips, sweeping back low and curling up,
+    with a row of small spines on top and a spirit wisp burning at its tip."""
+    points = [(0, 0, 0), (0, 0.2, -0.08), (0, 0.42, -0.1), (0, 0.62, -0.02), (0, 0.76, 0.12)]
+    _tail("DragonTail", points, [1.0, 0.85, 0.62, 0.38, 0.14], 0.12, FUR)
+    spines = []
+    for base, size in [((0, 0.16, 0.03), 0.07), ((0, 0.36, 0.0), 0.06), ((0, 0.55, 0.05), 0.05)]:
+        tip = (base[0], base[1] + size * 0.6, base[2] + size * 1.4)
+        spines.append(shapes.spike(base, tip, size * 0.45, flatten=1.0, vertices=6))
+    shapes.join(spines, "DragonSpine", FUR)
+    wisp = [(0, 0.74, 0.1), (0, 0.82, 0.2), (0, 0.84, 0.32), (0, 0.8, 0.42)]
+    _tail("DragonTailGlow", wisp, [0.7, 1.0, 0.6, 0.0], 0.085, FLAME)
 
 
 def _lantern():

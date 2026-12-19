@@ -25,8 +25,18 @@ var flash: float = 0.0:
 var tint: Color = Color.WHITE:
 	set(value):
 		tint = value
-		for index: int in _materials.size():
-			_materials[index].albedo_color = _base_colours[index] * value
+		_apply_colours()
+## Spirit form (Tobin's Two Natures): washed with a pale golden glow and a
+## bright rim of light. (A see-through body muddied the face, so it stays
+## solid.) Not used in battle until that rule is built.
+var spirit: bool = false:
+	set(value):
+		spirit = value
+		for material: StandardMaterial3D in _materials:
+			material.rim_enabled = value
+			material.rim = 1.0
+			material.rim_tint = 0.0
+		_apply_colours()
 
 var _look: Dictionary
 var _model := Node3D.new()
@@ -35,6 +45,10 @@ var _materials: Array[StandardMaterial3D] = []
 var _base_colours: Array[Color] = []
 var _action: String = ""
 var _facing_angle: float = 0.0
+
+## Spirit form's colour wash and how much of it.
+const SPIRIT_COLOUR := Color(1.0, 0.88, 0.55)
+const SPIRIT_WASH := 0.35
 
 ## Animation libraries by file, so each is loaded once.
 static var _libraries: Dictionary = {}
@@ -75,6 +89,15 @@ func play(action: String) -> void:
 
 func current_action() -> String:
 	return _action
+
+
+# Each material's own colour, times the tint, washed gold in spirit form.
+func _apply_colours() -> void:
+	for index: int in _materials.size():
+		var colour := _base_colours[index] * tint
+		if spirit:
+			colour = colour.lerp(SPIRIT_COLOUR, SPIRIT_WASH)
+		_materials[index].albedo_color = colour
 
 
 ## True when this look has an animation for the action.

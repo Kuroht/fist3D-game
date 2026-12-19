@@ -90,6 +90,9 @@ static func _add_parts(skeleton: Skeleton3D, bone: String, names: Array, placed:
 		part.owner = null  # it leaves its own scene
 		part.get_parent().remove_child(part)
 		part.transform = Transform3D.IDENTITY
+		if part_name.ends_with("Glow"):  # a spirit wisp, a flame: it glows
+			(part as MeshInstance3D).material_override = _glow_material()
+			part.set_meta(ToonCharacter.OWN_MATERIAL, true)
 		_place(skeleton, bone, part, placed)
 	source.free()
 

@@ -5,9 +5,9 @@
 [resource]
 script = ExtResource("1_je2k2")
 id = "stoke"
-display_name = "Stoke"
+display_name = "Flame Spit"
 damage_type = "fire"
 stat = "mag"
 power = 1.6
 sp_cost = 4
-info = "Fire on one enemy."
+info = "Spits a ball of fire at one enemy."

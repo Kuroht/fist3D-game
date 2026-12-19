@@ -5,10 +5,10 @@
 [resource]
 script = ExtResource("1_cm8vd")
 id = "whirl"
-display_name = "Whirl"
+display_name = "Whirlwind Slash"
 damage_type = "blade"
 stat = "atk"
 power = 1.05
 sp_cost = 7
 target = "foes"
-info = "A cut through every enemy."
+info = "A spinning cut through every enemy."

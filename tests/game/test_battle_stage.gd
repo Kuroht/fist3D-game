@@ -68,7 +68,7 @@ func test_only_tonics_can_target_knocked_out_allies() -> void:
 	check(tonic_targets.has(fallen), "a tonic can reach a knocked-out ally")
 	var attack_targets := TargetRules.candidates(battle, Content.data().skill("kindle"))
 	for unit: Unit in attack_targets:
-		check(unit.is_foe(), "Kindle only offers enemies")
+		check(unit.is_foe(), "Fire Ball only offers enemies")
 
 
 func test_healing_starts_on_the_most_hurt_ally() -> void:

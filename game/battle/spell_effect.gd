@@ -1,25 +1,27 @@
-# A short burst of glowing particles where a spell lands, coloured by its
-# kind: fire, frost, light, or a heal. Made from Godot's own particles (no
-# art needed); it lights up its spot for a moment and frees itself.
+# Spell effects made from Godot's own particles (no art needed): a fireball or
+# ice arrow that flies to its target (`fly`), and a short glowing burst where a
+# spell lands (`burst`), coloured by its kind: fire, frost, light, or a heal.
+# Each lights up its spot for a moment and frees itself.
 class_name SpellEffect
 extends Node3D
 
 ## Each kind: colours (start, end), how many sparks, how fast and which way
 ## they fly, how they fall (positive gravity rises), their size and life, the
 ## flash of light, and where they start (height on the body, 0 = feet, 1 = head).
-## "down" sends them downward; "shards" draws thin shards instead of dots.
+## "down" sends them downward; "shards" draws thin shards instead of dots;
+## "projectile" is what flies to a single target ("ball" or "arrow").
 const KINDS: Dictionary[String, Dictionary] = {
 	# Embers that burst out and float up.
 	"fire": {
 		"colours": [Color(1.0, 0.62, 0.12), Color(0.85, 0.12, 0.02)], "amount": 55,
 		"speed": Vector2(1.2, 2.6), "spread": 180.0, "gravity": 2.5,
-		"size": 0.26, "life": 0.7, "light": Color(1.0, 0.5, 0.15), "at": 0.45,
+		"size": 0.26, "life": 0.7, "light": Color(1.0, 0.5, 0.15), "at": 0.45, "projectile": "ball",
 	},
 	# Ice shards that burst out and drop.
 	"frost": {
 		"colours": [Color(0.75, 0.92, 1.0), Color(0.2, 0.45, 1.0)], "amount": 36,
 		"speed": Vector2(1.6, 3.0), "spread": 180.0, "gravity": -6.0,
-		"size": 0.16, "life": 0.65, "light": Color(0.45, 0.7, 1.0), "at": 0.5, "shards": true,
+		"size": 0.16, "life": 0.65, "light": Color(0.45, 0.7, 1.0), "at": 0.5, "shards": true, "projectile": "arrow",
 	},
 	# Golden motes that rain down from just above the head.
 	"light": {
@@ -35,6 +37,11 @@ const KINDS: Dictionary[String, Dictionary] = {
 	},
 }
 const LIGHT_ENERGY := 2.0
+## How fast projectiles fly (units a second) and how high they arc.
+const FLIGHT_SPEED := 9.0
+const FLIGHT_ARC := 0.6
+## Spells on every enemy rain down from this far above each one's head.
+const RAIN_HEIGHT := 1.2
 
 
 ## True when there is an effect for this kind (a spell's damage type or "heal").
@@ -42,9 +49,20 @@ static func has_kind(kind: String) -> bool:
 	return KINDS.has(kind)
 
 
+## True when this kind sends something flying to a single target.
+static func has_projectile(kind: String) -> bool:
+	return KINDS.has(kind) and KINDS[kind].has("projectile")
+
+
 ## Adds a burst to `parent` on a unit `height` tall standing at `feet` (global).
-static func burst(parent: Node3D, kind: String, feet: Vector3, height: float) -> void:
-	var settings := KINDS[kind]
+## `raining`: it falls from above instead (spells on every enemy).
+static func burst(parent: Node3D, kind: String, feet: Vector3, height: float, raining: bool = false) -> void:
+	var settings := KINDS[kind].duplicate()
+	if raining:
+		settings["down"] = true
+		settings["spread"] = 15.0
+		settings["gravity"] = -6.0
+		settings["at"] = 1.0 + RAIN_HEIGHT / height
 	var effect := SpellEffect.new()
 	parent.add_child(effect)
 	effect.global_position = feet + Vector3.UP * height * float(settings["at"])
@@ -52,6 +70,74 @@ static func burst(parent: Node3D, kind: String, feet: Vector3, height: float) ->
 	effect.add_child(_flash(settings["light"]))
 	# Free it once the last spark is gone.
 	effect.get_tree().create_timer(float(settings["life"]) * 2.0).timeout.connect(effect.queue_free)
+
+
+## Sends a fireball or ice arrow from `from` to `to` (global), on a low arc,
+## trailing sparks; returns when it arrives.
+static func fly(parent: Node3D, kind: String, from: Vector3, to: Vector3) -> void:
+	var settings := KINDS[kind]
+	var projectile := SpellEffect.new()
+	parent.add_child(projectile)
+	projectile.global_position = from
+	var core := _projectile_core(settings)
+	projectile.add_child(core)
+	var trail := _trail(settings)
+	projectile.add_child(trail)
+	var light := OmniLight3D.new()
+	light.light_color = settings["light"]
+	light.light_energy = LIGHT_ENERGY
+	light.omni_range = 2.5
+	projectile.add_child(light)
+	var time := maxf(from.distance_to(to) / FLIGHT_SPEED, 0.2)
+	var tween := projectile.create_tween()
+	tween.tween_method(func(progress: float) -> void:
+		var point := from.lerp(to, progress) + Vector3.UP * FLIGHT_ARC * sin(progress * PI)
+		if point.distance_to(projectile.global_position) > 0.001:
+			projectile.look_at(point, Vector3.UP, true)  # the arrow points where it flies
+		projectile.global_position = point, 0.0, 1.0, time)
+	await tween.finished
+	# The core vanishes on impact; the trail's last sparks fade before it goes.
+	core.visible = false
+	light.visible = false
+	trail.emitting = false
+	projectile.get_tree().create_timer(trail.lifetime).timeout.connect(projectile.queue_free)
+
+
+# A glowing ball of fire, or a pointed shard of ice (its tip toward +Z).
+static func _projectile_core(settings: Dictionary) -> MeshInstance3D:
+	var colours: Array = settings["colours"]
+	var material := StandardMaterial3D.new()
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.albedo_color = colours[0]
+	var core := MeshInstance3D.new()
+	if settings["projectile"] == "ball":
+		var ball := SphereMesh.new()
+		ball.radius = 0.3
+		ball.height = 0.6
+		core.mesh = ball
+	else:
+		var arrow := CylinderMesh.new()
+		arrow.top_radius = 0.0
+		arrow.bottom_radius = 0.07
+		arrow.height = 0.7
+		core.mesh = arrow
+		core.rotation_degrees.x = 90.0  # lie along the flight, tip first
+	core.material_override = material
+	core.layers = 2
+	return core
+
+
+# Sparks left behind in the air as the projectile flies.
+static func _trail(settings: Dictionary) -> CPUParticles3D:
+	var trail := _sparks(settings, 0.6)
+	trail.one_shot = false
+	trail.explosiveness = 0.0
+	trail.amount = 40
+	trail.lifetime = 0.35
+	trail.initial_velocity_min = 0.1
+	trail.initial_velocity_max = 0.5
+	trail.local_coords = false  # sparks stay where they were dropped
+	return trail
 
 
 static func _sparks(settings: Dictionary, height: float) -> CPUParticles3D:

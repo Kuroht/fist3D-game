@@ -5,10 +5,10 @@
 [resource]
 script = ExtResource("1_gcfoq")
 id = "radiance"
-display_name = "Radiance"
+display_name = "Holy Light"
 damage_type = "light"
 stat = "mag"
 power = 1.15
 sp_cost = 8
 target = "foes"
-info = "Light on every enemy."
+info = "Holy light rains on every enemy."

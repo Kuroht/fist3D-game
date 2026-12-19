@@ -5,10 +5,10 @@
 [resource]
 script = ExtResource("1_aiswf")
 id = "gospel"
-display_name = "Bright page"
+display_name = "Holy Page"
 damage_type = "light"
 stat = "mag"
 power = 1.1
 sp_cost = 6
 target = "foes"
-info = "Light on every enemy."
+info = "Pages of holy light rain on every enemy."

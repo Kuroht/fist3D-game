@@ -87,8 +87,13 @@ func _play_use(event: BattleEvent) -> void:
 		if _stage.battle.units[target_index].side != user.unit.side:
 			attacks_other_side = true
 	if attacks_other_side and skill.damage_type != "" and skill.stat == "mag":
-		# Spells (driven by MAG) are cast from where the caster stands.
+		# Spells (driven by MAG) are cast from where the caster stands; a
+		# fireball or ice arrow then flies to a single target.
 		await user.cast_spell()
+		if event.targets.size() == 1 and SpellEffect.has_projectile(skill.damage_type):
+			var target := _view(event.targets[0])
+			var start := user.body_position() + (target.global_position - user.global_position).normalized() * 0.5
+			await SpellEffect.fly(_stage, skill.damage_type, start, target.body_position())
 	elif attacks_other_side and skill.damage_type != "":
 		await user.lunge_toward(_view(event.targets[0]).position)
 	else:
@@ -103,9 +108,11 @@ func _show_effects(skill: SkillDef, targets: Array[int]) -> void:
 		kind = "heal"
 	if not SpellEffect.has_kind(kind):
 		return
+	# Spells on every enemy rain down on each of them.
+	var raining := skill.target == "foes"
 	for target_index: int in targets:
 		var view := _view(target_index)
-		SpellEffect.burst(_stage, kind, view.global_position, UnitArt.height(view.unit))
+		SpellEffect.burst(_stage, kind, view.global_position, UnitArt.height(view.unit), raining)
 
 
 func _play_hit(event: BattleEvent) -> void:

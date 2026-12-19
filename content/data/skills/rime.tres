@@ -5,9 +5,9 @@
 [resource]
 script = ExtResource("1_kw5p5")
 id = "rime"
-display_name = "Rime"
+display_name = "Ice Arrow"
 damage_type = "frost"
 stat = "mag"
 power = 1.5
 sp_cost = 4
-info = "Frost on one enemy."
+info = "Shoots an arrow of ice at one enemy."

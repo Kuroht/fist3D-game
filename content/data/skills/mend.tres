@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_cyrmd")
 id = "mend"
-display_name = "Mend"
+display_name = "Heal"
 stat = "mag"
 power = 1.9
 sp_cost = 5

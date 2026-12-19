@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_mudy4")
 id = "bulwark"
-display_name = "Bulwark"
+display_name = "Iron Wall"
 stat = "atk"
 sp_cost = 4
 target = "self"

@@ -5,9 +5,9 @@
 [resource]
 script = ExtResource("1_kaec0")
 id = "cast"
-display_name = "Spear cast"
+display_name = "Spear Throw"
 damage_type = "pierce"
 stat = "atk"
 power = 1.5
 sp_cost = 4
-info = "A thrown spear at one enemy."
+info = "Throws a spear at one enemy."

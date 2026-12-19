@@ -130,7 +130,7 @@ func announce(text: String, seconds: float) -> void:
 	_banner.hide()
 
 
-## Shows what is happening ("Tobin: Kindle") until the next message.
+## Shows what is happening ("Tobin: Fire Ball") until the next message.
 func show_action(text: String) -> void:
 	_banner_label.text = text
 	_banner.show()

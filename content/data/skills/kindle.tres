@@ -5,9 +5,9 @@
 [resource]
 script = ExtResource("1_rcdqw")
 id = "kindle"
-display_name = "Kindle"
+display_name = "Fire Ball"
 damage_type = "fire"
 stat = "mag"
 power = 1.55
 sp_cost = 4
-info = "Fire on one enemy."
+info = "Hurls a ball of fire at one enemy."

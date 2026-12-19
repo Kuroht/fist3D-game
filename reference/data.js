@@ -9,20 +9,20 @@ const DATA = {
   /* to: foe | foes | ally | allies | self.  stat: which stat drives it. */
   skills: {
     lamp:     { name: 'Lamp strike', type: 'blunt', stat: 'atk', pow: 1, sp: 0, to: 'foe', basic: true, info: 'A swing of the lantern staff.' },
-    kindle:   { name: 'Kindle', type: 'fire', stat: 'mag', pow: 1.55, sp: 4, to: 'foe', info: 'Fire on one enemy.' },
-    read:     { name: 'Read', stat: 'mag', sp: 2, to: 'foe', reveal: true, info: 'Reveals two weaknesses.' },
-    radiance: { name: 'Radiance', type: 'light', stat: 'mag', pow: 1.15, sp: 8, to: 'foes', info: 'Light on every enemy.' },
+    kindle:   { name: 'Fire Ball', type: 'fire', stat: 'mag', pow: 1.55, sp: 4, to: 'foe', info: 'Hurls a ball of fire at one enemy.' },
+    read:     { name: 'Appraise', stat: 'mag', sp: 2, to: 'foe', reveal: true, info: 'Sees through an enemy: reveals two weaknesses.' },
+    radiance: { name: 'Holy Light', type: 'light', stat: 'mag', pow: 1.15, sp: 8, to: 'foes', info: 'Holy light rains on every enemy.' },
 
     hew:      { name: 'Hew', type: 'blade', stat: 'atk', pow: 1, sp: 0, to: 'foe', basic: true, info: 'A clean sword cut.' },
-    cast:     { name: 'Spear cast', type: 'pierce', stat: 'atk', pow: 1.5, sp: 4, to: 'foe', info: 'A thrown spear at one enemy.' },
-    bulwark:  { name: 'Bulwark', stat: 'atk', sp: 4, to: 'self', wall: 2, info: 'Draws every attack and takes 45% less damage for 2 rounds.' },
-    whirl:    { name: 'Whirl', type: 'blade', stat: 'atk', pow: 1.05, sp: 7, to: 'foes', info: 'A cut through every enemy.' },
+    cast:     { name: 'Spear Throw', type: 'pierce', stat: 'atk', pow: 1.5, sp: 4, to: 'foe', info: 'Throws a spear at one enemy.' },
+    bulwark:  { name: 'Iron Wall', stat: 'atk', sp: 4, to: 'self', wall: 2, info: 'Draws every attack and takes 45% less damage for 2 rounds.' },
+    whirl:    { name: 'Whirlwind Slash', type: 'blade', stat: 'atk', pow: 1.05, sp: 7, to: 'foes', info: 'A spinning cut through every enemy.' },
 
     loose:    { name: 'Loose', type: 'pierce', stat: 'atk', pow: 1.05, sp: 0, to: 'foe', basic: true, info: 'An arrow from the short bow.' },
-    rime:     { name: 'Rime', type: 'frost', stat: 'mag', pow: 1.5, sp: 4, to: 'foe', info: 'Frost on one enemy.' },
-    mend:     { name: 'Mend', stat: 'mag', pow: 1.9, sp: 5, to: 'ally', heal: true, info: 'Heals one ally.' },
-    hail:     { name: 'Hail', type: 'frost', stat: 'mag', pow: 1.1, sp: 8, to: 'foes', info: 'Frost on every enemy.' },
-    vigil:    { name: 'Vigil', stat: 'mag', pow: 1.4, sp: 11, to: 'allies', heal: true, info: 'Heals the whole party.' },
+    rime:     { name: 'Ice Arrow', type: 'frost', stat: 'mag', pow: 1.5, sp: 4, to: 'foe', info: 'Shoots an arrow of ice at one enemy.' },
+    mend:     { name: 'Heal', stat: 'mag', pow: 1.9, sp: 5, to: 'ally', heal: true, info: 'Heals one ally.' },
+    hail:     { name: 'Ice Storm', type: 'frost', stat: 'mag', pow: 1.1, sp: 8, to: 'foes', info: 'Ice shards rain on every enemy.' },
+    vigil:    { name: 'Healing Circle', stat: 'mag', pow: 1.4, sp: 11, to: 'allies', heal: true, info: 'Heals the whole party.' },
 
     defend:   { name: 'Defend', sp: 0, to: 'self', guard: true, noFlame: true, info: 'Halves damage until your next turn. Gives 2 flames instead of 1.' },
     tonic:    { name: 'Tonic', sp: 0, to: 'ally', heal: true, pct: 0.5, item: 'tonics', noFlame: true, info: 'Restores half of an ally\'s health and some skill points.' },
@@ -31,12 +31,12 @@ const DATA = {
     bounce:   { name: 'Bounce', type: 'blunt', stat: 'atk', pow: 1, sp: 0, to: 'foe', basic: true, info: 'A heavy, wobbling slam.' },
     engulf:   { name: 'Engulf', stat: 'atk', sp: 4, to: 'self', wall: 2, info: 'Draws every attack and takes 45% less damage for 2 rounds.' },
     prick:    { name: 'Prick', type: 'pierce', stat: 'atk', pow: 1, sp: 0, to: 'foe', basic: true, info: 'A thorn jab.' },
-    balm:     { name: 'Balm spores', stat: 'mag', pow: 1.1, sp: 6, to: 'allies', heal: true, info: 'Heals the whole party a little.' },
+    balm:     { name: 'Healing Spores', stat: 'mag', pow: 1.1, sp: 6, to: 'allies', heal: true, info: 'Heals the whole party a little.' },
     papercut: { name: 'Papercut', type: 'blade', stat: 'atk', pow: 1, sp: 0, to: 'foe', basic: true, info: 'A very sharp page.' },
-    gospel:   { name: 'Bright page', type: 'light', stat: 'mag', pow: 1.1, sp: 6, to: 'foes', info: 'Light on every enemy.' },
+    gospel:   { name: 'Holy Page', type: 'light', stat: 'mag', pow: 1.1, sp: 6, to: 'foes', info: 'Pages of holy light rain on every enemy.' },
     clang:    { name: 'Clang', type: 'blunt', stat: 'atk', pow: 1, sp: 0, to: 'foe', basic: true, info: 'A hammer blow.' },
-    stoke:    { name: 'Stoke', type: 'fire', stat: 'mag', pow: 1.6, sp: 4, to: 'foe', info: 'Fire on one enemy.' },
-    eruption: { name: 'Eruption', type: 'fire', stat: 'mag', pow: 1.2, sp: 8, to: 'foes', info: 'Fire on every enemy.' },
+    stoke:    { name: 'Flame Spit', type: 'fire', stat: 'mag', pow: 1.6, sp: 4, to: 'foe', info: 'Spits a ball of fire at one enemy.' },
+    eruption: { name: 'Fire Rain', type: 'fire', stat: 'mag', pow: 1.2, sp: 8, to: 'foes', info: 'Fire rains on every enemy.' },
 
     /* enemy moves */
     f_slam:   { name: 'Slam', type: 'blunt', stat: 'atk', pow: 1, to: 'foe' },

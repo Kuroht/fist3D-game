@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_qjxsa")
 id = "vigil"
-display_name = "Vigil"
+display_name = "Healing Circle"
 stat = "mag"
 power = 1.4
 sp_cost = 11

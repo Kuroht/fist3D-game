@@ -5,10 +5,10 @@
 [resource]
 script = ExtResource("1_sgi0w")
 id = "eruption"
-display_name = "Eruption"
+display_name = "Fire Rain"
 damage_type = "fire"
 stat = "mag"
 power = 1.2
 sp_cost = 8
 target = "foes"
-info = "Fire on every enemy."
+info = "Fire rains on every enemy."

@@ -5,10 +5,10 @@
 [resource]
 script = ExtResource("1_2keij")
 id = "hail"
-display_name = "Hail"
+display_name = "Ice Storm"
 damage_type = "frost"
 stat = "mag"
 power = 1.1
 sp_cost = 8
 target = "foes"
-info = "Frost on every enemy."
+info = "Ice shards rain on every enemy."

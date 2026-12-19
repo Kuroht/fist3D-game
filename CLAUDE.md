@@ -124,6 +124,18 @@ add a `BattleStage` at its `BattleSpot` marker and point the camera at it.
   the sim still has the final say.
 - Losing rests the party fully and the fight starts again (the climb's rule).
 
+## Polish (`game/audio/`, `game/settings/`, `game/ui/`)
+
+- `Audio` (autoload) plays music by place (crossfading) and sound effects by name;
+  every button blips on its own. Music and Sound buses. Headless runs stay silent.
+  Sounds are WAVs in `game/audio/` made by `npm run sounds`; swap by replacing a file.
+- `Settings` (volumes, fullscreen, text speed) live in `user://settings.cfg`, apart
+  from the save. `SettingsPanel` is used by the title and the `PauseMenu` (Esc / Start),
+  which rooms and the tower screen add as their first child (pop-ups see Esc first).
+- `InputDevice` (autoload) knows whether the keyboard or a gamepad was used last;
+  `InputPrompts` names an action's key or button from the Input Map; `PromptBar`
+  shows hints. Use these instead of writing key names into text.
+
 ## Art, names, credits
 
 Placeholder art is drawn by `tools/make_placeholder_art.gd` into `game/art/` at the
@@ -147,6 +159,7 @@ another one. All commands run from the project folder:
 | `npm run golden`                 | Re-records `tests/golden/*.json` from the JS reference     |
 | `npm run balance`                | Runs the balance bot in Node and Godot, compares win rates |
 | `npm run game`                   | Starts the game                                             |
+| `npm run export`                 | Builds `builds/windows/Lanternspire.exe` (needs Godot's export templates) |
 | `npm run screenshot -- name.png` | Starts the game, saves `screenshots/name.png`, quits       |
 |   `... --hold=move_left --frames=90` | Holds input actions first (to check walking)          |
 |   `... --start-battle --autoplay`  | Starts the room's first fight; the bot plays the party   |
@@ -166,4 +179,4 @@ One milestone at a time. At the end of each: `npm test`, take a screenshot and
 look at it, commit, tell the user what to try, then stop and wait.
 
 1. Rules (done)  2. One good-looking room (done)  3. One full battle (done)  4. The climb (done)  5. The tower (done)  6. The expedition (done)
-7. Polish
+7. Polish (done)

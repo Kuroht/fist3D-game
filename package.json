@@ -10,6 +10,7 @@
     "golden": "node tools/parity/make_golden.js",
     "balance": "node tools/compare_balance.js",
     "screenshot": "node tools/screenshot.js",
-    "game": "node tools/run_game.js"
+    "game": "node tools/run_game.js",
+    "export": "node tools/export.js"
   }
 }

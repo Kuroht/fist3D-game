@@ -1,11 +1,11 @@
 """Models the parts we add to KayKit characters: beast-folk ears and tails,
-elf ears. Writes
+elf ears, Tobin's lantern. Writes
 game/art/models/custom/character_parts.glb, one object per part, each with
 its base at the origin. CharacterExtras fixes them to the head and hip
 bones, so they move with every animation.
 
 Names matter: "BeastEar" and "BeastTail" parts are white so a look's
-tint gives their colour; "InnerEar", "TailTip" and "ElfEar" keep their own.
+tint gives their colour; "InnerEar", "TailTip", "ElfEar" and the lantern keep their own.
 Run: node tools/blender.js character_parts.py"""
 import os
 import sys
@@ -20,6 +20,8 @@ FUR = (1.0, 1.0, 1.0)
 INNER_EAR = (0.96, 0.66, 0.68)
 TIP = (0.98, 0.97, 0.94)
 SKIN = (0.98, 0.78, 0.62)
+IRON = (0.22, 0.19, 0.18)
+FLAME = (1.0, 0.82, 0.38)
 
 # A tail goes back (+Y) and up (+Z).
 
@@ -39,11 +41,33 @@ def main(project_dir, log, rest):
     # A thin cat tail with a curl at the end.
     _tail("BeastTail_Cat", [(0, 0, 0), (0, 0.2, 0.02), (0, 0.34, 0.2), (0, 0.32, 0.42), (0, 0.2, 0.52), (0, 0.12, 0.46)],
           [1.0, 1.0, 0.95, 0.9, 0.8, 0.5], 0.04, FUR)
+    _lantern()
     out_dir = os.path.join(project_dir, "game", "art", "models", "custom")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "character_parts.glb")
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", export_apply=True)
     log("wrote", path, [obj.name for obj in bpy.data.objects])
+
+
+def _lantern():
+    """A small hanging lantern: a glowing glass body between an iron cap and
+    base, with a ring on top. Its origin is the ring, so it hangs down."""
+    bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=0.1, depth=0.2, location=(0, 0, -0.2))
+    glow = bpy.context.active_object
+    glow.name = "LanternGlow"
+    glow.data.materials.append(shapes.material("LanternGlow", FLAME))
+    shapes.apply(glow)  # its origin goes to the ring too
+    bpy.ops.mesh.primitive_cone_add(vertices=6, radius1=0.14, radius2=0.03, depth=0.09, location=(0, 0, -0.06))
+    cap = bpy.context.active_object
+    bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=0.13, depth=0.04, location=(0, 0, -0.32))
+    base = bpy.context.active_object
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.035, minor_radius=0.012, location=(0, 0, 0.0), rotation=(1.5708, 0, 0))
+    ring = bpy.context.active_object
+    for part in (cap, base, ring):
+        shapes.apply(part)
+    frame = shapes.join([cap, base, ring], "LanternFrame", IRON)
+    bpy.ops.object.shade_flat()
+    return frame
 
 
 def _ear(kind, radius, length):

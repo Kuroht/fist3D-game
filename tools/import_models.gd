@@ -13,6 +13,9 @@ const KAYKIT_DIR := "res://game/art/models/"
 ## Colour textures are shrunk to this width at most, other maps to DETAIL_SIZE.
 const COLOUR_SIZE := 1024
 const DETAIL_SIZE := 256
+## The Ultimate Monsters zip keeps the name it downloaded with.
+const ULTIMATE := "Ultimate Monsters-20261219T155826Z-1-001"
+const DUNGEON := "KayKit_Dungeon_Pack_1.1_FREE"
 
 ## [zip name, folder in the zip, folder under OUT_DIR, file names (empty = every file)].
 const COPIES: Array[Array] = [
@@ -26,6 +29,11 @@ const COPIES: Array[Array] = [
 	["KayKit Skeletons", "KayKit_Skeletons_1.1_FREE/characters/gltf", "kaykit/skeletons", []],
 	["KayKit Skeletons", "KayKit_Skeletons_1.1_FREE/assets/gltf", "kaykit/skeleton_items", []],
 	["KayKit Character Animations", "KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium", "kaykit/animations", []],
+	# Foes. The three Ultimate Monsters folders share some names, so each keeps its own.
+	[ULTIMATE, "Ultimate Monsters/Big/glTF", "ultimate/big", []],
+	[ULTIMATE, "Ultimate Monsters/Blob/glTF", "ultimate/blob", []],
+	[ULTIMATE, "Ultimate Monsters/Flying/glTF", "ultimate/flying", []],
+	[DUNGEON, DUNGEON + "/Assets/gltf", "kaykit/dungeon", ["key.gltf", "key.bin", "dungeon_texture.png"]],
 ]
 ## Licence files, copied next to the models (packs that have one).
 const LICENCES: Dictionary[String, String] = {
@@ -35,6 +43,8 @@ const LICENCES: Dictionary[String, String] = {
 	"KayKit Adventurers": "KayKit_Adventurers_2.0_FREE/License.txt",
 	"KayKit Skeletons": "KayKit_Skeletons_1.1_FREE/License.txt",
 	"KayKit Character Animations": "KayKit_Character_Animations_1.1/License.txt",
+	ULTIMATE: "Ultimate Monsters/License.txt",
+	DUNGEON: DUNGEON + "/License.txt",
 }
 ## Copies of textures under a second name ("_png.png") that the glTFs don't need.
 const SKIPPED_SUFFIX := "_png.png"
@@ -46,11 +56,11 @@ func _initialize() -> void:
 		_copy_folder(assets + "/" + str(copy[0]) + ".zip", str(copy[0]), str(copy[1]), str(copy[2]), copy[3])
 	for pack: String in LICENCES:
 		var entry: String = LICENCES[pack]
-		var licence_name := "licence_" + pack.get_slice("[", 0).to_snake_case().replace(" ", "") + ".txt"
-		if pack.begins_with("KayKit"):
-			_copy_files(assets + "/" + pack + ".zip", entry, KAYKIT_DIR + KAYKIT + licence_name)
-		else:
-			_copy_files(assets + "/" + pack + ".zip", pack + "/" + entry, OUT_DIR + licence_name)
+		# Names end at "[" or a download date ("...[Standard]", "...-20261219..."); entries with a folder are full paths.
+		var licence_name := "licence_" + pack.get_slice("[", 0).get_slice("-20", 0).to_snake_case().replace(" ", "") + ".txt"
+		var path := entry if entry.contains("/") else pack + "/" + entry
+		var folder := KAYKIT_DIR + KAYKIT if pack.begins_with("KayKit") else OUT_DIR
+		_copy_files(assets + "/" + pack + ".zip", path, folder + licence_name)
 	quit()
 
 

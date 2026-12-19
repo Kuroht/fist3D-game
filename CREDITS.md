@@ -28,16 +28,18 @@ The models used are in `game/art/models/kenney/` with each pack's licence.
 ## Characters (3D)
 
 The heroes are KayKit models by Kay Lousberg (www.kaylousberg.com), CC0,
-recoloured, slimmed and given new faces, weapons and race parts (ears and
-tails we modelled in Blender, `tools/blender/character_parts.py`). Copied into
+recoloured, slimmed and given new faces, weapons and race parts (ears, tails
+and Tobin's lantern we modelled in Blender, `tools/blender/character_parts.py`). Copied into
 `game/art/models/kaykit/` by `npm run models`, with the packs' licences.
 
 - **KayKit Character Pack: Adventurers** (Free 2.0): heroes, weapons, shields.
   https://kaylousberg.itch.io/kaykit-adventurers
 - **KayKit Character Animations** (Free 1.1): the heroes' animations.
   https://kaylousberg.itch.io/kaykit-character-animations
-- **KayKit Character Pack: Skeletons** (Free 1.1): skeleton foes (later).
+- **KayKit Character Pack: Skeletons** (Free 1.1): the Hollow Warden.
   https://kaylousberg.itch.io/kaykit-skeletons
+- **KayKit Dungeon Pack** (Free 1.1): the Warden's iron key.
+  https://kaylousberg.itch.io/kaykit-dungeon-remastered
 
 The rest are by Quaternius (quaternius.com), CC0. Copied from the pack zips into
 `game/art/models/quaternius/` by `npm run models`, with the packs' licences;
@@ -51,6 +53,9 @@ The rest are by Quaternius (quaternius.com), CC0. Copied from the pack zips into
   https://quaternius.itch.io/universal-animation-library
 - **LowPoly Animated Monsters**: slime, bat, dragon, skeleton.
   https://quaternius.itch.io/lowpoly-animated-monsters
+- **Ultimate Monsters**: the foes (Gloop, Capling, Pagewing, Cinder imp,
+  Drownling, Chimer, the Tidebell).
+  https://quaternius.com/packs/ultimatemonsters.html
 `game/world/props/kenney_pixel.gdshader` re-skins them to match the pixel art.
 
 ## Sound and music

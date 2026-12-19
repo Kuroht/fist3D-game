@@ -1,5 +1,5 @@
 # The things a look adds to its model: what it holds (a weapon, a shield),
-# the parts that make its race (beast-folk ears and tails, elf
+# what hangs from that (Tobin's lantern), the parts that make its race (beast-folk ears and tails, elf
 # ears) and the shine in its eyes. Each is fixed to a bone with a
 # BoneAttachment3D, so it moves with every animation. ToonCharacter calls
 # `add` once the model is built.
@@ -7,18 +7,27 @@ class_name CharacterExtras
 extends RefCounted
 
 const PARTS_FILE := "res://game/art/models/custom/character_parts.glb"
+## Meta on every attachment we add, to tell our parts from the model's own.
+const EXTRA := "character_extra"
 ## Eye shine floats this far in front of the eye (model units), so the
 ## eye's curve doesn't hide it.
 const SHINE_LIFT := 0.012
 const SHINE_COLOUR := Color(1.0, 1.0, 1.0)
 const BLUSH_COLOUR := Color(1.0, 0.45, 0.5, 0.45)
+## Parts named "...Glow" are drawn in this colour, unshaded, so they look lit.
+const GLOW_COLOUR := Color(1.0, 0.86, 0.45)
 
 
 static func add(skeleton: Skeleton3D, look: Dictionary) -> void:
 	var held: Dictionary = look.get("held", {})
 	for bone: String in held:
-		var item := (load(str(held[bone])) as PackedScene).instantiate() as Node3D
+		# A model file, or {"file", "size", "turn"} for an item that needs resizing.
+		var item_look: Dictionary = held[bone] if held[bone] is Dictionary else {"file": held[bone]}
+		var item := (load(str(item_look["file"])) as PackedScene).instantiate() as Node3D
+		item.transform = _placed(Vector3.ZERO, item_look.get("turn", Vector3.ZERO), float(item_look.get("size", 1.0)))
 		_attach(skeleton, bone).add_child(item)
+	if look.has("hung"):
+		_add_hung(skeleton, look["hung"])
 	var head := _head(skeleton)
 	if look.has("ears"):
 		var ears: Dictionary = look["ears"]
@@ -34,6 +43,33 @@ static func add(skeleton: Skeleton3D, look: Dictionary) -> void:
 	var face: Dictionary = look.get("face", {})
 	if head != null and face.get("shine", false):
 		_add_shine(skeleton, head, face.get("blush", false))
+
+
+# Parts hung on a held item at a point in its hand slot's own space (where
+# the item sits), e.g. a lantern on the hook of a staff. They swing to hang straight down.
+static func _add_hung(skeleton: Skeleton3D, hung: Dictionary) -> void:
+	var pivot := HangingPart.new()
+	pivot.position = hung["at"]
+	pivot.scale = Vector3.ONE * float(hung.get("size", 1.0))
+	_attach(skeleton, hung["bone"]).add_child(pivot)
+	var source := (load(PARTS_FILE) as PackedScene).instantiate()
+	for part_name: String in hung["parts"]:
+		var part := source.find_child(part_name, true, false) as MeshInstance3D
+		part.owner = null  # it leaves its own scene
+		part.get_parent().remove_child(part)
+		part.transform = Transform3D.IDENTITY
+		if part_name.ends_with("Glow"):
+			part.material_override = _glow_material()
+			part.set_meta(ToonCharacter.OWN_MATERIAL, true)
+		pivot.add_child(part)
+	source.free()
+
+
+static func _glow_material() -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.albedo_color = GLOW_COLOUR
+	return material
 
 
 static func _head(skeleton: Skeleton3D) -> MeshInstance3D:
@@ -108,5 +144,6 @@ static func _place(skeleton: Skeleton3D, bone: String, part: Node3D, placed: Tra
 static func _attach(skeleton: Skeleton3D, bone: String) -> BoneAttachment3D:
 	var attachment := BoneAttachment3D.new()
 	attachment.bone_name = bone
+	attachment.set_meta(EXTRA, true)
 	skeleton.add_child(attachment)
 	return attachment

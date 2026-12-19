@@ -184,7 +184,7 @@ func _on_animation_finished(_animation_name: StringName) -> void:
 
 # Every mesh: toon materials with an outline, on the characters' render layer.
 func _style_meshes(model_scale: float) -> void:
-	var tints: Dictionary = _look["tints"]
+	var tints: Dictionary = _look.get("tints", {})
 	for mesh: MeshInstance3D in _model.find_children("*", "MeshInstance3D", true, false):
 		mesh.layers = 2  # characters are on layer 2 so floor decals skip them
 		if mesh.has_meta(OWN_MATERIAL):

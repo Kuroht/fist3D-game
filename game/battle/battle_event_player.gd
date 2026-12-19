@@ -86,7 +86,10 @@ func _play_use(event: BattleEvent) -> void:
 	for target_index: int in event.targets:
 		if _stage.battle.units[target_index].side != user.unit.side:
 			attacks_other_side = true
-	if attacks_other_side and skill.damage_type != "":
+	if attacks_other_side and skill.damage_type != "" and skill.stat == "mag":
+		# Spells (driven by MAG) are cast from where the caster stands.
+		await user.cast_spell()
+	elif attacks_other_side and skill.damage_type != "":
 		await user.lunge_toward(_view(event.targets[0]).position)
 	else:
 		await user.hop()

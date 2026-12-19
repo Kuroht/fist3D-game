@@ -85,8 +85,11 @@ and takes off human ears, `CharacterExtras` fixes items, race parts, eye
 shine and blush to bones,
 `ToonMaterials` toon shading plus an inverted-hull outline.
 It plays actions ("idle", "walk", "ready", "attack", "cast", "hit", "fall").
-Tobin (human), Maren (wolf-folk) and Sefa (elf) are KayKit heroes; the Gloop
-is Quaternius; every other unit keeps its sprite until milestone 17. A look's `body_shows` keeps the bare parts of the base
+Tobin (human), Maren (wolf-folk) and Sefa (elf) are KayKit heroes, each with
+the weapon their basic move names (Tobin's lantern staff hangs a `HangingPart`).
+Foes are Quaternius Ultimate Monsters (`ultimate/<big|blob|flying>/`, with shared
+action sets per body type); the Hollow Warden is a KayKit skeleton holding the
+Dungeon pack's key. Portraits in the battle HUD are still sprites. A look's `body_shows` keeps the bare parts of the base
 body (head, forearms, hands) and `hidden` leaves outfit pieces off. `BattleUnitView` and `Encounter` use a model whenever
 `CharacterLooks.has_look(id)`. Models are CC0 KayKit and Quaternius packs, copied by
 `npm run models` from the zips in `F:/Assets` (`ASSETS` to change). Godot's

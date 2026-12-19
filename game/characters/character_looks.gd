@@ -7,6 +7,7 @@ class_name CharacterLooks
 extends RefCounted
 
 const MODELS := "res://game/art/models/quaternius/"
+const MONSTERS := MODELS + "ultimate/"
 const KAYKIT := "res://game/art/models/kaykit/"
 ## Every KayKit hero shares one skeleton, so they share these animations.
 const KAYKIT_ANIMATIONS: Array[String] = [
@@ -16,17 +17,18 @@ const KAYKIT_ANIMATIONS: Array[String] = [
 	KAYKIT + "animations/Rig_Medium_CombatRanged.glb",
 	KAYKIT + "animations/Rig_Medium_Simulation.glb",
 ]
-## The actions the game asks for, with the KayKit animations most heroes use.
-const HERO_ACTIONS: Dictionary[String, String] = {
-	"idle": "Idle_A",
-	"walk": "Walking_A",
-	"run": "Running_A",
-	"ready": "Melee_2H_Idle",
-	"attack": "Melee_1H_Attack_Slice_Diagonal",
-	"cast": "Ranged_Magic_Shoot",
-	"hit": "Hit_A",
-	"fall": "Death_A",
-	"cheer": "Cheering",
+## Animations by Ultimate Monsters body type (each pack folder names them alike).
+const BLOB_ACTIONS: Dictionary[String, String] = {
+	"idle": "Idle", "walk": "Walk", "ready": "Idle", "attack": "Bite_Front",
+	"cast": "Jump", "hit": "HitRecieve", "fall": "Death", "cheer": "Dance",
+}
+const FLYER_ACTIONS: Dictionary[String, String] = {
+	"idle": "Flying_Idle", "walk": "Fast_Flying", "ready": "Flying_Idle", "attack": "Headbutt",
+	"cast": "Punch", "hit": "HitReact", "fall": "Death", "cheer": "Yes",
+}
+const BIG_ACTIONS: Dictionary[String, String] = {
+	"idle": "Idle", "walk": "Walk", "ready": "Idle", "attack": "Weapon",
+	"cast": "Punch", "hit": "HitReact", "fall": "Death", "cheer": "Wave",
 }
 ## Actions that repeat; the rest play once and hold their last pose.
 const LOOPING: Array[String] = ["idle", "walk", "run", "ready", "cheer"]
@@ -56,19 +58,24 @@ const BOY_FACE := {"eyes": Vector2(1.15, 1.35), "brows": 0.75, "shine": true}
 ##   slim: how wide the body stays (BodySlim). legs: how much longer (LongLegs).
 ##   face: FaceShape's settings, plus "shine" and "blush" (CharacterExtras).
 ##   tints: mesh name (or part of it) -> colour multiplied into its texture.
-##   held: hand slot bone -> item model.
+##   held: hand slot bone -> item model, or {file, size, turn (degrees)}.
+##   hung: parts from character_parts.glb hung on a held item: bone, parts, at.
 ##   ears / tail: race parts from character_parts.glb: which, where on the model at
 ##     rest, how turned (degrees) and sized. Ears are given for the right side; the left is mirrored.
 ##   height: standing height in world units. turn: degrees to face +Z (the camera).
 const LOOKS: Dictionary[String, Dictionary] = {
-	# Tobin, reborn: a young human adventurer, dark hair, a navy
-	# tunic with a red scarf and cape (the Knight's head on the Ranger's outfit).
+	# Tobin, reborn, the lamplighter: a young human with a lantern staff
+	# (his Lamp strike) and fire magic; dark hair, a navy tunic with a red scarf and cape (the Knight's head on the Ranger's outfit).
 	"tobin": {
 		"parts": [KAYKIT + "characters/Knight.glb", KAYKIT + "characters/Ranger.glb"],
 		"hidden": ["Knight_Body", "Knight_ArmLeft", "Knight_ArmRight", "Knight_LegLeft", "Knight_LegRight",
 				"Knight_Cape", "Knight_Helmet", "Knight_HelmetVisor", "Ranger_Head", "Ranger_Quiver"],
 		"animations": KAYKIT_ANIMATIONS,
-		"actions": HERO_ACTIONS,
+		"actions": {
+			"idle": "Idle_A", "walk": "Walking_A", "run": "Running_A",
+			"ready": "Melee_2H_Idle", "attack": "Melee_2H_Attack_Chop", "cast": "Ranged_Magic_Shoot",
+			"hit": "Hit_A", "fall": "Death_A", "cheer": "Cheering",
+		},
 		"palette": {
 			"knight": {HAIR: Color(0.22, 0.17, 0.17), BROWS: Color(0.14, 0.1, 0.1)},
 			"ranger": {
@@ -81,21 +88,23 @@ const LOOKS: Dictionary[String, Dictionary] = {
 		"legs": LEGS,
 		"face": BOY_FACE,
 		"tints": {"Hair_": Color(0.95, 0.5, 0.2)},
-		"held": {"handslot.r": KAYKIT + "items/sword_1handed.gltf"},
+		"held": {"handslot.r": KAYKIT + "items/staff.gltf"},
+		"hung": {"bone": "handslot.r", "parts": ["LanternFrame", "LanternGlow"], "at": Vector3(0.3, 0.98, 0.0), "size": 1.25},
 		"height": 2.0,
 		"turn": 0.0,
 	},
-	# Maren, the wall guard: a wolf-folk girl, silver ponytail, in the
-	# Knight's armour with a crimson cape, sword and shield.
+	# Maren, the wall guard: a wolf-folk girl, silver haired, in the
+	# Knight's armour with a crimson cape, sword (Hew) and crest
+	# shield; she throws her spear (Spear cast).
 	"maren": {
 		"parts": [KAYKIT + "characters/Rogue.glb", KAYKIT + "characters/Knight.glb"],
 		"hidden": ["Rogue_Body", "Rogue_ArmLeft", "Rogue_ArmRight", "Rogue_LegLeft", "Rogue_LegRight",
 				"Rogue_Cape", "Knight_Head", "Knight_Helmet", "Knight_HelmetVisor"],
 		"animations": KAYKIT_ANIMATIONS,
 		"actions": {
-			"idle": "Idle_A", "walk": "Walking_A", "run": "Running_A",
-			"ready": "Melee_Blocking", "attack": "Melee_Block_Attack", "cast": "Ranged_Magic_Shoot",
-			"hit": "Melee_Block_Hit", "fall": "Death_A", "cheer": "Cheering",
+			"idle": "Idle_B", "walk": "Walking_B", "run": "Running_A",
+			"ready": "Melee_Blocking", "attack": "Melee_Block_Attack", "cast": "Throw",
+			"hit": "Melee_Block_Hit", "fall": "Death_B", "cheer": "Waving",
 		},
 		"palette": {
 			"rogue": {HAIR: Color(0.86, 0.88, 0.95), BROWS: Color(0.4, 0.42, 0.54)},
@@ -111,7 +120,7 @@ const LOOKS: Dictionary[String, Dictionary] = {
 		},
 		"held": {
 			"handslot.r": KAYKIT + "items/sword_1handed.gltf",
-			"handslot.l": KAYKIT + "items/shield_round_color.gltf",
+			"handslot.l": KAYKIT + "items/shield_badge_color.gltf",
 		},
 		"ears": {"parts": ["BeastEar_Wolf", "InnerEar_Wolf"], "at": Vector3(0.34, 2.0, -0.02), "turn": Vector3(-6.0, 0.0, -22.0), "size": 1.6},
 		"tail": {"parts": ["BeastTail_Wolf"], "at": Vector3(0.0, 0.42, -0.26), "turn": Vector3(0.0, 0.0, 0.0), "size": 1.3},
@@ -119,15 +128,15 @@ const LOOKS: Dictionary[String, Dictionary] = {
 		"turn": 0.0,
 	},
 	# Sefa, the frost healer: an elf girl with long ice-blue hair, a white
-	# and blue coat (the Mage without her hat) and a staff.
+	# and blue coat (the Mage without her hat) and her short bow (Loose).
 	"sefa": {
 		"parts": [KAYKIT + "characters/Mage.glb"],
 		"hidden": ["Mage_Hat"],
 		"animations": KAYKIT_ANIMATIONS,
 		"actions": {
-			"idle": "Idle_A", "walk": "Walking_A", "run": "Running_A",
-			"ready": "Idle_B", "attack": "Melee_1H_Attack_Chop", "cast": "Ranged_Magic_Shoot",
-			"hit": "Hit_A", "fall": "Death_A", "cheer": "Cheering",
+			"idle": "Idle_A", "walk": "Walking_C", "run": "Running_B",
+			"ready": "Ranged_Bow_Idle", "attack": "Ranged_Bow_Release", "cast": "Ranged_Magic_Raise",
+			"hit": "Hit_B", "fall": "Death_A", "cheer": "Cheering",
 		},
 		"palette": {
 			HAIR: Color(0.66, 0.82, 1.0),
@@ -140,25 +149,35 @@ const LOOKS: Dictionary[String, Dictionary] = {
 		"legs": LEGS,
 		"face": GIRL_FACE,
 		"tints": {"Hair_": Color(0.66, 0.82, 1.0)},
-		"held": {"handslot.r": KAYKIT + "items/staff.gltf"},
+		"held": {"handslot.l": KAYKIT + "items/bow_withString.gltf"},
 		"ears": {"parts": ["ElfEar"], "at": Vector3(0.48, 1.6, -0.05), "turn": Vector3(-15.0, 0.0, -68.0)},
 		"height": 1.9,
 		"turn": 0.0,
 	},
-	"gloop": {
-		"parts": [MODELS + "monsters/Slime.fbx"],
-		"animations": "",
+	# The foes: Quaternius Ultimate Monsters (the Warden is a KayKit skeleton).
+	# Monsters are foes only; their sizes follow the old sprites, a little bigger
+	# (flyers measure taller than they look: their raised wings count). Flyers lean
+	# forward as they fly, so they turn 40 degrees more towards the camera (they are only foes).
+	"gloop": {"parts": [MONSTERS + "blob/GreenBlob.gltf"], "animations": "", "actions": BLOB_ACTIONS, "height": 1.1, "turn": 0.0, "tints": {"Green_Blob": Color(1.5, 2.0, 1.3)}},
+	"capling": {"parts": [MONSTERS + "blob/Mushnub.gltf"], "animations": "", "actions": BLOB_ACTIONS, "height": 1.35, "turn": 0.0},
+	"pagewing": {"parts": [MONSTERS + "flying/Pigeon.gltf"], "animations": "", "actions": FLYER_ACTIONS, "height": 2.0, "turn": -40.0},
+	# A little red demon with a trident.
+	"imp": {"parts": [MONSTERS + "big/Demon.gltf"], "animations": "", "actions": BIG_ACTIONS, "height": 1.6, "turn": 0.0},
+	"drownling": {"parts": [MONSTERS + "big/Fish.gltf"], "animations": "", "actions": BIG_ACTIONS, "height": 1.8, "turn": 0.0},
+	# Alpaking's hood is shaped like a bell; the evolved one is a great golden bell.
+	"chimer": {"parts": [MONSTERS + "flying/Alpaking.gltf"], "animations": "", "actions": FLYER_ACTIONS, "height": 2.2, "turn": -40.0},
+	"tidebell": {"parts": [MONSTERS + "flying/Alpaking_Evolved.gltf"], "animations": "", "actions": FLYER_ACTIONS, "height": 3.3, "turn": -40.0},
+	# The Hollow Warden: an armoured skeleton with the tower's great iron key.
+	"warden": {
+		"parts": [KAYKIT + "skeletons/Skeleton_Warrior.glb"],
+		"animations": KAYKIT_ANIMATIONS,
 		"actions": {
-			"idle": "Armature|Slime_Idle",
-			"walk": "Armature|Slime_Walk",
-			"ready": "Armature|Slime_Idle",
-			"attack": "Armature|Slime_Attack",
-			"cast": "Armature|Slime_Attack",
-			"hit": "Armature|Slime_Idle",
-			"fall": "Armature|Slime_Death",
+			"idle": "Idle_B", "walk": "Walking_B", "run": "Running_A",
+			"ready": "Melee_2H_Idle", "attack": "Melee_2H_Attack_Chop", "cast": "Melee_2H_Attack_Spin",
+			"hit": "Hit_A", "fall": "Death_A", "cheer": "Cheering",
 		},
-		"tints": {"Slime": Color(0.62, 1.0, 0.7)},
-		"height": 1.0,
+		"held": {"handslot.r": {"file": KAYKIT + "dungeon/key.gltf", "size": 1.9, "turn": Vector3(0.0, 0.0, 90.0)}},
+		"height": 3.0,
 		"turn": 0.0,
 	},
 }

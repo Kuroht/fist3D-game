@@ -9,8 +9,12 @@ const BLOB_SHADOW := preload("res://game/art/decals/blob_shadow.png")
 const SHATTERED_TINT := Color(0.62, 0.78, 1.0)
 const CHARGING_TINT := Color(1.0, 0.62, 0.55)
 const KNOCKED_OUT_TINT := Color(0.42, 0.38, 0.44)
-## How long an attacker holds its swing at the target before stepping back.
+## How long an attacker holds its swing at the target before stepping back:
+## a model holds for its whole attack animation, up to SWING_HOLD_MAX.
 const SWING_HOLD := 0.35
+const SWING_HOLD_MAX := 1.4
+## How far through a cast animation the spell goes off.
+const SPELL_RELEASE := 0.6
 ## How far 3D models turn from their foes towards the camera, so faces show.
 const TOWARDS_CAMERA := 0.6
 
@@ -82,13 +86,25 @@ func lunge_toward(point: Vector3) -> void:
 	var tween := create_tween()
 	tween.tween_property(self, "position", forward, 0.13).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	if _model != null:
-		tween.tween_interval(SWING_HOLD)
+		# Let the swing play out before stepping back (it was cut off before).
+		tween.tween_interval(clampf(_model.action_length("attack") - 0.13, SWING_HOLD, SWING_HOLD_MAX))
 	tween.tween_property(self, "position", _home, 0.2).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_QUAD)
 	await tween.finished
 	_play("ready")
 
 
-## A small hop in place (spells, healing, defending).
+## Casts a spell in place: a model plays its cast and returns once the spell
+## goes off (partway through), so the damage lands then; sprites hop.
+func cast_spell() -> void:
+	if _model == null:
+		await hop()
+		return
+	_play("cast")
+	_back_to_ready_after("cast")
+	await get_tree().create_timer(clampf(_model.action_length("cast") * SPELL_RELEASE, SWING_HOLD, SWING_HOLD_MAX)).timeout
+
+
+## A small hop in place (healing, defending; spells for sprites).
 func hop() -> void:
 	_play("cast")
 	var tween := create_tween()

@@ -90,11 +90,20 @@ func test_toon_characters_load_at_their_height() -> void:
 		_tree().root.add_child(character)
 		var top := 0.0
 		for mesh: MeshInstance3D in character.find_children("*", "MeshInstance3D", true, false):
-			if mesh.skin != null:  # the body: held items, ears and tails stick out of it
+			if not _is_extra(mesh):  # held items, ears and tails stick out of the model
 				top = maxf(top, (mesh.global_transform * mesh.get_aabb()).end.y)
 		check(absf(top - float(CharacterLooks.LOOKS[look_id]["height"])) < 0.05, "%s stands %.2f tall" % [look_id, top])
 		check(character.action_length("attack") > 0.0, look_id + " has an attack")
 		character.free()
+
+
+# True for parts CharacterExtras added (they hang under an attachment it marks).
+func _is_extra(node: Node) -> bool:
+	while node != null:
+		if node.has_meta(CharacterExtras.EXTRA):
+			return true
+		node = node.get_parent()
+	return false
 
 
 func test_heroes_hold_items_and_wear_race_parts() -> void:

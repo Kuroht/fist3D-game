@@ -58,6 +58,10 @@ func _run() -> void:
 		hud.hide_turn()
 		await _event_player.play_all(events)
 	var won := battle.result == Battle.RESULT_WIN
+	if won:
+		for view: BattleUnitView in views.values():
+			if not view.unit.is_foe():
+				view.cheer()
 	if autoplay:
 		print("Battle over (%s) at frame %d" % [battle.result, Engine.get_process_frames()])
 		get_tree().create_timer(3.0).timeout.connect(hud.close_result)

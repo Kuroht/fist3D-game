@@ -1,5 +1,5 @@
 """Models the parts we add to KayKit characters: beast-folk ears and tails,
-elf ears, Tobin's lantern. Writes
+elf ears, Tobin's lantern, Maren's throwing spear. Writes
 game/art/models/custom/character_parts.glb, one object per part, each with
 its base at the origin. CharacterExtras fixes them to the head and hip
 bones, so they move with every animation.
@@ -21,6 +21,8 @@ INNER_EAR = (0.96, 0.66, 0.68)
 TIP = (0.98, 0.97, 0.94)
 SKIN = (0.98, 0.78, 0.62)
 IRON = (0.22, 0.19, 0.18)
+WOOD = (0.45, 0.28, 0.16)
+STEEL = (0.78, 0.8, 0.84)
 FLAME = (1.0, 0.82, 0.38)
 
 # A tail goes back (+Y) and up (+Z).
@@ -42,6 +44,7 @@ def main(project_dir, log, rest):
     _tail("BeastTail_Cat", [(0, 0, 0), (0, 0.2, 0.02), (0, 0.34, 0.2), (0, 0.32, 0.42), (0, 0.2, 0.52), (0, 0.12, 0.46)],
           [1.0, 1.0, 0.95, 0.9, 0.8, 0.5], 0.04, FUR)
     _lantern()
+    _spear()
     out_dir = os.path.join(project_dir, "game", "art", "models", "custom")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "character_parts.glb")
@@ -68,6 +71,20 @@ def _lantern():
     frame = shapes.join([cap, base, ring], "LanternFrame", IRON)
     bpy.ops.object.shade_flat()
     return frame
+
+
+def _spear():
+    """A throwing spear lying along the front axis (-Y, Godot's +Z), tip
+    first: a wooden shaft and a steel head. Its origin is its middle."""
+    bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.035, depth=1.5, rotation=(1.5708, 0, 0))
+    shaft = bpy.context.active_object
+    shapes.apply(shaft)
+    shapes.join([shaft], "SpearShaft", WOOD)
+    bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=0.08, radius2=0.0, depth=0.32, location=(0, -0.9, 0), rotation=(1.5708, 0, 0))
+    head = bpy.context.active_object
+    shapes.apply(head)
+    shapes.join([head], "SpearHead", STEEL)
+    bpy.ops.object.shade_flat()
 
 
 def _ear(kind, radius, length):

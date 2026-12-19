@@ -86,7 +86,14 @@ func _play_use(event: BattleEvent) -> void:
 	for target_index: int in event.targets:
 		if _stage.battle.units[target_index].side != user.unit.side:
 			attacks_other_side = true
-	if attacks_other_side and skill.damage_type != "" and skill.stat == "mag":
+	var shot := user.shot_for(skill.id)
+	if attacks_other_side and shot != "":
+		# Arrows and spears fly from where the unit stands.
+		await user.shoot()
+		var aimed := _view(event.targets[0])
+		var from := user.body_position() + (aimed.global_position - user.global_position).normalized() * 0.4
+		await Missile.fly(_stage, shot, from, aimed.body_position())
+	elif attacks_other_side and skill.damage_type != "" and skill.stat == "mag":
 		# Spells (driven by MAG) are cast from where the caster stands; a
 		# fireball or ice arrow then flies to a single target.
 		await user.cast_spell()
@@ -95,10 +102,22 @@ func _play_use(event: BattleEvent) -> void:
 			var start := user.body_position() + (target.global_position - user.global_position).normalized() * 0.5
 			await SpellEffect.fly(_stage, skill.damage_type, start, target.body_position())
 	elif attacks_other_side and skill.damage_type != "":
-		await user.lunge_toward(_view(event.targets[0]).position)
+		var action := "spin" if skill.target == "foes" else "attack"
+		await user.lunge_toward(_view(event.targets[0]).position, action)
 	else:
-		await user.hop()
+		await user.perform(_pose_for(skill))
 	_show_effects(skill, event.targets)
+
+
+# The pose for a move used in place: guarding, an item, Appraise or a cast.
+func _pose_for(skill: SkillDef) -> String:
+	if skill.guard or skill.wall_rounds > 0:
+		return "guard"
+	if skill.item != "":
+		return "item"
+	if skill.reveal:
+		return "look"
+	return "cast"
 
 
 # Fire, frost and light moves burst on their targets as they land; heals sparkle.

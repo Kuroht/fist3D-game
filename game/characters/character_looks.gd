@@ -52,7 +52,11 @@ const BOY_FACE := {"eyes": Vector2(1.15, 1.35), "brows": 0.75, "shine": true}
 ##     leave it out to show the whole first part.
 ##   hidden: meshes left off (a helmet, the other model's head or body).
 ##   animations: "" = the first part's own animations, else a file (or files) to take them from.
-##   actions: action -> animation name.
+##   actions: action -> animation name. Battles also use, when a look has them:
+##     spin (attacks on every enemy), guard (Defend, Iron Wall), item (Tonic),
+##     look (Appraise), shoot (moves in `shots`); otherwise attack or cast.
+##   shots: move id -> what it shoots from where the unit stands ("arrow",
+##     "spear"; see Missile) instead of stepping up to the target.
 ##   palette: KayKit swatch (column, row) -> its new colour; with several
 ##     models, one palette per model, by texture name ("knight": {...}).
 ##   slim: how wide the body stays (BodySlim). legs: how much longer (LongLegs).
@@ -75,6 +79,8 @@ const LOOKS: Dictionary[String, Dictionary] = {
 			"idle": "Idle_A", "walk": "Walking_A", "run": "Running_A",
 			"ready": "Melee_2H_Idle", "attack": "Melee_2H_Attack_Chop", "cast": "Ranged_Magic_Shoot",
 			"hit": "Hit_A", "fall": "Death_A", "cheer": "Cheering",
+			"spin": "Melee_2H_Attack_Spin", "guard": "Melee_Block", "item": "Use_Item",
+			"look": "Ranged_Magic_Spellcasting",
 		},
 		"palette": {
 			"knight": {HAIR: Color(0.22, 0.17, 0.17), BROWS: Color(0.14, 0.1, 0.1)},
@@ -95,7 +101,7 @@ const LOOKS: Dictionary[String, Dictionary] = {
 	},
 	# Maren, the wall guard: a wolf-folk girl, silver haired, in the
 	# Knight's armour with a crimson cape, sword (Hew) and crest
-	# shield; she throws her spear (Spear cast).
+	# shield; she throws a spear (Spear Throw).
 	"maren": {
 		"parts": [KAYKIT + "characters/Rogue.glb", KAYKIT + "characters/Knight.glb"],
 		"hidden": ["Rogue_Body", "Rogue_ArmLeft", "Rogue_ArmRight", "Rogue_LegLeft", "Rogue_LegRight",
@@ -103,8 +109,9 @@ const LOOKS: Dictionary[String, Dictionary] = {
 		"animations": KAYKIT_ANIMATIONS,
 		"actions": {
 			"idle": "Idle_B", "walk": "Walking_B", "run": "Running_A",
-			"ready": "Melee_Blocking", "attack": "Melee_Block_Attack", "cast": "Throw",
-			"hit": "Melee_Block_Hit", "fall": "Death_B", "cheer": "Waving",
+			"ready": "Melee_Blocking", "attack": "Melee_Block_Attack", "cast": "Ranged_Magic_Raise",
+			"hit": "Melee_Block_Hit", "fall": "Death_B", "cheer": "Cheering",
+			"spin": "Melee_2H_Attack_Spin", "guard": "Melee_Block", "item": "Use_Item", "shoot": "Throw",
 		},
 		"palette": {
 			"rogue": {HAIR: Color(0.86, 0.88, 0.95), BROWS: Color(0.4, 0.42, 0.54)},
@@ -122,13 +129,14 @@ const LOOKS: Dictionary[String, Dictionary] = {
 			"handslot.r": KAYKIT + "items/sword_1handed.gltf",
 			"handslot.l": KAYKIT + "items/shield_badge_color.gltf",
 		},
+		"shots": {"cast": "spear"},
 		"ears": {"parts": ["BeastEar_Wolf", "InnerEar_Wolf"], "at": Vector3(0.34, 2.0, -0.02), "turn": Vector3(-6.0, 0.0, -22.0), "size": 1.6},
 		"tail": {"parts": ["BeastTail_Wolf"], "at": Vector3(0.0, 0.42, -0.26), "turn": Vector3(0.0, 0.0, 0.0), "size": 1.3},
 		"height": 1.95,
 		"turn": 0.0,
 	},
 	# Sefa, the frost healer: an elf girl with long ice-blue hair, a white
-	# and blue coat (the Mage without her hat) and her short bow (Loose).
+	# and blue coat (the Mage without her hat) and her short bow (Loose, an arrow she shoots).
 	"sefa": {
 		"parts": [KAYKIT + "characters/Mage.glb"],
 		"hidden": ["Mage_Hat"],
@@ -137,6 +145,7 @@ const LOOKS: Dictionary[String, Dictionary] = {
 			"idle": "Idle_A", "walk": "Walking_C", "run": "Running_B",
 			"ready": "Ranged_Bow_Idle", "attack": "Ranged_Bow_Release", "cast": "Ranged_Magic_Raise",
 			"hit": "Hit_B", "fall": "Death_A", "cheer": "Cheering",
+			"shoot": "Ranged_Bow_Release", "guard": "Melee_Block", "item": "Use_Item",
 		},
 		"palette": {
 			HAIR: Color(0.66, 0.82, 1.0),
@@ -150,6 +159,7 @@ const LOOKS: Dictionary[String, Dictionary] = {
 		"face": GIRL_FACE,
 		"tints": {"Hair_": Color(0.66, 0.82, 1.0)},
 		"held": {"handslot.l": KAYKIT + "items/bow_withString.gltf"},
+		"shots": {"loose": "arrow"},
 		"ears": {"parts": ["ElfEar"], "at": Vector3(0.48, 1.6, -0.05), "turn": Vector3(-15.0, 0.0, -68.0)},
 		"height": 1.9,
 		"turn": 0.0,

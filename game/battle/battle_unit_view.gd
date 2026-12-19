@@ -15,6 +15,8 @@ const SWING_HOLD := 0.35
 const SWING_HOLD_MAX := 1.4
 ## How far through a cast animation the spell goes off.
 const SPELL_RELEASE := 0.6
+## How far through a shot (bow release, throw) the missile leaves.
+const SHOT_RELEASE := 0.45
 ## How far 3D models turn from their foes towards the camera, so faces show.
 const TOWARDS_CAMERA := 0.6
 
@@ -77,20 +79,64 @@ func body_position() -> Vector3:
 	return global_position + Vector3.UP * UnitArt.height(unit) * 0.5
 
 
-## Steps toward a point, swings, and steps back (an attack).
-func lunge_toward(point: Vector3) -> void:
+## Steps toward a point, swings, and steps back (an attack). `action` is
+## "attack", or "spin" for a cut through every enemy (if the look has one).
+func lunge_toward(point: Vector3, action: String = "attack") -> void:
+	if not _has_action(action):
+		action = "attack"
 	var direction := point - position
 	direction.y = 0.0
 	var forward := _home + direction.normalized() * 0.8
-	_play("attack")
+	_play(action)
 	var tween := create_tween()
 	tween.tween_property(self, "position", forward, 0.13).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	if _model != null:
 		# Let the swing play out before stepping back (it was cut off before).
-		tween.tween_interval(clampf(_model.action_length("attack") - 0.13, SWING_HOLD, SWING_HOLD_MAX))
+		tween.tween_interval(clampf(_model.action_length(action) - 0.13, SWING_HOLD, SWING_HOLD_MAX))
 	tween.tween_property(self, "position", _home, 0.2).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_QUAD)
 	await tween.finished
 	_play("ready")
+
+
+## What this unit shoots for a move instead of stepping up ("arrow",
+## "spear"), or "" (see CharacterLooks' `shots`).
+func shot_for(skill_id: String) -> String:
+	if not CharacterLooks.has_look(unit.art):
+		return ""
+	var shots: Dictionary = CharacterLooks.LOOKS[unit.art].get("shots", {})
+	return str(shots.get(skill_id, ""))
+
+
+## Shoots or throws from where it stands; returns as the missile leaves.
+func shoot() -> void:
+	if _model == null:
+		await hop()
+		return
+	var action := "shoot" if _has_action("shoot") else "attack"
+	_play(action)
+	_back_to_ready_after(action)
+	await get_tree().create_timer(clampf(_model.action_length(action) * SHOT_RELEASE, 0.2, SWING_HOLD_MAX)).timeout
+
+
+## A move used in place (guarding, an item, Appraise): plays its own pose if
+## the look has one, else the hop with a cast.
+func perform(action: String) -> void:
+	if not _has_action(action):
+		await hop()
+		return
+	_play(action)
+	_back_to_ready_after(action)
+	await get_tree().create_timer(clampf(_model.action_length(action) * 0.5, SWING_HOLD, SWING_HOLD_MAX)).timeout
+
+
+## Cheers after a won fight (models only; knocked-out heroes stay down).
+func cheer() -> void:
+	if _model != null and unit.is_alive():
+		_play("cheer")
+
+
+func _has_action(action: String) -> bool:
+	return _model != null and _model.has_action(action)
 
 
 ## Casts a spell in place: a model plays its cast and returns once the spell

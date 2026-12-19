@@ -77,6 +77,11 @@ func current_action() -> String:
 	return _action
 
 
+## True when this look has an animation for the action.
+func has_action(action: String) -> bool:
+	return _player.has_animation(str((_look["actions"] as Dictionary).get(action, "")))
+
+
 ## How long an action takes, in seconds (0 if this look doesn't have it).
 func action_length(action: String) -> float:
 	var animation_name := str((_look["actions"] as Dictionary).get(action, ""))

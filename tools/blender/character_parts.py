@@ -1,10 +1,10 @@
-"""Models the parts we add to KayKit characters: anime hair (hair_styles.py),
-beast-folk ears and tails, elf ears. Writes
+"""Models the parts we add to KayKit characters: beast-folk ears and tails,
+elf ears. Writes
 game/art/models/custom/character_parts.glb, one object per part, each with
 its base at the origin. CharacterExtras fixes them to the head and hip
 bones, so they move with every animation.
 
-Names matter: "Hair", "BeastEar" and "BeastTail" parts are white so a look's
+Names matter: "BeastEar" and "BeastTail" parts are white so a look's
 tint gives their colour; "InnerEar", "TailTip" and "ElfEar" keep their own.
 Run: node tools/blender.js character_parts.py"""
 import os
@@ -14,7 +14,6 @@ import bpy
 
 sys.path.append(os.path.dirname(__file__))
 import common  # noqa: E402
-import hair_styles  # noqa: E402
 import shapes  # noqa: E402
 
 FUR = (1.0, 1.0, 1.0)
@@ -40,7 +39,6 @@ def main(project_dir, log, rest):
     # A thin cat tail with a curl at the end.
     _tail("BeastTail_Cat", [(0, 0, 0), (0, 0.2, 0.02), (0, 0.34, 0.2), (0, 0.32, 0.42), (0, 0.2, 0.52), (0, 0.12, 0.46)],
           [1.0, 1.0, 0.95, 0.9, 0.8, 0.5], 0.04, FUR)
-    hair_styles.make_all()
     out_dir = os.path.join(project_dir, "game", "art", "models", "custom")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "character_parts.glb")

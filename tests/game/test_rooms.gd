@@ -100,7 +100,7 @@ func test_toon_characters_load_at_their_height() -> void:
 func test_heroes_hold_items_and_wear_race_parts() -> void:
 	var maren := ToonCharacter.create("maren")
 	_tree().root.add_child(maren)
-	for part: String in ["Hair_Ponytail", "BeastTail_Wolf", "BeastEar_Wolf", "Knight_Body", "Rogue_Head"]:
+	for part: String in ["BeastTail_Wolf", "BeastEar_Wolf", "Knight_Body", "Rogue_Head"]:
 		check(maren.find_child(part, true, false) != null, "Maren has " + part)
 	check(maren.find_child("Rogue_Body", true, false) == null, "Maren's head is on the Knight's armour")
 	maren.free()

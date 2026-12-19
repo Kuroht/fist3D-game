@@ -1,5 +1,5 @@
 # The things a look adds to its model: what it holds (a weapon, a shield),
-# its hair, the parts that make its race (beast-folk ears and tails, elf
+# the parts that make its race (beast-folk ears and tails, elf
 # ears) and the shine in its eyes. Each is fixed to a bone with a
 # BoneAttachment3D, so it moves with every animation. ToonCharacter calls
 # `add` once the model is built.
@@ -7,10 +7,6 @@ class_name CharacterExtras
 extends RefCounted
 
 const PARTS_FILE := "res://game/art/models/custom/character_parts.glb"
-## Hair is modelled around a skull of radius 1; it is fitted over the real
-## cranium, this much bigger each way: KayKit heads are boxy, so a ball
-## that only touches their sides would leave the corners poking through.
-const HAIR_ROOM := Vector3(1.22, 1.12, 1.2)
 ## Eye shine floats this far in front of the eye (model units), so the
 ## eye's curve doesn't hide it.
 const SHINE_LIFT := 0.012
@@ -24,8 +20,6 @@ static func add(skeleton: Skeleton3D, look: Dictionary) -> void:
 		var item := (load(str(held[bone])) as PackedScene).instantiate() as Node3D
 		_attach(skeleton, bone).add_child(item)
 	var head := _head(skeleton)
-	if look.has("hair") and head != null:
-		_add_parts(skeleton, "head", [look["hair"]], _over_cranium(FaceShape.skull(head)))
 	if look.has("ears"):
 		var ears: Dictionary = look["ears"]
 		var at: Vector3 = ears["at"]
@@ -46,14 +40,6 @@ static func _head(skeleton: Skeleton3D) -> MeshInstance3D:
 	for mesh: MeshInstance3D in skeleton.find_children("*_Head", "MeshInstance3D", false, false):
 		return mesh
 	return null
-
-
-# The skin box runs from chin to crown; the cranium is a ball as deep as
-# the head, hanging from the crown.
-static func _over_cranium(skull: AABB) -> Transform3D:
-	var radius := skull.size.z * 0.5
-	var middle := Vector3(skull.get_center().x, skull.end.y - radius, skull.get_center().z)
-	return Transform3D(Basis.from_scale(HAIR_ROOM * radius), middle)
 
 
 static func _placed(at: Vector3, turn: Vector3, size: float) -> Transform3D:

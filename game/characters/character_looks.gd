@@ -30,17 +30,18 @@ const HERO_ACTIONS: Dictionary[String, String] = {
 }
 ## Actions that repeat; the rest play once and hold their last pose.
 const LOOPING: Array[String] = ["idle", "walk", "run", "ready", "cheer"]
-## KayKit swatch (column, row) of the eyebrows, once FaceShape gives them their own.
+## KayKit swatches (column, row): the hair, and the eyebrows once FaceShape gives them their own.
+const HAIR := Vector2i(1, 0)
 const BROWS := FaceShape.BROW_SWATCH
 ## How wide chibi bodies stay (BodySlim): KayKit's are chunky.
 const SLIM := 0.66
 ## How much longer legs get (LongLegs): less stubby, still chibi.
 const LEGS := 1.3
-## An anime face (FaceShape, CharacterExtras): stock hair off (ours goes on),
-## bigger eyes with a shine, thin brows, a blush. Both girls are races with
+## An anime face (FaceShape, CharacterExtras): bigger eyes with a shine,
+## thin brows, a blush. Both girls are races with
 ## their own ears (wolf-folk, elf), so the human ears come off.
-const GIRL_FACE := {"eyes": Vector2(1.35, 1.75), "brows": 0.5, "bald": true, "shine": true, "blush": true, "human_ears": false}
-const BOY_FACE := {"eyes": Vector2(1.15, 1.35), "brows": 0.75, "bald": true, "shine": true}
+const GIRL_FACE := {"eyes": Vector2(1.35, 1.75), "brows": 0.5, "shine": true, "blush": true, "human_ears": false}
+const BOY_FACE := {"eyes": Vector2(1.15, 1.35), "brows": 0.75, "shine": true}
 
 ## Each look:
 ##   parts: model files; the first is the body whose skeleton the rest join.
@@ -54,7 +55,6 @@ const BOY_FACE := {"eyes": Vector2(1.15, 1.35), "brows": 0.75, "bald": true, "sh
 ##     models, one palette per model, by texture name ("knight": {...}).
 ##   slim: how wide the body stays (BodySlim). legs: how much longer (LongLegs).
 ##   face: FaceShape's settings, plus "shine" and "blush" (CharacterExtras).
-##   hair: one of our hairstyles in character_parts.glb, fitted over the skull.
 ##   tints: mesh name (or part of it) -> colour multiplied into its texture.
 ##   held: hand slot bone -> item model.
 ##   ears / tail: race parts from character_parts.glb: which, where on the model at
@@ -70,7 +70,7 @@ const LOOKS: Dictionary[String, Dictionary] = {
 		"animations": KAYKIT_ANIMATIONS,
 		"actions": HERO_ACTIONS,
 		"palette": {
-			"knight": {BROWS: Color(0.55, 0.24, 0.1)},
+			"knight": {HAIR: Color(0.95, 0.5, 0.2), BROWS: Color(0.55, 0.24, 0.1)},
 			"ranger": {
 				Vector2i(0, 1): Color(0.86, 0.2, 0.2),
 				Vector2i(5, 0): Color(0.26, 0.34, 0.66),
@@ -80,7 +80,6 @@ const LOOKS: Dictionary[String, Dictionary] = {
 		"slim": SLIM,
 		"legs": LEGS,
 		"face": BOY_FACE,
-		"hair": "Hair_Spiky",
 		"tints": {"Hair_": Color(0.95, 0.5, 0.2)},
 		"held": {"handslot.r": KAYKIT + "items/sword_1handed.gltf"},
 		"height": 2.0,
@@ -99,13 +98,12 @@ const LOOKS: Dictionary[String, Dictionary] = {
 			"hit": "Melee_Block_Hit", "fall": "Death_A", "cheer": "Cheering",
 		},
 		"palette": {
-			"rogue": {BROWS: Color(0.4, 0.42, 0.54)},
+			"rogue": {HAIR: Color(0.86, 0.88, 0.95), BROWS: Color(0.4, 0.42, 0.54)},
 			"knight": {Vector2i(0, 1): Color(0.76, 0.14, 0.24)},
 		},
 		"slim": SLIM,
 		"legs": LEGS,
 		"face": GIRL_FACE,
-		"hair": "Hair_Ponytail",
 		"tints": {
 			"Hair_": Color(0.86, 0.88, 0.95),
 			"BeastEar": Color(0.8, 0.82, 0.9),
@@ -115,7 +113,7 @@ const LOOKS: Dictionary[String, Dictionary] = {
 			"handslot.r": KAYKIT + "items/sword_1handed.gltf",
 			"handslot.l": KAYKIT + "items/shield_round_color.gltf",
 		},
-		"ears": {"parts": ["BeastEar_Wolf", "InnerEar_Wolf"], "at": Vector3(0.3, 1.86, -0.02), "turn": Vector3(-6.0, 0.0, -22.0), "size": 1.6},
+		"ears": {"parts": ["BeastEar_Wolf", "InnerEar_Wolf"], "at": Vector3(0.34, 2.0, -0.02), "turn": Vector3(-6.0, 0.0, -22.0), "size": 1.6},
 		"tail": {"parts": ["BeastTail_Wolf"], "at": Vector3(0.0, 0.42, -0.26), "turn": Vector3(0.0, 0.0, 0.0), "size": 1.3},
 		"height": 1.95,
 		"turn": 0.0,
@@ -132,6 +130,7 @@ const LOOKS: Dictionary[String, Dictionary] = {
 			"hit": "Hit_A", "fall": "Death_A", "cheer": "Cheering",
 		},
 		"palette": {
+			HAIR: Color(0.66, 0.82, 1.0),
 			BROWS: Color(0.38, 0.5, 0.78),
 			Vector2i(0, 1): Color(0.92, 0.95, 1.0),
 			Vector2i(2, 1): Color(0.3, 0.46, 0.88),
@@ -140,7 +139,6 @@ const LOOKS: Dictionary[String, Dictionary] = {
 		"slim": SLIM,
 		"legs": LEGS,
 		"face": GIRL_FACE,
-		"hair": "Hair_Long",
 		"tints": {"Hair_": Color(0.66, 0.82, 1.0)},
 		"held": {"handslot.r": KAYKIT + "items/staff.gltf"},
 		"ears": {"parts": ["ElfEar"], "at": Vector3(0.48, 1.6, -0.05), "turn": Vector3(-15.0, 0.0, -68.0)},

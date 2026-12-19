@@ -76,13 +76,13 @@ bold outlines; the user named Persona as the feel). `game/characters/`:
 The user chose the "HD toon" style (smooth cel-shaded chibi models, a
 manga/JRPG feel; the cast includes other races: beast-folk, elves... while
 monsters are only foes). `CharacterLooks` lists each look (model, KayKit
-`palette` swatch recolours, `slim`, `legs`, `face`, `hair`, `held` items, race
+`palette` swatch recolours, `slim`, `legs`, `face`, `held` items, race
 `ears`/`tail`, height, action -> animation; KayKit heroes share a skeleton, so
 a look can put one model's head on another's outfit). `ToonCharacter` builds
 one: `KayKitPalette` recolours, `BodySlim` thins chunky bodies around their
 bones, `LongLegs` lengthens legs, `FaceShape` gives bigger eyes and thin brows
-and takes off stock hair and human ears, `CharacterExtras` fixes items, our
-hair (fitted over the skull), race parts, eye shine and blush to bones,
+and takes off human ears, `CharacterExtras` fixes items, race parts, eye
+shine and blush to bones,
 `ToonMaterials` toon shading plus an inverted-hull outline.
 It plays actions ("idle", "walk", "ready", "attack", "cast", "hit", "fall").
 Tobin (human), Maren (wolf-folk) and Sefa (elf) are KayKit heroes; the Gloop
@@ -92,7 +92,7 @@ body (head, forearms, hands) and `hidden` leaves outfit pieces off. `BattleUnitV
 `npm run models` from the zips in `F:/Assets` (`ASSETS` to change). Godot's
 importer drops the `_Loop` suffix from animation names. Blender scripts in
 `tools/blender/` run with `node tools/blender.js <script>` (ears and tails:
-`character_parts.py`: ears, tails, hair; the style options sheet: `concept_sheet.py`).
+`character_parts.py`: ears and tails; the style options sheet: `concept_sheet.py`).
 
 ## Look: HD-2D (the cellar is the template; being replaced, see above)
 

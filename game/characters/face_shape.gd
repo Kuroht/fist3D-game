@@ -1,7 +1,6 @@
 # Gives a KayKit head a softer, more anime face: bigger eyes, thin eyebrows
 # in their own colour (they share the hair's colour otherwise), and can take
-# off its hair (our own anime hair goes on instead) and human ears (for
-# races with their own). The features are separate pieces of the head mesh,
+# off its human ears (for races with their own). The features are separate pieces of the head mesh,
 # found by their size and colour swatch.
 class_name FaceShape
 extends RefCounted
@@ -23,30 +22,12 @@ static var _cache: Dictionary = {}
 
 
 ## face: "eyes" (Vector2, how much wider and taller), "brows" (thickness kept,
-## 0..1), "bald" (take the hair off), "human_ears" (false takes them off).
+## 0..1), "human_ears" (false takes them off).
 static func apply(head: MeshInstance3D, face: Dictionary) -> void:
 	var key := [head.mesh, face]
 	if not _cache.has(key):
 		_cache[key] = _reshaped(head, face)
 	head.mesh = _cache[key]
-
-
-## The skull: the box around the skin of the head's big pieces (model units).
-static func skull(head: MeshInstance3D) -> AABB:
-	var arrays := head.mesh.surface_get_arrays(0)
-	var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-	var result := AABB()
-	var found := false
-	for piece: PackedInt32Array in MeshPieces.find(arrays):
-		var box := MeshPieces.box(vertices, piece)
-		if _is_feature(box) or _is_ear(box):
-			continue
-		for vertex: int in piece:
-			if _swatch(arrays, vertex) != SKIN_SWATCH:
-				continue
-			result = result.expand(vertices[vertex]) if found else AABB(vertices[vertex], Vector3.ZERO)
-			found = true
-	return result
 
 
 ## The boxes around the eyes (model units).
@@ -75,8 +56,7 @@ static func _reshaped(head: MeshInstance3D, face: Dictionary) -> ArrayMesh:
 				if not face.get("human_ears", true):
 					_drop(dropped, piece)
 			elif not _is_feature(box):
-				if swatch == HAIR_SWATCH and face.get("bald", false):
-					_drop(dropped, piece)
+				continue
 			elif swatch == EYE_SWATCH:
 				var eye_scale: Vector2 = face.get("eyes", Vector2.ONE)
 				vertices = _scaled_piece(vertices, piece, box, Vector3(eye_scale.x, eye_scale.y, 1.0))
@@ -84,11 +64,6 @@ static func _reshaped(head: MeshInstance3D, face: Dictionary) -> ArrayMesh:
 				vertices = _scaled_piece(vertices, piece, box, Vector3(0.9, float(face.get("brows", 1.0)), 1.0))
 				for vertex: int in piece:
 					uvs[vertex] = (Vector2(BROW_SWATCH) + Vector2(0.5, 0.5)) / Vector2(8.0, 4.0)
-		if face.get("bald", false):
-			# Hair can share a piece with the skin; its own triangles go too.
-			for vertex: int in uvs.size():
-				if Vector2i(int(uvs[vertex].x * 8.0), int(uvs[vertex].y * 4.0)) == HAIR_SWATCH:
-					dropped[vertex] = true
 		arrays[Mesh.ARRAY_VERTEX] = vertices
 		arrays[Mesh.ARRAY_TEX_UV] = uvs
 		arrays[Mesh.ARRAY_INDEX] = _kept_triangles(arrays, dropped)

@@ -106,13 +106,17 @@ func _add_parts() -> Skeleton3D:
 	var body := (load(str(parts[0])) as PackedScene).instantiate() as Node3D
 	_model.add_child(body)
 	var skeleton := body.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
-	if bool(_look["body_head_only"]):
+	var bare: Array = _look.get("body_shows", [])
+	if not bare.is_empty():
 		for mesh: MeshInstance3D in skeleton.find_children("*", "MeshInstance3D", false, false):
-			if mesh.skin != null and mesh.mesh.get_surface_count() > 0 and str(mesh.name).begins_with("SuperHero"):
-				BodyCut.keep_head(mesh)
+			if mesh.skin != null and str(mesh.name).to_lower().begins_with("superhero"):
+				BodyCut.keep_bones(mesh, bare)
+	var hidden: Array = _look.get("hidden", [])
 	for index: int in range(1, parts.size()):
 		var part := (load(str(parts[index])) as PackedScene).instantiate() as Node3D
 		for mesh: MeshInstance3D in part.find_children("*", "MeshInstance3D", true, false):
+			if hidden.has(str(mesh.name)):
+				continue
 			mesh.owner = null  # it leaves its own scene
 			mesh.get_parent().remove_child(mesh)
 			skeleton.add_child(mesh)

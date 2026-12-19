@@ -78,8 +78,9 @@ animation), `ToonCharacter` builds one (parts joined on one skeleton,
 `BodyCut` keeps only a base body's head under an outfit, `ToonMaterials`
 for toon shading plus an inverted-hull outline) and plays actions ("idle",
 "walk", "ready", "attack", "cast", "hit", "fall"). Tobin (the `Player` and in
-battle) and the Gloop are 3D; every other unit keeps its sprite until
-milestone 19. `BattleUnitView` and `Encounter` use a model whenever
+battle), Maren, Sefa and the Gloop are 3D; every other unit keeps its sprite
+until milestone 19. A look's `body_shows` keeps the bare parts of the base
+body (head, forearms, hands) and `hidden` leaves outfit pieces off. `BattleUnitView` and `Encounter` use a model whenever
 `CharacterLooks.has_look(id)`. Models are the CC0 Quaternius packs, copied by
 `npm run models` from the zips in `F:/Assets` (`ASSETS` to change). Godot's
 importer drops the `_Loop` suffix from animation names.

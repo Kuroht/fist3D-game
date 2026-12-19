@@ -15,6 +15,17 @@ The window frames come from one outside pack (below).
   are in `game/art/ui/frames/kenney/` with the pack's licence; `tools/art/ui_frames.gd`
   tints them into the game's window frames. https://kenney.nl/assets/fantasy-ui-borders
 
+## 3D models
+
+- **Mini Dungeon** by Kenney (www.kenney.nl), CC0: barrels, columns, banners,
+  rocks, mine supports, tables, weapons and more.
+  https://kenney.nl/assets/mini-dungeon
+- **Modular Dungeon Kit** by Kenney (www.kenney.nl), CC0: the stone archways
+  between chambers. https://kenney.nl/assets/modular-dungeon-kit
+
+The models used are in `game/art/models/kenney/` with each pack's licence.
+`game/world/props/kenney_pixel.gdshader` re-skins them to match the pixel art.
+
 ## Sound and music
 
 All placeholder, made by `tools/make_placeholder_sounds.gd` with a tiny

@@ -9,23 +9,23 @@ extends Node3D
 @export var floor_material: Material:
 	set(value):
 		floor_material = value
-		_apply_materials()
+		apply_materials()
 @export var wall_material: Material:
 	set(value):
 		wall_material = value
-		_apply_materials()
+		apply_materials()
 ## Pillars, door frame, stairs and the front lip.
 @export var trim_material: Material:
 	set(value):
 		trim_material = value
-		_apply_materials()
+		apply_materials()
 
 
 func _ready() -> void:
-	_apply_materials()
+	apply_materials()
 
 
-func _apply_materials() -> void:
+func apply_materials() -> void:
 	if not is_inside_tree():
 		return
 	var by_group: Dictionary[String, Material] = {

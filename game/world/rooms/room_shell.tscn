@@ -16,7 +16,8 @@ size = Vector3(1.8, 2, 1.2)
 
 ; Every floor of the tower is built on this shell: a 16 x 9 unit room, open
 ; at the front like a diorama, with stairs up behind a doorway at the back
-; right. A floor's room inherits this scene and adds its own environment,
+; right. At run time FloorMap adds a chamber per fight to its right and moves
+; the stairs, StairGlow and ChestSpot to the last one (see floor_map.gd). A floor's room inherits this scene and adds its own environment,
 ; key light, warm lights, props and materials (set on Geometry).
 ; Copy game/world/rooms/cellar/cellar_room.tscn to start a new one.
 [node name="RoomShell" type="Node3D"]
@@ -128,12 +129,6 @@ position = Vector3(-6, 0, 2.5)
 
 [node name="ChestSpot" type="Marker3D" parent="."]
 position = Vector3(7, 0, -3.2)
-
-[node name="FightSpot1" type="Marker3D" parent="."]
-position = Vector3(-1.5, 0, 1)
-
-[node name="FightSpot2" type="Marker3D" parent="."]
-position = Vector3(3.5, 0, -1.8)
 
 [node name="BattleSpot" type="Marker3D" parent="."]
 position = Vector3(0, 0, -0.8)

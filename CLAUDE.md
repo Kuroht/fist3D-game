@@ -83,6 +83,15 @@ warm lights and props under `Props`. Rooms live at
 - Characters are on render layer 2; floor decals use cull mask 1 so they don't
   paint onto sprites.
 
+**Floor maps** (milestone 9): at run time `FloorMap` makes each room a row of
+chambers, left to right: the room's own scene is chamber 0 (arrival), then one
+chamber per fight, then the chest and stairs. `MapGate` arches join them; rubble
+blocks the way out of a fight's chamber until it is won. `ChamberDressing`
+furnishes the added chambers per theme, mostly with Kenney models (CC0) through
+`KenneyProp`, which scales them (2.5x) and re-skins them with
+`kenney_pixel.gdshader` (muted colours, a 16 px/unit grain). The tower screen
+still shows chamber 0.
+
 ## The climb
 
 `sim/climb.gd` holds the climb's rules, taken from the loop in `reference/balance.js`
@@ -184,6 +193,7 @@ another one. All commands run from the project folder:
 |   `... --start-battle --autoplay`  | Starts the room's first fight; the bot plays the party   |
 |   `... --seed=3 --party-hp=0.05 --tonics=0` | Repeatable fights; a weak party (to see defeat) |
 |   `... --floor=3 --skip-talk`     | Starts on a floor (the bot plays the floors before it); no conversations |
+|   `... --chamber=2`              | Starts in that chamber of the floor map |
 |   `... --tower --days=4 --floor=2` | Skips to running the tower (the bot runs it 4 days); shows floor 2 |
 |   `... --open=uses`              | With `--tower`: opens a pop-up (`uses`, `residents`, `end-day`, `event`, `set-out`) |
 |   `... --open=pause` / `--open=settings` / `--open=party` / `--gamepad` | Opens the pause menu, settings or the stats page; shows gamepad prompts |
@@ -200,5 +210,5 @@ look at it, commit, tell the user what to try, then stop and wait.
 1. Rules (done)  2. One good-looking room (done)  3. One full battle (done)  4. The climb (done)  5. The tower (done)  6. The expedition (done)
 7. Polish (done)
 
-The redesign (`docs/redesign-plan.md`): 8. Rules v2 (done)  9. Floor maps  10. Building
+The redesign (`docs/redesign-plan.md`): 8. Rules v2 (done)  9. Floor maps (done)  10. Building
 11. Rank opens floors  12. The story  13. Growing the tower

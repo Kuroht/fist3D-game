@@ -13,6 +13,8 @@ const SPACING := 0.9
 
 ## The enemies of the fight, as foe ids from the content.
 var foe_ids: Array[String] = []
+## Which of the floor's fights this is (Climb's fight_index).
+var fight_index: int = 0
 
 
 ## Builds the group: a sprite per foe and a touch zone around them.

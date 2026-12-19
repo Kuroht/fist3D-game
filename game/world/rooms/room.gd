@@ -29,7 +29,10 @@ var life: FloorLife = null
 var autoplay_battles: bool = DebugArgs.has("autoplay")
 ## True while a fight, conversation or move between floors is going on.
 var _busy: bool = false
-var _encounter: Encounter = null
+## The floor's fights still to win, by fight index (one per chamber).
+var _encounters: Dictionary[int, Encounter] = {}
+## The gate out of each fight's chamber, by fight index.
+var _gates: Dictionary[int, MapGate] = {}
 var _chest: Chest = null
 ## Made in _ready, and only when climbing (the tower screen has its own HUD).
 var _hud: RoomHud
@@ -37,25 +40,59 @@ var _hud: RoomHud
 @onready var _player: Player = $Player
 @onready var _camera: DioramaCamera = $DioramaCamera
 @onready var _battle_spot: Marker3D = $BattleSpot
-@onready var _fight_spots: Array[Marker3D] = [$FightSpot1, $FightSpot2]
+## Where the monsters of a fight stand in their chamber (from its centre).
+const FIGHT_OFFSET := Vector3(2.5, 0.0, 0.5)
 
 
 func _ready() -> void:
+	if not tower_mode:
+		floor_index = ClimbSkip.prepare_room(floor_index, expedition_room)
+	_build_map()
 	if tower_mode:
 		_start_tower_mode()
 		return
 	PauseMenu.add_to(self)
 	_hud = RoomHud.new()
 	add_child(_hud)
-	# Opened straight from the editor (F6) or with --floor / --expedition:
-	# the bot plays up to this floor first.
-	floor_index = ClimbSkip.prepare_room(floor_index, expedition_room)
 	_show_floor_only_props()
 	_player.position = _start_position()
 	_place_chest()
-	_place_next_encounter()
+	_place_encounters()
 	($StairsUp as Area3D).body_entered.connect(_on_stairs_entered)
 	_arrive.call_deferred()
+
+
+# The floor as a row of chambers (FloorMap): one per fight, gates between
+# them, and the chest and stairs in the last. Opened straight from the
+# editor (F6) or with --floor / --expedition, ClimbSkip (in _ready) has the
+# bot play up to this floor first.
+func _build_map() -> void:
+	var floor_def := _shown_floor()
+	var fight_count := floor_def.fights.size()
+	var count := FloorMap.chamber_count(fight_count)
+	var wall_xs := FloorMap.build(self, count)
+	ChamberDressing.dress(self, floor_def.theme, count)
+	var tint := ChamberDressing.tint(floor_def.theme)
+	for wall: int in wall_xs.size():
+		# Wall 0 leads out of the arrival chamber; wall w > 0 out of fight w - 1.
+		var fight := wall - 1
+		var closed := not tower_mode and fight >= 0 and fight >= Session.state.fight_index
+		var gate := MapGate.new()
+		add_child(gate)
+		gate.position = Vector3(wall_xs[wall], 0.0, FloorMap.ARCH_CENTER_Z)
+		gate.setup(tint, closed)
+		if fight >= 0:
+			_gates[fight] = gate
+	if not tower_mode:
+		_camera.follow_max.x += (count - 1) * FloorMap.SPACING
+
+
+# In tower mode the room shows a floor of the home tower; climbing, the
+# floor the save is on.
+func _shown_floor() -> FloorDef:
+	if tower_mode:
+		return Content.data().floors[floor_index]
+	return Climb.floor_def(Session.state)
 
 
 func _show_floor_only_props() -> void:
@@ -79,6 +116,9 @@ func _start_tower_mode() -> void:
 # else the entrance.
 func _start_position() -> Vector3:
 	var arrival := ($Arrival as Marker3D).position
+	# Debug: "--chamber=N" starts in the middle of chamber N (for screenshots).
+	if DebugArgs.value("chamber") != "":
+		return Vector3(FloorMap.chamber_x(int(DebugArgs.value("chamber"))) - 3.0, arrival.y, 2.5)
 	var spot := Session.state.explore_spot
 	if spot.is_empty() or spot.get("phase") != Session.state.phase or int(spot.get("floor", -1)) != floor_index:
 		return arrival
@@ -117,20 +157,23 @@ func _arrive() -> void:
 
 ## Starts the floor's next fight at once (debug and tests).
 func start_next_fight() -> void:
-	if _encounter != null:
-		_on_encounter_triggered(_encounter)
+	var next := _encounters.get(Session.state.fight_index) as Encounter
+	if next != null:
+		_on_encounter_triggered(next)
 
 
-func _place_next_encounter() -> void:
-	var foes := Climb.next_foes(Session.state)
-	if foes.is_empty():
-		return
-	_encounter = Encounter.new()
-	_encounter.setup(foes)
-	add_child(_encounter)
-	var spot := _fight_spots[mini(Session.state.fight_index, _fight_spots.size() - 1)]
-	_encounter.global_position = spot.global_position
-	_encounter.triggered.connect(_on_encounter_triggered)
+# Every fight still to win waits in its own chamber. The gates keep the
+# party from reaching one before the one before it is won.
+func _place_encounters() -> void:
+	var fights := Climb.floor_def(Session.state).fights
+	for fight: int in range(Session.state.fight_index, fights.size()):
+		var encounter := Encounter.new()
+		encounter.setup(fights[fight].foe_ids)
+		encounter.fight_index = fight
+		add_child(encounter)
+		encounter.position = Vector3(FloorMap.chamber_x(FloorMap.fight_chamber(fight)), 0.0, 0.0) + FIGHT_OFFSET
+		encounter.triggered.connect(_on_encounter_triggered)
+		_encounters[fight] = encounter
 
 
 func _place_chest() -> void:
@@ -144,7 +187,7 @@ func _place_chest() -> void:
 
 
 func _on_encounter_triggered(encounter: Encounter) -> void:
-	if _busy:
+	if _busy or encounter.fight_index != Session.state.fight_index:
 		return
 	_busy = true
 	if Climb.is_final_fight(Session.state):
@@ -153,6 +196,8 @@ func _on_encounter_triggered(encounter: Encounter) -> void:
 	encounter.set_active(false)
 	ClimbSkip.apply_fight_options(Session.state)
 	_hud.prompts.show_hints([])  # the battle has its own controls
+	# The battle is staged in the middle of the monsters' chamber.
+	_battle_spot.position.x = FloorMap.chamber_x(FloorMap.fight_chamber(encounter.fight_index))
 	var won := await FightRunner.run(self, encounter.foe_ids, _battle_spot, _player, _camera, autoplay_battles)
 	if not won:
 		await _retreat()
@@ -163,11 +208,12 @@ func _on_encounter_triggered(encounter: Encounter) -> void:
 		encounter.visible = true
 		await _talk(cleared_talk)
 	encounter.queue_free()
-	_encounter = null
+	_encounters.erase(encounter.fight_index)
+	if _gates.has(encounter.fight_index):
+		_gates[encounter.fight_index].open()
 	if tower_beaten:
 		await _finish_climb()
 		return
-	_place_next_encounter()
 	_save_with_spot()
 	_show_explore_hints()
 	_busy = false

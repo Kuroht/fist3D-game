@@ -44,6 +44,31 @@ func test_winning_the_cellar_fight_unlocks_the_chest() -> void:
 	Engine.time_scale = 1.0
 	check(Climb.floor_cleared(Session.state), "the cellar's only fight was won")
 	check(Climb.can_open_chest(Session.state), "chest can open now")
+	await _tree().create_timer(1.0).timeout
+	check(not room._gates[0]._rubble.visible, "the way on is open")
+	room.free()
+
+
+func test_floor_map_puts_each_fight_in_its_own_chamber() -> void:
+	Session.new_game()
+	Session.state.floor_index = 1  # the fungus hall: two fights
+	Climb.arrive(Session.state)
+	Session.state.seen_talks["sefa"] = true
+	var room := (load(Session.room_path(1)) as PackedScene).instantiate() as Room
+	_tree().root.add_child(room)
+	var fights := Climb.floor_def(Session.state).fights.size()
+	var encounters := room.find_children("*", "Encounter", true, false)
+	check_equal(encounters.size(), fights, "every fight waits in the map")
+	for node: Node in encounters:
+		var encounter := node as Encounter
+		var chamber := roundi(encounter.position.x / FloorMap.SPACING)
+		check_equal(chamber, FloorMap.fight_chamber(encounter.fight_index), "fight %d in its chamber" % encounter.fight_index)
+	var gates := room.find_children("*", "MapGate", true, false)
+	check_equal(gates.size(), FloorMap.chamber_count(fights) - 1, "an archway between each pair of chambers")
+	check_equal(room._gates.size(), fights, "a gate out of each fight's chamber")
+	check(room._gates[0]._rubble.visible, "blocked until the first fight is won")
+	var stairs := room.get_node("StairsUp") as Node3D
+	check(stairs.position.x > FloorMap.chamber_x(fights), "the stairs are in the last chamber")
 	room.free()
 
 

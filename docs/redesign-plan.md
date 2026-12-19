@@ -86,7 +86,7 @@ Each one ends as before: tests, screenshots, commit, then wait for you.
 | #  | Milestone              | Done when                                                                 |
 |----|------------------------|---------------------------------------------------------------------------|
 | 8  | Rules v2 (done)        | No level cap, Tobin's growth, the first cheat skills, the balance bot's new targets, save migration |
-| 9  | Floor maps             | The cellar is a multi-room map; then the other four floors               |
+| 9  | Floor maps (done)      | The cellar is a multi-room map; then the other four floors               |
 | 10 | Building               | Plots, buildings and daily production, shown on the maps; residents work there |
 | 11 | Rank opens floors      | Ranking up unlocks new areas and plots                                   |
 | 12 | The story              | Intro, talks and the ending rewritten for the new premise                |

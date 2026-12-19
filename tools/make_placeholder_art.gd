@@ -72,6 +72,8 @@ func _initialize() -> void:
 	_save(_from_rows(LANTERN, LANTERN_PALETTE), "props/lantern.png")
 	_save(_from_rows(MUSHROOMS, MUSHROOM_PALETTE), "props/glow_mushrooms.png")
 	_save(_moss(), "decals/moss.png")
+	# Grain that gives Kenney's smooth models a pixel texture (KenneyProp).
+	_save(_pixel_grain(), "models/pixel_grain.png")
 	_save(_blob_shadow(), "decals/blob_shadow.png")
 	_save(_grate(), "lights/grate_projector.png")
 	quit(0)
@@ -256,6 +258,20 @@ func _moss() -> Image:
 			if distance + rng.randf() * 0.35 < 0.85:
 				var color := Color("3f6b37") if rng.randf() < 0.7 else Color("5d8a45")
 				image.set_pixel(x, y, color.darkened(rng.randf() * 0.25))
+	return image
+
+
+# 16 x 16 grey pixels, brighter and darker around middle grey, in little
+# 2-pixel clumps so it reads as worn stone or wood grain, not noise.
+func _pixel_grain() -> Image:
+	var rng := _rng(77)
+	var image := Image.create_empty(16, 16, false, Image.FORMAT_RGBA8)
+	for y: int in range(0, 16, 2):
+		for x: int in range(0, 16, 2):
+			var shade := 0.5 + rng.randf_range(-0.22, 0.22)
+			for offset: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)]:
+				var pixel_shade := shade + rng.randf_range(-0.06, 0.06)
+				image.set_pixel(x + offset.x, y + offset.y, Color(pixel_shade, pixel_shade, pixel_shade))
 	return image
 
 

@@ -43,9 +43,6 @@ floor_material = ExtResource("3_floor")
 wall_material = ExtResource("4_wall")
 trim_material = ExtResource("5_trim")
 
-[node name="FightSpot1" parent="." index="6"]
-position = Vector3(-2, 0, -0.8)
-
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = ExtResource("2_env")
 

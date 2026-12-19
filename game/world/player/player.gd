@@ -18,7 +18,7 @@ var _click_target: Variant = null
 
 
 func _ready() -> void:
-	_model = ToonCharacter.create("tobin")
+	_model = ToonCharacter.create("tobin", Session.party_level())
 	_model.name = "Model"
 	add_child(_model)
 

@@ -54,14 +54,18 @@ const SPIRIT_WASH := 0.35
 static var _libraries: Dictionary = {}
 
 
-static func create(id: String) -> ToonCharacter:
+## A character with a look; `level` is the party level, for looks that
+## evolve (Tobin's).
+static func create(id: String, level: int = 1) -> ToonCharacter:
 	var character := ToonCharacter.new()
 	character.look_id = id
+	character._look = CharacterLooks.look_at_level(id, level)
 	return character
 
 
 func _ready() -> void:
-	_look = CharacterLooks.LOOKS[look_id]
+	if _look.is_empty():  # made with new() and a look_id
+		_look = CharacterLooks.look_at_level(look_id, 1)
 	add_child(_model)
 	var skeleton := _add_parts()
 	_player = _find_player(skeleton)

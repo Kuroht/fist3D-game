@@ -115,6 +115,21 @@ func test_heroes_hold_items_and_wear_race_parts() -> void:
 	maren.free()
 
 
+# Tobin's look evolves with the party level: wings at the Sky stage, and
+# an early-level Tobin has none.
+func test_tobin_evolves_with_party_level() -> void:
+	var hatchling := ToonCharacter.create("tobin", 1)
+	var sky := ToonCharacter.create("tobin", 10)
+	_tree().root.add_child(hatchling)
+	_tree().root.add_child(sky)
+	check(hatchling.find_child("DragonTail", true, false) != null, "the Hatchling has a dragon tail")
+	check(hatchling.find_child("DragonMembrane", true, false) == null, "the Hatchling has no wings")
+	check(sky.find_child("DragonMembrane", true, false) != null, "the Sky Sovereign has wings")
+	check(CharacterLooks.evolution_name("tobin", 16) == "Elder Sovereign", "level 16 is the Elder stage")
+	hatchling.free()
+	sky.free()
+
+
 func test_character_sprite_faces_where_it_walks() -> void:
 	var sprite := CharacterSprite3D.new()
 	sprite.texture = load("res://game/art/characters/tobin.png")

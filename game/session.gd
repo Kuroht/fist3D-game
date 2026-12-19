@@ -29,6 +29,12 @@ func new_game() -> void:
 	rng = Rng.new(seed)
 
 
+## The party's level, or 1 with no game going (a test, a preview). Tobin's
+## look evolves with it.
+func party_level() -> int:
+	return state.level if state != null else 1
+
+
 func save() -> void:
 	if autosave:
 		SaveCodec.save_to_file(state, SAVE_PATH)

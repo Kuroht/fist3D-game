@@ -40,9 +40,22 @@ static func add(skeleton: Skeleton3D, look: Dictionary) -> void:
 	if look.has("tail"):
 		var tail: Dictionary = look["tail"]
 		_add_parts(skeleton, "hips", tail["parts"], _placed(tail["at"], tail["turn"], float(tail.get("size", 1.0))))
+	for worn: Dictionary in look.get("worn", []):
+		_add_worn(skeleton, worn)
 	var face: Dictionary = look.get("face", {})
 	if head != null and face.get("shine", false):
 		_add_shine(skeleton, head, face.get("blush", false))
+
+
+# Parts fixed to any bone ({bone, parts, at, turn, size}), e.g. wings on the
+# back, a crown of horns; "mirrored" adds a left one too, like ears.
+static func _add_worn(skeleton: Skeleton3D, worn: Dictionary) -> void:
+	var at: Vector3 = worn["at"]
+	var turn: Vector3 = worn["turn"]
+	var size := float(worn.get("size", 1.0))
+	_add_parts(skeleton, str(worn["bone"]), worn["parts"], _placed(at, turn, size))
+	if worn.get("mirrored", false):
+		_add_parts(skeleton, str(worn["bone"]), worn["parts"], _placed(Vector3(-at.x, at.y, at.z), Vector3(turn.x, -turn.y, -turn.z), size))
 
 
 # Parts hung on a held item at a point in its hand slot's own space (where

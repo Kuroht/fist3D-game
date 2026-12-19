@@ -45,7 +45,7 @@ func setup(battle_unit: Unit, home: Vector3) -> void:
 # The party stands on the right and faces the foes on the left, turned a
 # little towards the camera (TOWARDS_CAMERA).
 func _add_model() -> void:
-	_model = ToonCharacter.create(unit.art)
+	_model = ToonCharacter.create(unit.art, Session.party_level())
 	_body = _model
 	add_child(_model)
 	_model.face(Vector2(1.0 if unit.is_foe() else -1.0, TOWARDS_CAMERA))

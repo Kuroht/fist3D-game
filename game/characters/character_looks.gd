@@ -99,6 +99,8 @@ const LOOKS: Dictionary[String, Dictionary] = {
 			"DragonHorn": Color(0.98, 0.84, 0.52),
 			"DragonSpine": Color(0.98, 0.84, 0.52),
 			"DragonTail": Color(0.66, 0.16, 0.16),
+			"DragonWingArm": Color(0.5, 0.1, 0.12),
+			"DragonMembrane": Color(0.88, 0.36, 0.3),
 		},
 		"held": {"handslot.r": KAYKIT + "items/staff.gltf"},
 		"ears": {"parts": ["DragonHorn"], "at": Vector3(0.24, 2.0, 0.06), "turn": Vector3(-8.0, 0.0, -10.0), "size": 1.9},
@@ -199,6 +201,53 @@ const LOOKS: Dictionary[String, Dictionary] = {
 		"turn": 0.0,
 	},
 }
+
+
+## Looks that change as the party levels up (Tobin's evolutions, see
+## docs/spell-schools-plan.md): [party level, name, what changes]. Each stage
+## keeps the ones before it; its keys replace the look's (ears, tail, tints,
+## worn). The levels are a first guess.
+const EVOLUTIONS: Dictionary[String, Array] = {
+	"tobin": [
+		[5, "Young Sovereign", {
+			"ears": {"parts": ["DragonHorn"], "at": Vector3(0.24, 2.0, 0.06), "turn": Vector3(-8.0, 0.0, -10.0), "size": 2.5},
+			"tail": {"parts": ["DragonTail", "DragonSpine", "DragonTailGlow"], "at": Vector3(0.0, 0.46, -0.24), "turn": Vector3.ZERO, "size": 1.75},
+		}],
+		[10, "Sky Sovereign", {
+			"worn": [TOBIN_WINGS],
+		}],
+		[16, "Elder Sovereign", {
+			"worn": [TOBIN_WINGS, TOBIN_CROWN],
+		}],
+	],
+}
+## Open dragon wings on his back, spread in a V (Sky Sovereign).
+## (One part holds both wings.)
+const TOBIN_WINGS := {"bone": "hips", "parts": ["DragonWingArm", "DragonMembrane"], "at": Vector3(0.0, 0.95, -0.24),
+		"turn": Vector3(-10.0, 0.0, 0.0), "size": 2.3}
+## A second, smaller pair of horns in front: a crown of horns (Elder Sovereign).
+const TOBIN_CROWN := {"bone": "head", "parts": ["DragonHorn"], "at": Vector3(0.12, 2.12, 0.22),
+		"turn": Vector3(-20.0, 0.0, -4.0), "size": 1.6, "mirrored": true}
+
+
+## The look as it is at a party level: the base look with every evolution
+## reached so far laid over it.
+static func look_at_level(look_id: String, level: int) -> Dictionary:
+	var look: Dictionary = LOOKS[look_id].duplicate()
+	for stage: Array in EVOLUTIONS.get(look_id, []):
+		if level >= int(stage[0]):
+			look.merge(stage[2], true)
+	return look
+
+
+## The name of the evolution reached at a party level ("" for a look without any).
+static func evolution_name(look_id: String, level: int) -> String:
+	var stages: Array = EVOLUTIONS.get(look_id, [])
+	var reached := "Hatchling Sovereign" if not stages.is_empty() else ""
+	for stage: Array in stages:
+		if level >= int(stage[0]):
+			reached = str(stage[1])
+	return reached
 
 
 static func has_look(look_id: String) -> bool:

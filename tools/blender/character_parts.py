@@ -1,5 +1,5 @@
 """Models the parts we add to KayKit characters: beast-folk ears and tails,
-elf ears, Tobin's dragon horns and tail, his lantern, Maren's throwing spear. Writes
+elf ears, Tobin's dragon horns, tail and wings, his lantern, Maren's throwing spear. Writes
 game/art/models/custom/character_parts.glb, one object per part, each with
 its base at the origin. CharacterExtras fixes them to the head and hip
 bones, so they move with every animation.
@@ -46,6 +46,7 @@ def main(project_dir, log, rest):
           [1.0, 1.0, 0.95, 0.9, 0.8, 0.5], 0.04, FUR)
     _dragon_horn()
     _dragon_tail()
+    _dragon_wings()
     _lantern()
     _spear()
     out_dir = os.path.join(project_dir, "game", "art", "models", "custom")
@@ -74,6 +75,60 @@ def _dragon_tail():
     shapes.join(spines, "DragonSpine", FUR)
     wisp = [(0, 0.74, 0.1), (0, 0.82, 0.2), (0, 0.84, 0.32), (0, 0.8, 0.42)]
     _tail("DragonTailGlow", wisp, [0.7, 1.0, 0.6, 0.0], 0.085, FLAME)
+
+
+def _dragon_wings():
+    """A pair of open dragon wings, the right one built and the left mirrored
+    from it (a mirrored part can't just be turned: the wing isn't symmetric).
+    Each sits a little off the spine, so the pair is placed as one."""
+    arm, skin = _dragon_wing()
+    for obj in (arm, skin):
+        obj.location.x = 0.05
+        shapes.apply(obj)
+        shapes.select_only(obj)
+        bpy.ops.object.duplicate()
+        mirror = bpy.context.active_object
+        mirror.scale.x = -1.0
+        shapes.apply(mirror)  # Blender flips the faces back the right way round
+        shapes.join([obj, mirror], obj.name.split(".")[0], FUR)
+
+
+def _dragon_wing():
+    """An open dragon wing in an anime style: an arm from the shoulder blade to a clawed wrist, three bony
+    fingers fanning out from it (up, out, down), and skin between them cut in
+    deep scallops. Outward is +X, back +Y, up +Z; the wing lies in one plane,
+    swept back a little towards its tips."""
+    def flat(x, z):
+        return (x, x * 0.3, z)
+
+    wrist = flat(0.22, 0.3)
+    fingers = [flat(0.3, 0.64), flat(0.54, 0.38), flat(0.46, 0.06)]
+    bones = [shapes.tube("arm", [flat(0, 0), flat(0.11, 0.16), wrist], [1.0, 0.85, 0.7], 0.04)]
+    for tip in fingers:
+        middle = tuple((a + b) / 2.0 for a, b in zip(wrist, tip))
+        bones.append(shapes.tube("finger", [wrist, middle, tip], [0.7, 0.45, 0.0], 0.028))
+    claw_tip = (wrist[0] - 0.03, wrist[1] - 0.06, wrist[2] + 0.1)
+    bones.append(shapes.spike(wrist, claw_tip, 0.025, flatten=1.0, vertices=6))
+    arm = shapes.join(bones, "DragonWingArm", FUR)
+    # The skin's outline, round from the shoulder: the arm, then each finger
+    # tip with a shallow curved scallop after it.
+    outline = [flat(0, 0), flat(0.11, 0.16), wrist, fingers[0], flat(0.4, 0.47), flat(0.43, 0.43),
+               fingers[1], flat(0.46, 0.26), flat(0.44, 0.2), fingers[2], flat(0.32, 0.1), flat(0.24, 0.07),
+               flat(0.07, -0.04)]
+    mesh = bpy.data.meshes.new("DragonMembrane")
+    mesh.from_pydata(outline, [], [tuple(range(len(outline)))])
+    obj = bpy.data.objects.new("DragonMembrane", mesh)
+    bpy.context.collection.objects.link(obj)
+    shapes.select_only(obj)
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.quads_convert_to_tris(quad_method="BEAUTY", ngon_method="BEAUTY")
+    bpy.ops.object.mode_set(mode="OBJECT")
+    solid = obj.modifiers.new("thickness", "SOLIDIFY")
+    solid.thickness = 0.014
+    bpy.ops.object.modifier_apply(modifier="thickness")
+    obj.data.materials.append(shapes.material("DragonMembrane", FUR))
+    return arm, obj
 
 
 def _lantern():

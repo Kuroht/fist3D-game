@@ -61,7 +61,7 @@ const BOY_FACE := {"eyes": Vector2(1.15, 1.35), "brows": 0.75, "shine": true}
 ##     rest, how turned (degrees) and sized. Ears are given for the right side; the left is mirrored.
 ##   height: standing height in world units. turn: degrees to face +Z (the camera).
 const LOOKS: Dictionary[String, Dictionary] = {
-	# Tobin, reborn: a young human adventurer, spiky orange hair, a navy
+	# Tobin, reborn: a young human adventurer, dark hair, a navy
 	# tunic with a red scarf and cape (the Knight's head on the Ranger's outfit).
 	"tobin": {
 		"parts": [KAYKIT + "characters/Knight.glb", KAYKIT + "characters/Ranger.glb"],
@@ -70,7 +70,7 @@ const LOOKS: Dictionary[String, Dictionary] = {
 		"animations": KAYKIT_ANIMATIONS,
 		"actions": HERO_ACTIONS,
 		"palette": {
-			"knight": {HAIR: Color(0.95, 0.5, 0.2), BROWS: Color(0.55, 0.24, 0.1)},
+			"knight": {HAIR: Color(0.22, 0.17, 0.17), BROWS: Color(0.14, 0.1, 0.1)},
 			"ranger": {
 				Vector2i(0, 1): Color(0.86, 0.2, 0.2),
 				Vector2i(5, 0): Color(0.26, 0.34, 0.66),

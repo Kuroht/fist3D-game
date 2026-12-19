@@ -2,12 +2,17 @@
 # sloppy one, and prints win rates per fight. Port of reference/balance.js.
 # Its output uses the same format, so the two can be compared line by line:
 #   npm run balance
+# With `-- --cheats` it plays by rules v2 (Tobin's cheats, see sim/cheats.gd)
+# instead; npm run balance prints that table too, against the v2 targets.
 extends SceneTree
 
 const RUNS := 400
 const MAX_TURNS := 400
 const MAX_RETRIES := 12
 const MANAGE_DAYS: Array[int] = [1, 4, 7, 10]
+
+## Rules v2 on? Off by default so the output matches reference/balance.js.
+var _cheats: bool = OS.get_cmdline_user_args().has("--cheats")
 
 
 class FightResult:
@@ -42,6 +47,7 @@ func _initialize() -> void:
 func _play_run(run: int, smart: bool, rows: Dictionary[String, Row]) -> void:
 	var rng := Rng.new(run * 7 + 1)
 	var state := GameState.new_game()
+	state.cheats = _cheats
 	# The climb goes through sim/climb.gd, the same rules the game uses.
 	Climb.arrive(state)
 	while true:

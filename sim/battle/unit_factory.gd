@@ -28,7 +28,7 @@ static func make_hero(state: GameState, hero_id: String) -> Unit:
 	unit.art = hero_id
 	unit.side = Unit.SIDE_PARTY
 	unit.display_name = def.display_name
-	_apply_growth(unit, def, state.level, state.gear, 1.0)
+	_apply_growth(unit, def, state.level, state.gear, 1.0, _growth_multiplier(state, hero_id))
 	for index: int in def.skill_ids.size():
 		if def.skill_levels[index] <= state.level:
 			unit.skills.append(def.skill_ids[index])
@@ -74,10 +74,18 @@ static func make_foe(foe_id: String) -> Unit:
 	return unit
 
 
+# Boundless Growth: Tobin gains more per level than anyone else.
+static func _growth_multiplier(state: GameState, hero_id: String) -> float:
+	if hero_id == "tobin" and Cheats.has(state, Cheats.BOUNDLESS_GROWTH):
+		return Cheats.GROWTH_MULTIPLIER
+	return 1.0
+
+
 # Stats at a level: base + growth * (level - 1), then gear and the multiplier.
 # The order of the maths matches sim.js exactly, so rounding matches too. [grow]
-static func _apply_growth(unit: Unit, def: GrowingUnitDef, level: int, gear: float, multiplier: float) -> void:
-	var steps := float(level - 1)
+# growth_speed scales the levels gained (Boundless Growth); 1 = the JS rule.
+static func _apply_growth(unit: Unit, def: GrowingUnitDef, level: int, gear: float, multiplier: float, growth_speed: float = 1.0) -> void:
+	var steps := float(level - 1) * growth_speed
 	var gear_multiplier := (1.0 + gear * GEAR_BONUS) * multiplier
 	unit.hp_max = JsMath.round_half_up((def.hp + def.hp_growth * steps) * multiplier)
 	unit.sp_max = JsMath.round_half_up(def.sp + def.sp_growth * steps)

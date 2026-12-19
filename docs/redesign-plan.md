@@ -1,0 +1,120 @@
+# Lanternspire 2: redesign plan
+
+A dungeon diver, tower manager and RPG. This plan is for approval: nothing
+here is built yet.
+
+## The pitch
+
+Tobin died in his old world and woke up in this one with one gift: he grows
+without limit, faster than anyone around him. All he wants is a quiet life.
+He finds a dead tower with a dark lamp on top. If he climbs it and relights
+the lamp, the tower is his: a place to live slowly. But a tower draws
+adventurers, monsters and rivals. So he dives its floors, builds on them, and
+the tower grows with him.
+
+The genre's habits we use: an overpowered newcomer who downplays himself,
+cheat skills, slow-life building, and a dungeon tower that grows as it's run.
+We copy no names, characters, scenes or layouts from any manga, anime or game.
+
+## Design rules (unchanged, still decide every question)
+
+1. **Each half needs the other.** Building makes the party stronger; diving
+   unlocks floors, areas and plots to build on.
+2. **The hero always fights.** Party level caps tower rank. With no level cap,
+   rank has no ceiling either.
+3. **Other towers are places to conquer.** They never raid the player.
+
+## What changes about the "source of truth"
+
+`reference/*.js` has been the source of truth. From milestone 8, the Godot
+`sim/` becomes the source of truth for the new rules. The JS stays for the
+parts that don't change: the battle core keeps its golden parity tests.
+The balance bot (`tools/balance.gd`) moves to Godot only, with new targets
+written down in this file as they are set.
+
+## The new systems
+
+### 1. Boundless growth (Tobin's cheats)
+
+- **No level cap.** The XP curve keeps going with a formula past the last
+  table entry. Monsters scale with floor depth so there is always a next fight.
+- **Boundless Growth:** Tobin gains XP and stats faster than the others
+  (for example 1.5x XP and bigger stat gains per level). The party stays
+  useful; Tobin pulls ahead.
+- **Cheat skills,** unlocked as Tobin levels. Each one plugs into a system
+  the game already has:
+  - **Appraisal:** see every foe's weaknesses at once (they are hidden now
+    until hit).
+  - **Bottomless Satchel:** no cap on tonics; chests give more.
+  - **Lamp's Favour:** start each fight with extra flames.
+  - **Builder's Eye:** buildings cost less and build faster.
+  - More unlock deeper in (the list grows with the tower).
+
+### 2. Floors as maps
+
+Each floor becomes a 3D map of several connected rooms (the cellar diorama
+becomes one room of the cellar floor). It has corridors, fight rooms, a chest
+room, a stair room and empty **plots** for building. The camera follows Tobin
+from room to room. Kenney's free 3D packs could supply props and building
+models. I'd ask you about each pack, with its link and licence, before
+downloading it.
+
+### 3. Building on floors
+
+This replaces "one use per floor". Floors have plots, and you build on them:
+inn, farm, market, forge, library, monster den and more. Which buildings fit
+depends on the floor ("certain levels"). Each building produces something
+every day and appears on the floor's map. Residents (monsters) work in
+buildings that suit them.
+
+### 4. Rank opens the floors up
+
+Ranking up unlocks sealed areas on existing floors: new rooms, new plots and
+new things to find. Because rank is capped by party level (rule 2), diving
+and building keep pulling on each other.
+
+### 5. Growing the tower (later)
+
+New floors are added on top. The plan is to generate them from room pieces,
+so we don't have to hand-build every level. That makes the dive endless, to
+match the endless growth.
+
+## Milestones
+
+Each one ends as before: tests, screenshots, commit, then wait for you.
+
+| #  | Milestone              | Done when                                                                 |
+|----|------------------------|---------------------------------------------------------------------------|
+| 8  | Rules v2 (done)        | No level cap, Tobin's growth, the first cheat skills, the balance bot's new targets, save migration |
+| 9  | Floor maps             | The cellar is a multi-room map; then the other four floors               |
+| 10 | Building               | Plots, buildings and daily production, shown on the maps; residents work there |
+| 11 | Rank opens floors      | Ranking up unlocks new areas and plots                                   |
+| 12 | The story              | Intro, talks and the ending rewritten for the new premise                |
+| 13 | Growing the tower      | New floors on top, generated from room pieces; endless dive              |
+
+## Rules v2 balance (milestone 8)
+
+The JS rules still match Node exactly. With the cheats on, the balance bot
+(400 runs each) wins:
+
+| Fight                | careful: JS | careful: v2 | sloppy: JS | sloppy: v2 |
+|----------------------|------------:|------------:|-----------:|-----------:|
+| Climb, floors 1-4    | 100%        | 100%        | 100%       | 100%       |
+| Warden (F5.1)        | 98%         | 100%        | 88%        | 99%        |
+| Expedition after 1 day  | 7%       | 34%         | 0%         | 5%         |
+| Expedition after 4 days | 42%      | 88%         | 12%        | 50%        |
+| Expedition after 7 days | 75%      | 97%         | 44%        | 79%        |
+| Expedition after 10 days| 99%      | 100%        | 84%        | 98%        |
+
+**Targets for v2,** kept so that building the tower still matters
+(design rule 1): a careful player should not win the expedition on day 1
+more than about a third of the time, and a sloppy one should still need a
+week or so. New content (deeper floors, milestone 13) brings its own targets.
+
+## Open questions for later
+
+- How much stronger should Tobin be than the others? He should feel
+  overpowered without making fights trivial. Milestone 8 tries numbers, and
+  you play-test them.
+- Which buildings go on which floors (milestone 10).
+- Which Kenney 3D packs to use (milestone 9, asked with links and licences).

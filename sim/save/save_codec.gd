@@ -4,7 +4,7 @@
 class_name SaveCodec
 extends RefCounted
 
-const CURRENT_VERSION := 3
+const CURRENT_VERSION := 4
 
 
 ## Writes the save to a file, usually under user:// (the player's data folder).
@@ -83,6 +83,7 @@ static func to_dict(state: GameState) -> Dictionary:
 		"won": state.won,
 		"known_weaknesses": known,
 		"explore_spot": state.explore_spot.duplicate(),
+		"cheats": state.cheats,
 	}
 
 
@@ -129,6 +130,7 @@ static func from_dict(saved: Dictionary) -> GameState:
 	var known: Dictionary = data.get("known_weaknesses", {})
 	for foe_id: String in known:
 		state.known_weaknesses[foe_id] = _text_list(known[foe_id])
+	state.cheats = bool(data.get("cheats", true))
 	var spot: Dictionary = data.get("explore_spot", {})
 	if spot.has("x"):
 		state.explore_spot = {"phase": str(spot.get("phase", "")), "floor": int(spot.get("floor", -1)), "x": float(spot["x"]), "z": float(spot["z"])}
@@ -155,6 +157,10 @@ static func _migrate(data: Dictionary) -> Dictionary:
 	if version == 2:
 		data["explore_spot"] = {}
 		version = 3
+	# Version 4 added Tobin's cheats (rules v2); older saves get them too.
+	if version == 3:
+		data["cheats"] = true
+		version = 4
 	data["version"] = version
 	return data
 

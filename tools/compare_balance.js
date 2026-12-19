@@ -44,4 +44,18 @@ const logsMatch = js.log.join('\n') === gd.log.join('\n');
 console.log(`\nLargest win-rate gap: ${worst} points (limit 5).`);
 console.log(`Every line identical (rounds, hp, level too): ${identical ? 'yes' : 'no'}`);
 console.log(`Tower management log identical: ${logsMatch ? 'yes' : 'no'}`);
+
+// Rules v2 (Tobin's cheats) have no JS reference: show them next to the JS
+// rules instead, so you can see how much easier the cheats make each fight.
+console.log('\nRunning Godot tools/balance.gd -- --cheats (rules v2) ...');
+const v2 = parse(runGodot(['--headless', '--script', 'res://tools/balance.gd', '--', '--cheats'], { quiet: true }).output);
+for (const table of ['careful', 'sloppy']) {
+  console.log('--- ' + table + ' (rules v2)');
+  console.log('row'.padEnd(22), ' js win', ' v2 win', 'change');
+  gd.tables[table].forEach((row, i) => {
+    const other = v2.tables[table][i] || { win: NaN };
+    console.log(row.name.padEnd(22), String(row.win + '%').padStart(7), String(other.win + '%').padStart(7), String(other.win - row.win).padStart(6));
+  });
+}
+
 if (worst > 5 || Number.isNaN(worst)) process.exit(1);

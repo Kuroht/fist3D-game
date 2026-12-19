@@ -9,6 +9,7 @@ extends CanvasLayer
 var _card := PanelContainer.new()
 var _resume_button := Button.new()
 var _settings := SettingsPanel.new()
+var _cheat_list := CheatList.new()
 
 
 ## Adds a pause menu to a scene as its first child (see above).
@@ -40,9 +41,16 @@ func _ready() -> void:
 	quit_button.text = "Quit to title"
 	quit_button.pressed.connect(_quit_to_title)
 	layout.add_child(quit_button)
+	# Buttons on the left, Tobin's cheats on the right.
+	var columns := HBoxContainer.new()
+	columns.add_theme_constant_override("separation", 28)
+	layout.custom_minimum_size.x = 260
+	columns.add_child(layout)
+	_cheat_list.custom_minimum_size.x = 340
+	_cheat_list.add_theme_constant_override("separation", 2)
+	columns.add_child(_cheat_list)
 	_card.theme_type_variation = &"CardPanel"
-	_card.custom_minimum_size.x = 300
-	_card.add_child(layout)
+	_card.add_child(columns)
 	var holder := Control.new()
 	holder.set_anchors_preset(Control.PRESET_FULL_RECT)
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -76,6 +84,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func open() -> void:
+	_cheat_list.refresh(Session.state)
 	show()
 	get_tree().paused = true
 	_resume_button.grab_focus()

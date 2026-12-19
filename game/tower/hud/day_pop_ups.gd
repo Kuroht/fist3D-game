@@ -55,6 +55,8 @@ func _answer(state: GameState, pick: String) -> void:
 	add_line(answer.say, 18)
 	if answer.level_ups > 0:
 		add_line("The party reached level %d." % state.level, 18, Color(1.0, 0.85, 0.4))
+		for cheat_name: String in Cheats.learned_between(state, state.level - answer.level_ups, state.level):
+			add_line(Cheats.learned_line(cheat_name), 18, Color(0.55, 0.85, 1.0))
 	can_cancel = true
 	add_button("Continue").pressed.connect(close)
 	focus_first_button()

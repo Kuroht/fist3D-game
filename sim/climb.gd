@@ -110,6 +110,9 @@ static func open_chest(state: GameState) -> Dictionary[String, int]:
 	if not can_open_chest(state):
 		return found
 	found = floor_def(state).chest.duplicate()
+	if Cheats.has(state, Cheats.BOTTOMLESS_SATCHEL):
+		for item_name: String in found:
+			found[item_name] *= Cheats.SATCHEL_MULTIPLIER
 	for item_name: String in found:
 		state.add_item(item_name, found[item_name])
 	_opened_chests(state).append(state.floor_index)

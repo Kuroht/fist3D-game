@@ -4,6 +4,9 @@ extends PanelContainer
 
 signal closed
 
+## Cheats are announced in a bright, almost magical blue.
+const CHEAT_COLOR := Color(0.55, 0.85, 1.0)
+
 var _lines := VBoxContainer.new()
 var _button := Button.new()
 
@@ -35,6 +38,8 @@ func show_victory(end_event: BattleEvent, state: GameState) -> void:
 	_add_line("+%d experience    +%d coins" % [end_event.xp, end_event.coins])
 	if end_event.level_ups > 0:
 		_add_line("Level up! The party is now level %d." % state.level, Color(1.0, 0.85, 0.4))
+		for cheat_name: String in Cheats.learned_between(state, state.level - end_event.level_ups, state.level):
+			_add_line(Cheats.learned_line(cheat_name), CHEAT_COLOR)
 	_open("Continue")
 
 

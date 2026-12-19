@@ -54,6 +54,8 @@ static func news_text(news: TowerNews) -> String:
 			return "%s evolved into %s!" % [species.display_name, species.evolved_name]
 		TowerNews.LEVEL:
 			return "The party reached level %d." % news.value
+		TowerNews.CHEAT:
+			return Cheats.learned_line(news.cheat_name)
 		TowerNews.GEAR:
 			return "The forge finished new gear (level %d)." % news.value
 	return ""

@@ -98,6 +98,10 @@ static func pass_day(state: GameState) -> DayReport:
 	_grow_residents(state, report)
 	if level_ups > 0:
 		report.news.append(TowerNews.new(TowerNews.LEVEL, "", state.level))
+		for cheat_name: String in Cheats.learned_between(state, state.level - level_ups, state.level):
+			var news := TowerNews.new(TowerNews.CHEAT)
+			news.cheat_name = cheat_name
+			report.news.append(news)
 	if gear_ups > 0:
 		report.news.append(TowerNews.new(TowerNews.GEAR, "", state.gear))
 	PartyRules.rest(state)

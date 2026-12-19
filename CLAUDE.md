@@ -19,6 +19,13 @@ libraries without asking, and touch only what the task needs.
 redesign them.** If a rule looks wrong, tell the user instead of changing it.
 JS names are noted in brackets in comments, e.g. `shatter_turns  # [shat]`.
 
+**Rules v2** (the redesign, `docs/redesign-plan.md`) adds rules the JS doesn't have.
+They live in Godot only and are switched by `GameState.cheats` (on in the game).
+With it off, the sim plays the JS rules exactly: the parity tests and
+`npm run balance`'s Node comparison turn it off. `sim/cheats.gd` (`Cheats`) holds
+Tobin's cheats, each unlocked at a party level; new v2 rules check
+`Cheats.has(state, ...)` so the JS rules stay untouched underneath.
+
 ## Layers (never break these)
 
 | Folder     | What                                                  | May use              |
@@ -166,7 +173,7 @@ another one. All commands run from the project folder:
 | `npm run art`                    | Draws missing placeholder art (`-- --force` redraws all)  |
 | `npm run sounds`                 | Makes missing placeholder sounds and music (`-- --force` remakes all) |
 | `npm run golden`                 | Re-records `tests/golden/*.json` from the JS reference     |
-| `npm run balance`                | Runs the balance bot in Node and Godot, compares win rates |
+| `npm run balance`                | Runs the balance bot in Node and Godot, compares win rates; then rules v2 next to them |
 | `npm run game`                   | Starts the game                                             |
 | `npm run export`                 | Builds `builds/windows/Lanternspire.exe` (needs Godot's export templates) |
 | `npm run screenshot -- name.png` | Starts the game, saves `screenshots/name.png`, quits       |
@@ -189,3 +196,6 @@ look at it, commit, tell the user what to try, then stop and wait.
 
 1. Rules (done)  2. One good-looking room (done)  3. One full battle (done)  4. The climb (done)  5. The tower (done)  6. The expedition (done)
 7. Polish (done)
+
+The redesign (`docs/redesign-plan.md`): 8. Rules v2 (done)  9. Floor maps  10. Building
+11. Rank opens floors  12. The story  13. Growing the tower

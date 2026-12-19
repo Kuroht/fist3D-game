@@ -57,6 +57,8 @@ func _init(game_state: GameState, foe_ids: Array[String], random: Rng, bell_toll
 	for foe_id: String in foe_ids:
 		units.append(UnitFactory.make_foe(foe_id))
 	_number_units(foe_ids)
+	if Cheats.has(state, Cheats.LAMPS_FAVOUR):
+		flames = Cheats.FAVOUR_FLAMES
 	next_queue = _roll_order()
 
 
@@ -210,6 +212,11 @@ func _number_units(foe_ids: Array[String]) -> void:
 			continue
 		for weakness: Variant in state.known_weaknesses.get(unit.key, []):
 			unit.known.append(str(weakness))
+		# Appraisal: Tobin sees every weakness at a glance.
+		if Cheats.has(state, Cheats.APPRAISAL):
+			for weakness: String in unit.weaknesses:
+				if not unit.known.has(weakness):
+					unit.known.append(weakness)
 		if foe_ids.count(unit.key) > 1:
 			seen_count[unit.key] = seen_count.get(unit.key, 0) + 1
 			unit.display_name += " " + "ABC"[seen_count[unit.key] - 1]

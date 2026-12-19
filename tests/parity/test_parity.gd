@@ -20,6 +20,7 @@ func test_climb_matches_javascript() -> void:
 		var seed_value := int(run["seed"])
 		var rng := Rng.new(seed_value)
 		var state := GameState.new_game()
+		state.cheats = false  # the JS rules
 		var fights: Array = []
 		var floors := Content.data().floors
 		for floor_index: int in floors.size():
@@ -40,6 +41,7 @@ func test_expedition_matches_javascript() -> void:
 		var seed_value := int(run["seed"])
 		var rng := Rng.new(seed_value)
 		var state := GameState.skip_to_tower()
+		state.cheats = false  # the JS rules
 		var imp := Tower.summon(state, "imp")
 		Tower.place_in_party(state, imp.id)
 		if seed_value % 2 == 0:
@@ -56,6 +58,7 @@ func test_expedition_matches_javascript() -> void:
 # Mirrors tower() in make_golden.js step by step.
 func test_tower_matches_javascript() -> void:
 	var state := GameState.skip_to_tower()
+	state.cheats = false  # the JS rules
 	state.essence += 100
 	var steps: Array = []
 	var log_step := func(op: String, extra: Dictionary) -> void:

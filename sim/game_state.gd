@@ -47,6 +47,9 @@ var known_weaknesses: Dictionary[String, Array] = {}
 ## {"phase", "floor", "x", "z"}. Empty = at the floor's entrance.
 ## Not a rule of the game (the JS has no map), only where the save left off.
 var explore_spot: Dictionary = {}
+## Rules v2: Tobin's cheats (see Cheats). False plays by reference/*.js exactly,
+## which the parity tests and the balance comparison with Node use.
+var cheats: bool = true
 
 
 ## A brand new game at the bottom of the tower.

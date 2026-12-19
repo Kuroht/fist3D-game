@@ -17,7 +17,7 @@ var foe_ids: Array[String] = []
 var fight_index: int = 0
 
 
-## Builds the group: a sprite per foe and a touch zone around them.
+## Builds the group: a model (or sprite) per foe and a touch zone around them.
 func setup(foes: Array[String]) -> void:
 	foe_ids = foes
 	var shape := CollisionShape3D.new()
@@ -27,15 +27,25 @@ func setup(foes: Array[String]) -> void:
 	shape.position.y = 0.5
 	add_child(shape)
 	for slot: int in foes.size():
-		var sprite := PixelSprite3D.new()
-		sprite.texture = UnitArt.monster_texture(foes[slot])
-		sprite.hframes = 2
-		sprite.idle_fps = randf_range(2.0, 3.0)
-		sprite.layers = 2  # characters are on layer 2 so floor decals skip them
+		var monster := _make_monster(foes[slot])
 		# A loose cluster: side by side, every other one a step back.
-		sprite.position = Vector3((slot - (foes.size() - 1) / 2.0) * SPACING, 0.0, -0.4 * (slot % 2))
-		add_child(sprite)
+		monster.position = Vector3((slot - (foes.size() - 1) / 2.0) * SPACING, 0.0, -0.4 * (slot % 2))
+		add_child(monster)
 	body_entered.connect(_on_body_entered)
+
+
+# Monsters with a 3D look idle facing the way the party comes in (from the left).
+func _make_monster(foe_id: String) -> Node3D:
+	if CharacterLooks.has_look(foe_id):
+		var model := ToonCharacter.create(foe_id)
+		model.ready.connect(model.face.bind(Vector2(-1.0, 0.6)))
+		return model
+	var sprite := PixelSprite3D.new()
+	sprite.texture = UnitArt.monster_texture(foe_id)
+	sprite.hframes = 2
+	sprite.idle_fps = randf_range(2.0, 3.0)
+	sprite.layers = 2  # characters are on layer 2 so floor decals skip them
+	return sprite
 
 
 ## Hides the monsters and stops them triggering (during and after a fight).

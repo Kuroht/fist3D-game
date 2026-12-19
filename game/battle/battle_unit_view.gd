@@ -1,5 +1,6 @@
-# One fighter on the battle stage: its sprite, its blob shadow, and the small
-# animations that play its events (lunge, hit flash, shatter, knock-out).
+# One fighter on the battle stage: its 3D model (or its sprite, for units
+# not yet in 3D), its blob shadow, and the small animations that play its
+# events (lunge, hit flash, shatter, knock-out).
 # It only shows things; the numbers live in the sim's Unit.
 class_name BattleUnitView
 extends Node3D
@@ -8,8 +9,13 @@ const BLOB_SHADOW := preload("res://game/art/decals/blob_shadow.png")
 const SHATTERED_TINT := Color(0.62, 0.78, 1.0)
 const CHARGING_TINT := Color(1.0, 0.62, 0.55)
 const KNOCKED_OUT_TINT := Color(0.42, 0.38, 0.44)
+## How long an attacker holds its swing at the target before stepping back.
+const SWING_HOLD := 0.35
 
 var unit: Unit
+## What is drawn: a ToonCharacter or a PixelSprite3D. Both have `flash`.
+var _body: Node3D
+var _model: ToonCharacter
 var _sprite: PixelSprite3D
 ## Where the unit stands; lunges start and end here.
 var _home: Vector3
@@ -21,6 +27,23 @@ func setup(battle_unit: Unit, home: Vector3) -> void:
 	unit = battle_unit
 	_home = home
 	position = home
+	if CharacterLooks.has_look(unit.art):
+		_add_model()
+	else:
+		_add_sprite()
+	add_child(_make_blob_shadow())
+
+
+# The party stands on the right and faces the foes on the left.
+func _add_model() -> void:
+	_model = ToonCharacter.create(unit.art)
+	_body = _model
+	add_child(_model)
+	_model.face(Vector2.RIGHT if unit.is_foe() else Vector2.LEFT)
+	_model.play("ready")
+
+
+func _add_sprite() -> void:
 	var grid := UnitArt.frame_grid(unit)
 	if UnitArt.is_hero(unit):
 		_sprite = CharacterSprite3D.new()
@@ -31,11 +54,10 @@ func setup(battle_unit: Unit, home: Vector3) -> void:
 	_sprite.hframes = grid.x
 	_sprite.vframes = grid.y
 	_sprite.layers = 2  # characters are on layer 2 so floor decals skip them
+	_body = _sprite
 	add_child(_sprite)
 	if _sprite is CharacterSprite3D:
-		# The party stands on the right and faces the enemies on the left.
 		(_sprite as CharacterSprite3D).face(CharacterSprite3D.Facing.LEFT)
-	add_child(_make_blob_shadow())
 
 
 ## The point just above the head, for numbers and markers.
@@ -48,38 +70,49 @@ func body_position() -> Vector3:
 	return global_position + Vector3.UP * UnitArt.height(unit) * 0.5
 
 
-## Steps toward a point and back (an attack).
+## Steps toward a point, swings, and steps back (an attack).
 func lunge_toward(point: Vector3) -> void:
 	var direction := point - position
 	direction.y = 0.0
 	var forward := _home + direction.normalized() * 0.8
+	_play("attack")
 	var tween := create_tween()
 	tween.tween_property(self, "position", forward, 0.13).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	if _model != null:
+		tween.tween_interval(SWING_HOLD)
 	tween.tween_property(self, "position", _home, 0.2).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_QUAD)
 	await tween.finished
+	_play("ready")
 
 
 ## A small hop in place (spells, healing, defending).
 func hop() -> void:
+	_play("cast")
 	var tween := create_tween()
 	tween.tween_property(self, "position", _home + Vector3.UP * 0.25, 0.1).set_ease(Tween.EASE_OUT)
 	tween.tween_property(self, "position", _home, 0.12).set_ease(Tween.EASE_IN)
 	await tween.finished
+	_back_to_ready_after("cast")
 
 
 ## Flashes white and shakes; harder for weak hits.
 func show_hit(heavy: bool) -> void:
-	_sprite.flash = 1.0
-	create_tween().tween_property(_sprite, "flash", 0.0, 0.3)
+	_body.set("flash", 1.0)
+	create_tween().tween_property(_body, "flash", 0.0, 0.3)
+	_play("hit")
+	_back_to_ready_after("hit")
 	var strength := 0.14 if heavy else 0.07
 	var shake := create_tween()
 	for step: int in 4:
 		var side := 1.0 if step % 2 == 0 else -1.0
-		shake.tween_property(_sprite, "position:x", side * strength, 0.04)
-	shake.tween_property(_sprite, "position:x", 0.0, 0.04)
+		shake.tween_property(_body, "position:x", side * strength, 0.04)
+	shake.tween_property(_body, "position:x", 0.0, 0.04)
 
 
 func show_knock_out() -> void:
+	if _model != null:
+		await _fall_model()
+		return
 	if unit.is_foe():
 		# Enemies melt away.
 		var tween := create_tween()
@@ -93,7 +126,25 @@ func show_knock_out() -> void:
 		create_tween().tween_property(_sprite, "scale", Vector3(1.0, 0.8, 1.0), 0.2)
 
 
+# Models play their fall; foes then flash and sink away, heroes stay down, darkened.
+func _fall_model() -> void:
+	_model.play("fall")
+	await get_tree().create_timer(minf(_model.action_length("fall"), 1.0)).timeout
+	if unit.is_foe():
+		var tween := create_tween()
+		tween.tween_property(_model, "flash", 1.0, 0.1)
+		tween.tween_property(_model, "scale", Vector3(1.0, 0.01, 1.0), 0.25).set_ease(Tween.EASE_IN)
+		await tween.finished
+		visible = false
+	else:
+		_model.tint = KNOCKED_OUT_TINT
+
+
 func show_revive() -> void:
+	if _model != null:
+		_model.tint = Color.WHITE
+		_model.play("ready")
+		return
 	_sprite.modulate = Color.WHITE
 	create_tween().tween_property(_sprite, "scale", Vector3.ONE, 0.2)
 
@@ -103,11 +154,11 @@ func set_targeted(targeted: bool) -> void:
 	if _target_tween != null:
 		_target_tween.kill()
 		_target_tween = null
-	_sprite.flash = 0.0
+	_body.set("flash", 0.0)
 	if targeted:
 		_target_tween = create_tween().set_loops()
-		_target_tween.tween_property(_sprite, "flash", 0.35, 0.35)
-		_target_tween.tween_property(_sprite, "flash", 0.0, 0.35)
+		_target_tween.tween_property(_body, "flash", 0.35, 0.35)
+		_target_tween.tween_property(_body, "flash", 0.0, 0.35)
 
 
 ## Matches the tint to the unit's state: shattered, winding up, or knocked out.
@@ -119,7 +170,26 @@ func sync_state() -> void:
 		tint = SHATTERED_TINT
 	elif unit.charge_move != "":
 		tint = CHARGING_TINT
-	_sprite.modulate = tint
+	if _model != null:
+		_model.tint = tint
+	else:
+		_sprite.modulate = tint
+
+
+# Sprites have no actions; only models play them.
+func _play(action: String) -> void:
+	if _model != null:
+		_model.play(action)
+
+
+# Once a one-off action ends, the model goes back to its battle stance
+# (unless something else started meanwhile).
+func _back_to_ready_after(action: String) -> void:
+	if _model == null:
+		return
+	await get_tree().create_timer(_model.action_length(action)).timeout
+	if is_instance_valid(_model) and _model.current_action() == action and unit.is_alive():
+		_model.play("ready")
 
 
 func _make_blob_shadow() -> Decal:

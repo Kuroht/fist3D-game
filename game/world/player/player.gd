@@ -10,10 +10,17 @@ extends CharacterBody3D
 ## Click-to-walk stops this close to the clicked point.
 @export var arrive_distance: float = 0.12
 
-@onready var _sprite: CharacterSprite3D = $Sprite
+## Tobin's 3D model; it turns to where he walks and plays walk or idle.
+var _model: ToonCharacter
 
 ## Where a mouse click asked us to walk to. null = no click target.
 var _click_target: Variant = null
+
+
+func _ready() -> void:
+	_model = ToonCharacter.create("tobin")
+	_model.name = "Model"
+	add_child(_model)
 
 
 ## Hides and freezes the explorer while a battle is staged, and brings it back.
@@ -28,7 +35,7 @@ func set_frozen(frozen: bool) -> void:
 	set_process_unhandled_input(not frozen)
 	_click_target = null
 	if frozen:
-		_sprite.show_movement(Vector2.ZERO, 0.0)
+		_model.show_movement(Vector2.ZERO, 0.0)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -46,7 +53,7 @@ func _physics_process(delta: float) -> void:
 	# Give up on a click target we can't reach (we're pushing into a wall).
 	if _click_target != null and global_position.distance_to(position_before) < walk_speed * delta * 0.2:
 		_click_target = null
-	_sprite.show_movement(direction, delta)
+	_model.show_movement(direction, delta)
 
 
 # Keyboard and gamepad win over a click target. Returns x = right, y = towards camera.

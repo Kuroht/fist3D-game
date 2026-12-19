@@ -72,6 +72,30 @@ func test_movement_works_on_keyboard_gamepad_and_mouse() -> void:
 	check(has_mouse, "walk_to_click uses the mouse")
 
 
+func test_toon_character_turns_and_walks() -> void:
+	var character := ToonCharacter.create("tobin")
+	_tree().root.add_child(character)
+	check_equal(character.current_action(), "idle", "starts idle")
+	character.show_movement(Vector2.LEFT, 1.0)
+	check_equal(character.current_action(), "walk", "walks while moving")
+	check(absf(character.rotation.y + PI / 2.0) < 0.001, "turned to face left")
+	character.show_movement(Vector2.ZERO, 1.0)
+	check_equal(character.current_action(), "idle", "idle when stopped")
+	character.free()
+
+
+func test_toon_characters_load_at_their_height() -> void:
+	for look_id: String in CharacterLooks.LOOKS:
+		var character := ToonCharacter.create(look_id)
+		_tree().root.add_child(character)
+		var top := 0.0
+		for mesh: MeshInstance3D in character.find_children("*", "MeshInstance3D", true, false):
+			top = maxf(top, (mesh.global_transform * mesh.get_aabb()).end.y)
+		check(absf(top - float(CharacterLooks.LOOKS[look_id]["height"])) < 0.05, "%s stands %.2f tall" % [look_id, top])
+		check(character.action_length("attack") > 0.0, look_id + " has an attack")
+		character.free()
+
+
 func test_character_sprite_faces_where_it_walks() -> void:
 	var sprite := CharacterSprite3D.new()
 	sprite.texture = load("res://game/art/characters/tobin.png")

@@ -11,6 +11,7 @@
     "balance": "node tools/compare_balance.js",
     "screenshot": "node tools/screenshot.js",
     "game": "node tools/run_game.js",
-    "export": "node tools/export.js"
+    "export": "node tools/export.js",
+    "models": "node tools/import_models.js"
   }
 }

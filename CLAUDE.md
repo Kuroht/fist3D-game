@@ -69,7 +69,22 @@ its room, stronger home monsters via `Battle`'s `depth`). Won, it joins the towe
   `CURRENT_VERSION` and add a migration step; old saves must keep loading.
 - Full play with keyboard, mouse and gamepad (use input actions, not raw keys).
 
-## Look: HD-2D (the cellar is the template)
+## Characters in 3D (milestone 14, `docs/look-and-feel-plan.md`)
+
+The look is moving from pixel sprites to 3D toon characters (cel shading,
+bold outlines; the user named Persona as the feel). `game/characters/`:
+`CharacterLooks` lists each look (model parts, tints, height, action ->
+animation), `ToonCharacter` builds one (parts joined on one skeleton,
+`BodyCut` keeps only a base body's head under an outfit, `ToonMaterials`
+for toon shading plus an inverted-hull outline) and plays actions ("idle",
+"walk", "ready", "attack", "cast", "hit", "fall"). Tobin (the `Player` and in
+battle) and the Gloop are 3D; every other unit keeps its sprite until
+milestone 19. `BattleUnitView` and `Encounter` use a model whenever
+`CharacterLooks.has_look(id)`. Models are the CC0 Quaternius packs, copied by
+`npm run models` from the zips in `F:/Assets` (`ASSETS` to change). Godot's
+importer drops the `_Loop` suffix from animation names.
+
+## Look: HD-2D (the cellar is the template; being replaced, see above)
 
 Pixel-art sprites in lit 3D dioramas. Every floor's room inherits
 `game/world/rooms/room_shell.tscn` (walls, doorway, stairs, fence, player, camera,
@@ -206,6 +221,7 @@ another one. All commands run from the project folder:
 | `npm run golden`                 | Re-records `tests/golden/*.json` from the JS reference     |
 | `npm run balance`                | Runs the balance bot in Node and Godot, compares win rates; then rules v2 next to them |
 | `npm run game`                   | Starts the game                                             |
+| `npm run models`                 | Copies the Quaternius character models from the pack zips |
 | `npm run export`                 | Builds `builds/windows/Lanternspire.exe` (needs Godot's export templates) |
 | `npm run screenshot -- name.png` | Starts the game, saves `screenshots/name.png`, quits       |
 |   `... --hold=move_left --frames=90` | Holds input actions first (to check walking)          |

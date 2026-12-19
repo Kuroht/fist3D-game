@@ -47,8 +47,11 @@ static func frame_grid(unit: Unit) -> Vector2i:
 	return Vector2i(2, 1)
 
 
-## Height of one frame in world units (for placing things above the head).
+## Height in world units (for placing things above the head): a 3D look's
+## height, or one sprite frame's.
 static func height(unit: Unit) -> float:
+	if CharacterLooks.has_look(unit.art):
+		return float(CharacterLooks.LOOKS[unit.art]["height"])
 	var sheet := texture(unit)
 	return sheet.get_height() / float(frame_grid(unit).y) * PixelArt.PIXEL_SIZE
 

@@ -24,6 +24,21 @@ The window frames come from one outside pack (below).
   between chambers. https://kenney.nl/assets/modular-dungeon-kit
 
 The models used are in `game/art/models/kenney/` with each pack's licence.
+
+## Characters (3D)
+
+All by Quaternius (quaternius.com), CC0. Copied from the pack zips into
+`game/art/models/quaternius/` by `npm run models`, with the packs' licences;
+`game/characters/` builds, toon-shades and animates them.
+
+- **Universal Base Characters** (Standard): bodies and hairstyles.
+  https://quaternius.itch.io/universal-base-characters
+- **Modular Character Outfits - Fantasy** (Standard): peasant and ranger outfits.
+  https://quaternius.itch.io/modular-character-outfits-fantasy
+- **Universal Animation Library** (Standard): the human animations.
+  https://quaternius.itch.io/universal-animation-library
+- **LowPoly Animated Monsters**: slime, bat, dragon, skeleton.
+  https://quaternius.itch.io/lowpoly-animated-monsters
 `game/world/props/kenney_pixel.gdshader` re-skins them to match the pixel art.
 
 ## Sound and music

@@ -7,7 +7,7 @@ extends RefCounted
 
 const BATTLE_STAGE := preload("res://game/battle/battle_stage.tscn")
 ## The camera moves in this close for battles.
-const BATTLE_CAMERA_DISTANCE := 14.0
+const BATTLE_CAMERA_DISTANCE := 16.0  # far enough for a full party of tall heroes
 const CAMERA_MOVE_SECONDS := 0.6
 
 

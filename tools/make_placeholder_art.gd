@@ -6,146 +6,6 @@ extends SceneTree
 
 const ART_DIR := "res://game/art"
 
-## Tobin's palette (amber coat, red scarf). Each letter in the drawings below is one of these colours.
-const HERO_PALETTE: Dictionary[String, Color] = {
-	"o": Color("211a1f"),  # outline
-	"h": Color("8c4526"),  # hair
-	"s": Color("f4c7a0"),  # skin
-	"e": Color("262033"),  # eyes
-	"r": Color("c9433a"),  # scarf
-	"c": Color("a85a2a"),  # coat (warm, unlike Sefa's blue)
-	"d": Color("74391a"),  # coat shade
-	"b": Color("5a3820"),  # belt
-	"p": Color("4c4550"),  # trousers
-	"k": Color("3f291a"),  # boots
-}
-
-## Maren: the same shape as Tobin with a steel helmet, grey mail and a red tabard.
-const MAREN_PALETTE: Dictionary[String, Color] = {
-	"o": Color("1c1a1f"),
-	"h": Color("8d939c"),  # helmet
-	"s": Color("d9a27c"),
-	"e": Color("1c1a24"),
-	"r": Color("9c2f2a"),  # tabard
-	"c": Color("6b6f78"),  # mail
-	"d": Color("4a4d55"),
-	"b": Color("3a2a1c"),
-	"p": Color("3d3a44"),
-	"k": Color("2e2218"),
-}
-
-## Sefa, the frost healer: a pale hood, a deep blue coat and a white scarf.
-const SEFA_PALETTE: Dictionary[String, Color] = {
-	"o": Color("1a1c24"),
-	"h": Color("c9d8e6"),  # hood
-	"s": Color("e8b896"),
-	"e": Color("1c2030"),
-	"r": Color("f0f4f8"),  # scarf
-	"c": Color("2e4f8c"),  # coat
-	"d": Color("1f3766"),
-	"b": Color("6a8ab0"),
-	"p": Color("3a3f55"),
-	"k": Color("2a2430"),
-}
-
-## Adventurers who visit the tower: the hero shape in three outfits.
-const ADVENTURER_PALETTES: Array[Dictionary] = [
-	{
-		"o": Color("1c1a1a"), "h": Color("4a3020"), "s": Color("e0b088"), "e": Color("1c1a24"),
-		"r": Color("d8b040"), "c": Color("3f7a3a"), "d": Color("2c5628"), "b": Color("5a3820"),
-		"p": Color("5a4a38"), "k": Color("3a2818"),
-	},
-	{
-		"o": Color("1c1a22"), "h": Color("e8d070"), "s": Color("f0c8a8"), "e": Color("1c1a24"),
-		"r": Color("e0e0f0"), "c": Color("6a3a8a"), "d": Color("4a2866"), "b": Color("c0a040"),
-		"p": Color("3a3048"), "k": Color("2a2030"),
-	},
-	{
-		"o": Color("1e1614"), "h": Color("2a2020"), "s": Color("b07a58"), "e": Color("1c1a24"),
-		"r": Color("3a8a8a"), "c": Color("a8682a"), "d": Color("7a4a1c"), "b": Color("3a2a1c"),
-		"p": Color("4c4038"), "k": Color("2e2218"),
-	},
-]
-
-# Heroes, 16 x 24 pixels per frame. Rows 0-17 are the body, 18-23 the legs.
-const HERO_FRONT_BODY: Array[String] = [
-	"................",
-	"......oooo......",
-	".....ohhhho.....",
-	"....ohhhhhho....",
-	"....ohhhhhho....",
-	"....ohssssho....",
-	"....osesseso....",
-	"....osssssso....",
-	".....orrrro.....",
-	"....orrrrrro....",
-	"...occcccccco...",
-	"..odccccccccdo..",
-	"..odccccccccdo..",
-	"..osbbbbbbbbso..",
-	"...occcccccco...",
-	"...odccccccdo...",
-	"....oddddddo....",
-	"....oppppppo....",
-]
-const HERO_BACK_HEAD: Array[String] = [
-	"....ohhhhhho....",
-	"....ohhhhhho....",
-	"....ohhhhhho....",
-]
-const HERO_SIDE_BODY: Array[String] = [
-	"................",
-	"......oooo......",
-	".....ohhhho.....",
-	"....ohhhhhho....",
-	"....ohhhhhho....",
-	"....ohhhssso....",
-	"....ohhhsseo....",
-	"....ohhsssso....",
-	".....orrrro.....",
-	"....orrrrrro....",
-	"....occcccco....",
-	"....occdccco....",
-	"....occdccco....",
-	"....obbsbbbo....",
-	"....occcccco....",
-	"....odccccdo....",
-	"....oddddddo....",
-	"....oppppppo....",
-]
-const HERO_FRONT_LEGS_STAND: Array[String] = [
-	"....oppooppo....",
-	"....oppooppo....",
-	"....oppooppo....",
-	"....okkookko....",
-	"...okkkookkko...",
-	"...oooo..oooo...",
-]
-const HERO_FRONT_LEGS_STEP: Array[String] = [
-	"....oppooppo....",
-	"....oppooppo....",
-	"....okkooppo....",
-	"...okkkooppo....",
-	"...oooo.okkko...",
-	"........oooo....",
-]
-const HERO_SIDE_LEGS_STAND: Array[String] = [
-	".....oppppo.....",
-	".....oppppo.....",
-	".....oppppo.....",
-	".....okkkko.....",
-	".....okkkkko....",
-	".....oooooo.....",
-]
-const HERO_SIDE_LEGS_STEP: Array[String] = [
-	".....oppppo.....",
-	"....oppo.oppo...",
-	"....oppo..oppo..",
-	"...okkko..okkko.",
-	"...oooo....oooo.",
-	"................",
-]
-
 const LANTERN_PALETTE: Dictionary[String, Color] = {
 	"o": Color("2a2226"),
 	"y": Color("ffbe55"),
@@ -188,13 +48,11 @@ var _force := false
 
 func _initialize() -> void:
 	_force = OS.get_cmdline_user_args().has("--force")
-	_save(_hero_sheet(HERO_PALETTE, HeroGear.TOBIN), "characters/tobin.png")
-	_save(_hero_sheet(MAREN_PALETTE, HeroGear.MAREN), "characters/maren.png")
-	_save(_hero_sheet(SEFA_PALETTE, HeroGear.SEFA), "characters/sefa.png")
-	for number: int in ADVENTURER_PALETTES.size():
-		var palette: Dictionary[String, Color] = {}
-		palette.assign(ADVENTURER_PALETTES[number])
-		_save(_hero_sheet(palette), "characters/adventurer_%d.png" % (number + 1))
+	_save(HeroArt.sheet(HeroArt.TOBIN), "characters/tobin.png")
+	_save(HeroArt.sheet(HeroArt.MAREN), "characters/maren.png")
+	_save(HeroArt.sheet(HeroArt.SEFA), "characters/sefa.png")
+	for number: int in HeroArt.ADVENTURERS.size():
+		_save(HeroArt.sheet(HeroArt.ADVENTURERS[number]), "characters/adventurer_%d.png" % (number + 1))
 	_save(CreatureArt.gloop_sheet(), "foes/gloop.png")
 	_save(MonsterArt.capling(), "foes/capling.png")
 	_save(MonsterArt.pagewing(), "foes/pagewing.png")
@@ -279,39 +137,6 @@ func _draw_rows(image: Image, rows: Array[String], palette: Dictionary[String, C
 			var letter := rows[y][x]
 			if letter != ".":
 				image.set_pixel(left + x, top + y, palette[letter])
-
-
-# 4 frames (stand, step, stand, step mirrored) x 3 rows (front, back, side).
-# The game flips the side row for walking left.
-# `gear` (HeroGear) is drawn on top: what makes each hero's silhouette theirs.
-func _hero_sheet(palette: Dictionary[String, Color], gear: Dictionary = {}) -> Image:
-	var image := Image.create_empty(64, 72, false, Image.FORMAT_RGBA8)
-	var back_body := HERO_FRONT_BODY.duplicate()
-	for row: int in HERO_BACK_HEAD.size():
-		back_body[5 + row] = HERO_BACK_HEAD[row]
-	var bodies: Array = [HERO_FRONT_BODY, back_body, HERO_SIDE_BODY]
-	var front_legs: Array = [HERO_FRONT_LEGS_STAND, HERO_FRONT_LEGS_STEP, HERO_FRONT_LEGS_STAND, _mirror(HERO_FRONT_LEGS_STEP)]
-	var side_legs: Array = [HERO_SIDE_LEGS_STAND, HERO_SIDE_LEGS_STEP, HERO_SIDE_LEGS_STAND, HERO_SIDE_LEGS_STEP]
-	for direction: int in 3:
-		for frame: int in 4:
-			var legs: Array[String] = []
-			legs.assign(side_legs[frame] if direction == 2 else front_legs[frame])
-			var body: Array[String] = []
-			body.assign(bodies[direction])
-			# Step frames bob down one pixel, which sells the walk.
-			var bob := 1 if frame % 2 == 1 else 0
-			_draw_rows(image, body, palette, frame * 16, direction * 24 + bob)
-			_draw_rows(image, legs.slice(bob), palette, frame * 16, direction * 24 + 18 + bob)
-			if not gear.is_empty():
-				HeroGear.draw(image, gear[["front", "back", "side"][direction]], frame * 16, direction * 24 + bob)
-	return image
-
-
-func _mirror(rows: Array[String]) -> Array[String]:
-	var mirrored: Array[String] = []
-	for row: String in rows:
-		mirrored.append(row.reverse())
-	return mirrored
 
 
 # Mossy flagstones: 16 x 16 pixel stones (one per world unit).

@@ -32,7 +32,8 @@ static func speaker_portrait(speaker_id: String) -> AtlasTexture:
 	var atlas := AtlasTexture.new()
 	if ResourceLoader.exists(HERO_PATH % speaker_id):
 		atlas.atlas = load(HERO_PATH % speaker_id) as Texture2D
-		atlas.region = Rect2(0, 0, 16, 24)
+		# The first frame of the 4 x 3 sheet: standing, facing the camera.
+		atlas.region = Rect2(0, 0, atlas.atlas.get_width() / float(CharacterSprite3D.FRAMES_PER_ROW), atlas.atlas.get_height() / 3.0)
 	else:
 		atlas.atlas = monster_texture(speaker_id)
 		atlas.region = Rect2(0, 0, atlas.atlas.get_width() / 2.0, atlas.atlas.get_height())

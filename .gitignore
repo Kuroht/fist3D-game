@@ -6,3 +6,6 @@ tools/generated/
 screenshots/
 builds/
 node_modules/
+
+# Python caches from the Blender scripts.
+__pycache__/

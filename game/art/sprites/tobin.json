@@ -1,0 +1,67 @@
+{
+  "cell": 96,
+  "columns": 8,
+  "fps": 10,
+  "rows": {
+    "idle_down": {
+      "row": 0,
+      "frames": 6,
+      "loop": true
+    },
+    "idle_up": {
+      "row": 1,
+      "frames": 6,
+      "loop": true
+    },
+    "idle_side": {
+      "row": 2,
+      "frames": 6,
+      "loop": true
+    },
+    "walk_down": {
+      "row": 3,
+      "frames": 8,
+      "loop": true
+    },
+    "walk_up": {
+      "row": 4,
+      "frames": 8,
+      "loop": true
+    },
+    "walk_side": {
+      "row": 5,
+      "frames": 8,
+      "loop": true
+    },
+    "ready_side": {
+      "row": 6,
+      "frames": 6,
+      "loop": true
+    },
+    "attack_side": {
+      "row": 7,
+      "frames": 8,
+      "loop": false
+    },
+    "cast_side": {
+      "row": 8,
+      "frames": 8,
+      "loop": false
+    },
+    "hit_side": {
+      "row": 9,
+      "frames": 4,
+      "loop": false
+    },
+    "fall_side": {
+      "row": 10,
+      "frames": 6,
+      "loop": false
+    },
+    "cheer_side": {
+      "row": 11,
+      "frames": 8,
+      "loop": true
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "_comment": "Characters rendered into sprites by npm run sprites. Paths are under game/art/models/quaternius/. parts: the base body, then outfit and hair (humans) or one monster model. body_shows: bones whose part of the base body stays visible (an outfit covers the rest). hidden: outfit meshes left off. colours: mesh name part -> tint [r, g, b] multiplied in, and/or hue [hue shift -0.5..0.5, saturation x, brightness x]. scale_bones: bone -> size (big-head proportions). height_px: how tall the character stands in the sprite.",
+  "human": {
+    "animations": "animations/UAL1_Standard.glb",
+    "body_shows": ["Head", "neck_01", "lowerarm", "hand", "thumb", "index", "middle", "ring", "pinky"],
+    "scale_bones": {"Head": 1.9, "hand_l": 1.35, "hand_r": 1.35},
+    "actions": {
+      "idle": ["Idle_Loop", 6, true],
+      "walk": ["Walk_Loop", 8, true],
+      "ready": ["Sword_Idle", 6, true],
+      "attack": ["Sword_Attack", 8, false],
+      "cast": ["Spell_Simple_Shoot", 8, false],
+      "hit": ["Hit_Chest", 4, false],
+      "fall": ["Death01", 6, false],
+      "cheer": ["Dance_Loop", 8, true]
+    }
+  },
+  "looks": {
+    "tobin": {
+      "kind": "human",
+      "parts": ["bodies/Superhero_Male_FullBody.gltf", "outfits/Male_Peasant.gltf", "hair/Hair_SimpleParted.gltf"],
+      "hidden": [],
+      "colours": {"Hair": {"tint": [1.25, 0.55, 0.3]}, "Eyebrows": {"tint": [0.6, 0.3, 0.18]}},
+      "height_px": 72
+    }
+  }
+}

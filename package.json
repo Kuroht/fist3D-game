@@ -12,6 +12,7 @@
     "screenshot": "node tools/screenshot.js",
     "game": "node tools/run_game.js",
     "export": "node tools/export.js",
-    "models": "node tools/import_models.js"
+    "models": "node tools/import_models.js",
+    "sprites": "node tools/blender.js render_sprites.py"
   }
 }

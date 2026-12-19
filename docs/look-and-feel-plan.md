@@ -1,26 +1,34 @@
 # Lanternspire 3: look and feel plan
 
 Milestones 1-13 made the rules, the tower and the story. This plan changes
-how the game looks and plays moment to moment. The target is a stylish,
-high-contrast JRPG look (the user named Persona as the feel to aim for):
-3D characters with toon (cel) shading and bold outlines, dungeons to explore,
-flashy turn-based battles and a graphic UI. We follow the genre's habits; we
-copy no game's art, UI, names, maps or music.
+how the game looks, first. The target is the HD-2D JRPG look the user showed
+in reference screenshots: detailed pixel-art characters with big heads and
+lots of animation, standing in rich, lit 3D scenes (real textures, plants,
+light shafts, mist, strong blur at the frame's edges), a clean translucent
+battle UI, and large portraits in conversations. We follow the genre's
+habits; we copy no game's art, UI, names, maps or music.
 
 The rules (`sim/`), the tower management and the story stay as they are.
 
-## What changes
+## Free art only
 
-- **Characters are 3D models**, not pixel sprites. They come from the CC0
-  Quaternius packs (rigged on one shared skeleton, so one animation library
-  drives every human): Universal Base Characters, Modular Character Outfits
-  - Fantasy, Universal Animation Library, and LowPoly Animated Monsters.
-  `game/characters/` builds them: body, outfit and hair parts, recoloured per
-  character, toon shaded with an outline.
-- **The pixel rule goes.** The "16 pixels per world unit" look and the
-  pixel-art sprites are replaced step by step; rooms are restyled to match
-  the toon characters (milestone 19).
-- **The UI gets a bolder, graphic style** (milestone 18).
+The user chose free art only. No free pack offers a matching cast of
+detailed, animated battle sprites, so we make our own from 3D:
+
+- **Characters:** the CC0 Quaternius models (bodies, outfits, hair, the
+  animation library, monsters) are edited and rendered in **Blender**, run by
+  scripts from the command line: big-head proportions, recoloured outfits,
+  weapons in hand, then rendered as pixel art (fixed palette, flat light
+  bands, a clean outline from the model's edges), about 70 px tall, with
+  idle, walk, attack, cast, hurt, fall and victory animations.
+- **Portraits:** close-up renders of the same models with painterly toon shading.
+- **Scenes:** CC0 textures from Poly Haven and plants and rocks from the
+  Quaternius Stylized Nature MegaKit (each to be approved before adding).
+
+It will look like good pixel art made from 3D, not hand-drawn pixel art.
+
+Milestone 14 (Tobin, Maren, Sefa and the Gloop as 3D toon models) becomes the
+source for the sprites; in the game they go back to being sprites.
 
 ## Milestones
 
@@ -28,18 +36,10 @@ Each one ends as before: tests, screenshots, commit, then wait for you.
 
 | #  | Milestone          | Done when |
 |----|--------------------|-----------|
-| 14 | Toon characters    | Tobin walks the rooms and fights as an animated 3D toon model, and the Gloop fights as one; the other units keep their sprites for now |
-| 15 | Dungeon floors     | Each floor is a branching dungeon: rooms joined north, south, east and west, with dead ends, a chest room, a stairs room and a minimap. Generated from room pieces, so new floors are generated too |
-| 16 | Exploring          | Free 3D walking with the camera behind the party; monsters wander the halls and a fight starts on touch; doors, levers and treasure in side rooms |
-| 17 | Battle staging     | Battles get their own arena: party and foes facing off, camera cuts per turn, a turn order bar, attack/cast/hurt/KO animations, hit sparks, damage numbers; Tobin's cheats get a full-screen moment |
-| 18 | Graphic UI         | Menus, battle commands and the tower screen redrawn in a bold, high-contrast style of our own |
-| 19 | Everyone in 3D     | Every hero, monster, resident and adventurer as a toon model; rooms and props restyled to match |
+| 15 | Sprite pipeline    | A Blender script turns a character look into a pixel-art sprite sheet and a portrait; Tobin, Maren, Sefa and the Gloop are in the game as the new sprites |
+| 16 | Visual slice       | The cellar and one battle at the target quality: new textures and plants, light shafts, mist, edge blur; the battle in our own translucent UI (turn order on top, commands on the right, party cards at the bottom); one conversation with a large portrait |
+| 17 | Everyone           | Every hero, monster, resident and adventurer as new sprites |
+| 18 | Every room         | The other rooms and the tower screen restyled like the slice |
+| 19 | Dungeons           | Branching dungeon floors to explore, monsters that wander and start fights on touch |
 
-The battle rules don't change: weaknesses, guard breaks and spending
-flames for stronger actions are already the genre's core.
-
-## Monsters
-
-The Quaternius monster pack has a slime, a bat, a dragon and a skeleton, each
-with idle/walk/attack/death animations. Monsters it doesn't cover will need
-another CC0 pack (asked for before adding) or a recoloured stand-in.
+The battle rules don't change.

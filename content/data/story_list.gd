@@ -72,6 +72,9 @@ const TALKS: Dictionary[String, Array] = {
 const CLAIM_CARD: Array = ["The tower is yours.", ["Every floor you climbed is now a floor you run.", "A quiet life, at last. Probably."], "Run the tower"]
 const ENDING_CARD: Array = ["The bell is silent.", ["Two lamps are lit on the horizon. Somewhere out there, a third one should be.", "Tobin is still growing, and so is the tower."], "Back to Lanternspire"]
 
+## After winning a floor by diving (Growth).
+const GROWTH_CARD: Array = ["The tower grows.", ["A new floor joins Lanternspire, ready to build on.", "Above it, another is already taking shape."], "Back to the tower"]
+
 static var _talks: Dictionary[String, Conversation] = {}
 
 

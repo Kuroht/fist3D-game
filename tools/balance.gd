@@ -13,6 +13,10 @@ const MANAGE_DAYS: Array[int] = [1, 4, 7, 10]
 
 ## Rules v2 on? Off by default so the output matches reference/balance.js.
 var _cheats: bool = OS.get_cmdline_user_args().has("--cheats")
+## Rules v2: after the expedition, how deep one dive gets after this many
+## days of running the tower, and the deepest floor tried.
+const DIVE_DAYS: Array[int] = [15, 30]
+const DIVE_DEPTHS := 6
 
 
 class FightResult:
@@ -94,10 +98,32 @@ func _play_run(run: int, smart: bool, rows: Dictionary[String, Row]) -> void:
 		summary.rounds = last.rounds
 		summary.hp = last.hp
 		_add(rows, "expedition after %dd" % days, summary, copy.level)
+	if _cheats:
+		_dive_rows(state, rng, smart, rows)
 
 
-func _fight(state: GameState, foe_ids: Array[String], rng: Rng, smart: bool, toll: bool) -> FightResult:
-	var battle := Battle.new(state, foe_ids, rng, toll)
+# Rules v2: the tower grown by diving (Growth). The bot runs the tower, wins
+# the expedition, then dives floor after floor in one go until it loses.
+func _dive_rows(state: GameState, rng: Rng, smart: bool, rows: Dictionary[String, Row]) -> void:
+	for days: int in DIVE_DAYS:
+		var copy := SaveCodec.copy(state)
+		TowerBot.manage(copy, days)
+		copy.won = true
+		var still_winning := true
+		for depth: int in range(1, DIVE_DEPTHS + 1):
+			var summary := FightResult.new()
+			if still_winning:
+				PartyRules.rest(copy)
+				for fight: FightDef in Growth.floor_def(depth).fights:
+					var result := _fight(copy, fight.foe_ids, rng, smart, false, depth)
+					still_winning = still_winning and result.win
+					summary = result
+			summary.win = still_winning
+			_add(rows, "dive %d after %dd" % [depth, days], summary, copy.level)
+
+
+func _fight(state: GameState, foe_ids: Array[String], rng: Rng, smart: bool, toll: bool, depth: int = 0) -> FightResult:
+	var battle := Battle.new(state, foe_ids, rng, toll, depth)
 	var turns := 0
 	while not battle.is_over() and turns < MAX_TURNS:
 		battle.advance()

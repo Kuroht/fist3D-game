@@ -27,7 +27,7 @@ static func resident_place(state: GameState, resident: Resident) -> String:
 		return "In the party"
 	if resident.floor_index == Resident.NOWHERE:
 		return "No floor yet"
-	return Content.data().floors[resident.floor_index].display_name
+	return Growth.floor_at(resident.floor_index).display_name
 
 
 ## How close a resident is to evolving, or "" once it has.

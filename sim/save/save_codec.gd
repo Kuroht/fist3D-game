@@ -4,7 +4,7 @@
 class_name SaveCodec
 extends RefCounted
 
-const CURRENT_VERSION := 6
+const CURRENT_VERSION := 7
 
 
 ## Writes the save to a file, usually under user:// (the player's data folder).
@@ -87,6 +87,7 @@ static func to_dict(state: GameState) -> Dictionary:
 		"equipment": state.equipment.duplicate(),
 		"equipped": state.equipped.duplicate(true),
 		"buildings": state.buildings.duplicate(),
+		"grown_floors": state.grown_floors,
 	}
 
 
@@ -135,6 +136,7 @@ static func from_dict(saved: Dictionary) -> GameState:
 		state.known_weaknesses[foe_id] = _text_list(known[foe_id])
 	state.cheats = bool(data.get("cheats", true))
 	_read_equipment(state, data)
+	state.grown_floors = int(data.get("grown_floors", 0))
 	var saved_buildings: Dictionary = data.get("buildings", {})
 	for plot_key: String in saved_buildings:
 		if BuildingList.building(str(saved_buildings[plot_key])) != null:
@@ -178,6 +180,10 @@ static func _migrate(data: Dictionary) -> Dictionary:
 	if version == 5:
 		data["buildings"] = {}
 		version = 6
+	# Version 7 added floors grown on top of the tower; older saves have none.
+	if version == 6:
+		data["grown_floors"] = 0
+		version = 7
 	data["version"] = version
 	return data
 

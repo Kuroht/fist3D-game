@@ -88,7 +88,7 @@ static func adventurers_on(state: GameState, floor_index: int, forecast: Forecas
 
 # Every plot of the floor: its building, or an empty plot with a sign.
 func _add_plots(state: GameState, floor_index: int) -> void:
-	var floor_def := Content.data().floors[floor_index]
+	var floor_def := Growth.floor_at(floor_index)
 	var tint := ChamberDressing.tint(floor_def.theme)
 	for plot: int in Buildings.plot_count(state, floor_index):
 		var look := BuildingLook.make(Buildings.on_plot(state, floor_index, plot), "Empty plot %d" % (plot + 1), tint)

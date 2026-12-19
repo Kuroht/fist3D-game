@@ -32,6 +32,18 @@ static func state_at_floor(target_floor: int, rng: Rng) -> GameState:
 	return state
 
 
+## A tower whose expedition is won, with grown floors (debug: "--dive",
+## "--grown=N"). The bot runs it for some days first.
+static func state_after_expedition(days: int, grown: int) -> GameState:
+	var state := GameState.skip_to_tower()
+	TowerBot.manage(state, days)
+	state.event_day = 0
+	state.won = true
+	for floor_number: int in grown:
+		Growth.claim_floor(state)
+	return state
+
+
 ## The tower run by the bot for some days, then the expedition played up to a floor.
 static func state_on_expedition(target_floor: int, rng: Rng, days: int = EXPEDITION_DAYS) -> GameState:
 	var state := GameState.skip_to_tower()
@@ -52,6 +64,8 @@ static func state_on_expedition(target_floor: int, rng: Rng, days: int = EXPEDIT
 ## not on this floor, the bot plays up to it. Returns the floor to show (an
 ## expedition room serves every expedition floor, so it takes the save's).
 static func prepare_room(room_floor: int, expedition_room: bool) -> int:
+	if Growth.diving(Session.state):
+		return Session.state.floor_index
 	if expedition_room:
 		if not Climb.on_expedition(Session.state):
 			Session.state = state_on_expedition(0, Session.rng)
@@ -75,7 +89,7 @@ static func apply_fight_options(state: GameState) -> void:
 
 static func _win_next_fight(state: GameState, rng: Rng) -> void:
 	for attempt: int in MAX_TRIES:
-		var battle := Battle.new(state, Climb.next_foes(state), rng, Climb.bell_tolls(state))
+		var battle := Battle.new(state, Climb.next_foes(state), rng, Climb.bell_tolls(state), Climb.foe_depth(state))
 		while not battle.is_over():
 			battle.advance()
 			if battle.actor == null:

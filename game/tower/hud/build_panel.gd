@@ -21,7 +21,7 @@ var _floor_index: int = 0
 func open_for(state: GameState, floor_index: int) -> void:
 	_state = state
 	_floor_index = floor_index
-	start("Build on the " + Content.data().floors[floor_index].display_name)
+	start("Build on the " + Growth.floor_at(floor_index).display_name)
 	add_line("Buildings make something every day. A resident on this floor who likes the work makes it produce 50% more.", 15, NOTE_COLOR)
 	for plot: int in Buildings.plot_count(state, floor_index):
 		var building_id := Buildings.on_plot(state, floor_index, plot)
@@ -39,7 +39,7 @@ func close() -> void:
 
 # One plot: what stands there, and what could.
 func _show_plot(plot: int) -> void:
-	look_at.emit(FloorMap.plot_chamber(Content.data().floors[_floor_index].fights.size(), plot))
+	look_at.emit(FloorMap.plot_chamber(Growth.floor_at(_floor_index).fights.size(), plot))
 	var current := Buildings.on_plot(_state, _floor_index, plot)
 	start("Plot %d" % (plot + 1))
 	if current != "":

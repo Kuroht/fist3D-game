@@ -124,7 +124,7 @@ func _shown_areas() -> Array[AreaDef]:
 # floor the save is on.
 func _shown_floor() -> FloorDef:
 	if tower_mode:
-		return Content.data().floors[floor_index]
+		return Growth.floor_at(floor_index)
 	return Climb.floor_def(Session.state)
 
 
@@ -182,7 +182,8 @@ func _arrive() -> void:
 		place = "%s, floor %d" % [Content.data().expedition.display_name, floor_index + 1]
 	_hud.show_floor_title(place, floor_def.display_name)
 	Session.save()
-	await _talk(arrival_talk)
+	if not Growth.diving(Session.state):  # grown floors borrow a room, not its talk
+		await _talk(arrival_talk)
 	_show_explore_hints()
 	if DebugArgs.has("start-battle"):
 		start_next_fight()
@@ -295,6 +296,7 @@ func _retreat() -> void:
 # the game moves on to running it (Session opens the tower screen).
 func _finish_climb() -> void:
 	var was_expedition := Climb.on_expedition(Session.state)
+	var was_dive := Growth.diving(Session.state)
 	Climb.finish(Session.state)
 	Session.save()
 	_player.set_frozen(true)
@@ -304,7 +306,9 @@ func _finish_climb() -> void:
 		tween.tween_property(key_light, "light_energy", key_light.light_energy * 3.0, 1.2)
 		tween.tween_property(key_light, "light_energy", key_light.light_energy * 1.5, 1.0)
 		await tween.finished
-	if was_expedition:
+	if was_dive:
+		_show_end_card(StoryList.GROWTH_CARD)
+	elif was_expedition:
 		_show_end_card(StoryList.ENDING_CARD if Session.state.cheats else JS_ENDING_CARD)
 	else:
 		_show_end_card(StoryList.CLAIM_CARD if Session.state.cheats else JS_CLAIM_CARD)

@@ -17,7 +17,7 @@ func _ready() -> void:
 	# "--tower --floor=N" opens on floor N.
 	var floor_text := DebugArgs.value("floor")
 	if floor_text != "":
-		floor_index = clampi(int(floor_text) - 1, 0, Content.data().floors.size() - 1)
+		floor_index = clampi(int(floor_text) - 1, 0, Growth.floor_count(Session.state) - 1)
 	PauseMenu.add_to(self)
 	add_child(hud)
 	hud.floor_step.connect(_on_floor_step)
@@ -49,6 +49,7 @@ func show_floor(index: int) -> void:
 		_room.queue_free()
 	_room = (load(Session.room_path(floor_index)) as PackedScene).instantiate() as Room
 	_room.tower_mode = true
+	_room.floor_index = index  # grown floors share their theme's room
 	add_child(_room)
 	view_chamber = 0
 	hud.show_tower(Session.state, floor_index)
@@ -75,6 +76,9 @@ func end_day() -> void:
 
 ## Asks first, then leaves for the expedition's first floor.
 func _on_set_out() -> void:
+	if Growth.can_dive(Session.state):
+		_dive()
+		return
 	if not Climb.can_set_out(Session.state):
 		return
 	if not await hud.expedition_card.ask(Session.state):
@@ -84,9 +88,18 @@ func _on_set_out() -> void:
 	Session.go_to_current_floor()
 
 
+# Rules v2, after the expedition: asks first, then dives for a new floor.
+func _dive() -> void:
+	if not await hud.expedition_card.ask_dive(Session.state):
+		return
+	Growth.dive(Session.state)
+	Session.save()
+	Session.go_to_current_floor()
+
+
 func _on_floor_step(step: int) -> void:
 	var next := floor_index + step
-	if next >= 0 and next < Content.data().floors.size():
+	if next >= 0 and next < Growth.floor_count(Session.state):
 		show_floor(next)
 
 
@@ -116,7 +129,7 @@ func _redraw() -> void:
 	_room.life.show_floor(Session.state, floor_index)
 
 
-# Debug: "--open=uses|build|build-plot|rank-up|residents|end-day|event|set-out" opens that pop-up (for
+# Debug: "--open=uses|build|build-plot|rank-up|dive|residents|end-day|event|set-out" opens that pop-up (for
 # screenshots). "event" shows the first event in the content.
 func _open_debug_pop_up() -> void:
 	match DebugArgs.value("open"):
@@ -135,6 +148,8 @@ func _open_debug_pop_up() -> void:
 			hud.resident_panel.open_for(Session.state, floor_index)
 		"end-day":
 			end_day()
+		"dive":
+			_on_set_out()
 		"set-out":
 			_on_set_out()
 		"event":

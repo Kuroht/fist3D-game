@@ -8,7 +8,7 @@ signal changed
 
 
 func open_for(state: GameState, floor_index: int) -> void:
-	var floor_def := Content.data().floors[floor_index]
+	var floor_def := Growth.floor_at(floor_index)
 	var current := state.floor_uses[floor_index]
 	var cost := 0 if current == Tower.USE_NONE else Tower.SWAP_COST
 	start("Use for the " + floor_def.display_name)

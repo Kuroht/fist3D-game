@@ -48,7 +48,7 @@ func _add_residents() -> void:
 	if _state.residents.is_empty():
 		add_line("No residents yet.", 15)
 		return
-	var floor_name := Content.data().floors[_floor_index].display_name
+	var floor_name := Growth.floor_at(_floor_index).display_name
 	for resident: Resident in _state.residents:
 		var species := Content.data().species_def(resident.species)
 		var growth := TowerText.growth_text(resident)

@@ -49,7 +49,7 @@ func load_save() -> bool:
 
 ## The room scene for a floor of the home tower, named after its theme.
 func room_path(floor_index: int) -> String:
-	return _room_for_theme(Content.data().floors[floor_index].theme)
+	return _room_for_theme(Growth.floor_at(floor_index).theme)
 
 
 func _room_for_theme(theme: String) -> String:

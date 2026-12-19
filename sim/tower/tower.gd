@@ -249,7 +249,7 @@ static func _floor_yield(state: GameState, floor_index: int, visitors: int) -> F
 	var power := 0
 	for resident: Resident in residents_on(state, floor_index):
 		power += resident_power(resident, use)
-	var fit := FIT_BONUS if Content.data().floors[floor_index].fits == use else 1.0
+	var fit := FIT_BONUS if Growth.floor_at(floor_index).fits == use else 1.0
 	match use:
 		"den":
 			result.essence = JsMath.round_half_up((3 + power * 2 + visitors * 0.7) * fit)

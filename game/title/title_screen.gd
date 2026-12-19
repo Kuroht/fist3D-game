@@ -67,6 +67,16 @@ func _skip_to_debug_floor() -> bool:
 		Session.state = ClimbSkip.state_on_expedition(int(target) - 1 if target != "" else 0, Session.rng, int(days) if days != "" else ClimbSkip.EXPEDITION_DAYS)
 		Session.go_to_current_floor()
 		return true
+	var grown := DebugArgs.value("grown")
+	if DebugArgs.has("dive") or grown != "":
+		# "--dive" starts on the next new floor; "--tower --grown=N" shows N grown floors.
+		Session.autosave = false
+		var dive_days := DebugArgs.value("days")
+		Session.state = ClimbSkip.state_after_expedition(int(dive_days) if dive_days != "" else ClimbSkip.EXPEDITION_DAYS, int(grown))
+		if DebugArgs.has("dive"):
+			Growth.dive(Session.state)
+		Session.go_to_current_floor()
+		return true
 	if DebugArgs.has("tower"):
 		Session.autosave = false
 		Session.state = GameState.skip_to_tower()

@@ -14,7 +14,7 @@ func open_for(state: GameState) -> void:
 	start("Tower rank %d" % state.rank)
 	add_line("Each floor now has room for %d residents." % Tower.slots(state), 17)
 	for area: AreaDef in Areas.opened_by(state, state.rank):
-		var floor_def := Content.data().floors[area.floor_index]
+		var floor_def := Growth.floor_at(area.floor_index)
 		add_line("%s opens on the %s. %s" % [area.display_name, floor_def.display_name, area.description], 16, NOTE_COLOR)
 		add_line("Found: %s. One more plot to build on." % ChestText.describe(Areas.find_list(area)), 15, FIND_COLOR)
 		var chamber := FloorMap.area_chamber(floor_def.fights.size(), Areas.on_floor(state, area.floor_index).find(area))

@@ -56,6 +56,8 @@ var equipment: Array[String] = []
 var equipped: Dictionary[String, Dictionary] = {}
 ## Rules v2: buildings on plots, "floor:plot" -> building id (see Buildings).
 var buildings: Dictionary[String, String] = {}
+## Rules v2: floors added on top of the home tower by diving (see Growth).
+var grown_floors: int = 0
 
 
 ## A brand new game at the bottom of the tower.

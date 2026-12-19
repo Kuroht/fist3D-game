@@ -63,11 +63,14 @@ func show_tower(state: GameState, floor_index: int) -> void:
 	resource_bar.show_state(state)
 	floor_panel.show_floor(state, floor_index, forecast)
 	forecast_panel.show_forecast(state, forecast)
-	_floor_label.text = "Floor %d: %s" % [floor_index + 1, Content.data().floors[floor_index].display_name]
-	set_out_button.disabled = not Climb.can_set_out(state)
-	set_out_button.text = "Carillon conquered" if state.won else "Set out"
+	_floor_label.text = "Floor %d: %s" % [floor_index + 1, Growth.floor_at(floor_index).display_name]
+	# After the expedition (rules v2) the same button dives for a new floor.
+	set_out_button.disabled = not (Climb.can_set_out(state) or Growth.can_dive(state))
+	set_out_button.text = "Set out"
+	if state.won:
+		set_out_button.text = "Dive deeper" if Growth.can_dive(state) else "Carillon conquered"
 	_down_button.disabled = floor_index == 0
-	_up_button.disabled = floor_index == Content.data().floors.size() - 1
+	_up_button.disabled = floor_index == Growth.floor_count(state) - 1
 
 
 ## Gives the focus back to End day (after a pop-up closes).

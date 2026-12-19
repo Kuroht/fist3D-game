@@ -35,7 +35,7 @@ func start(state: GameState, foe_ids: Array[String], rng: Rng) -> void:
 
 ## Sets up the fighters and the HUD without starting the fight (tests use this).
 func prepare(state: GameState, foe_ids: Array[String], rng: Rng) -> void:
-	battle = Battle.new(state, foe_ids, rng, Climb.bell_tolls(state))
+	battle = Battle.new(state, foe_ids, rng, Climb.bell_tolls(state), Climb.foe_depth(state))
 	_place_units()
 	hud.setup(battle, views, get_viewport().get_camera_3d())
 	_event_player = BattleEventPlayer.new(self)

@@ -39,6 +39,11 @@ The story is v2 too: `content/data/story_list.gd` (`StoryList`) holds the conver
 cards for the new premise (Tobin reborn, growing without limit, wanting a quiet life);
 `Room._talk` plays them with the cheats on and the JS talks without. v2 adds "awakening"
 (after the fight where Tobin learns his second cheat).
+Growing the tower is v2 too: `sim/tower/growth.gd` (`Growth`). After the expedition, "Dive
+deeper" (phase `"dive"`) fights for a floor on top, generated from its depth (a home theme,
+its room, stronger home monsters via `Battle`'s `depth`). Won, it joins the tower
+(`GameState.grown_floors`, save version 7). Look floors up with `Growth.floor_at(i)` and
+`Growth.floor_count(state)`, not `Content.data().floors`, anywhere the tower is shown.
 
 ## Layers (never break these)
 
@@ -209,8 +214,9 @@ another one. All commands run from the project folder:
 |   `... --floor=3 --skip-talk`     | Starts on a floor (the bot plays the floors before it); no conversations |
 |   `... --chamber=2`              | Starts in that chamber of the floor map (with `--tower`: looks at it) |
 |   `... --tower --days=4 --floor=2` | Skips to running the tower (the bot runs it 4 days); shows floor 2 |
-|   `... --open=uses`              | With `--tower`: opens a pop-up (`uses`, `build`, `build-plot`, `rank-up`, `residents`, `end-day`, `event`, `set-out`) |
+|   `... --open=uses`              | With `--tower`: opens a pop-up (`uses`, `build`, `build-plot`, `rank-up`, `dive`, `residents`, `end-day`, `event`, `set-out`) |
 |   `... --open=pause` / `--open=settings` / `--open=party` / `--gamepad` | Opens the pause menu, settings or the stats page; shows gamepad prompts |
+|   `... --dive --days=12` / `--tower --grown=2` | Dives for the next new floor / shows a tower with 2 grown floors (expedition won) |
 |   `... --expedition --floor=3 --days=18` | Starts on an expedition floor (the bot runs the tower N days, default 10) |
 
 Headless runs need the class cache, so the scripts run `--import` first.
@@ -225,4 +231,4 @@ look at it, commit, tell the user what to try, then stop and wait.
 7. Polish (done)
 
 The redesign (`docs/redesign-plan.md`): 8. Rules v2 (done)  9. Floor maps (done)  10. Building (done)
-11. Rank opens floors (done)  12. The story (done)  13. Growing the tower
+11. Rank opens floors (done)  12. The story (done)  13. Growing the tower (done)

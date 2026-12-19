@@ -24,6 +24,21 @@ func ask(state: GameState) -> bool:
 	return go
 
 
+## Rules v2: before diving for a new floor on top of the tower.
+func ask_dive(state: GameState) -> bool:
+	var depth := state.grown_floors + 1
+	var new_floor := Growth.floor_def(depth)
+	start("Dive deeper")
+	add_line("Above the core, the tower has started to grow. A new floor waits: the %s." % new_floor.display_name, 17)
+	add_line("Its monsters hit %.1f times as hard as the home tower's, with %.0f times the health. They pay %.1f times as much." % [Growth.power(depth), Growth.health(depth), Growth.reward(depth)], 16, Color(1.0, 0.75, 0.5))
+	add_line("Win it and it joins the tower, with room to build. If the party falls, they come home and can try again.", 15, Color(0.8, 0.8, 0.85))
+	add_button("Dive").pressed.connect(func() -> void: _answer(true))
+	add_button("Not yet").pressed.connect(func() -> void: _answer(false))
+	open()
+	var go: bool = await answered
+	return go
+
+
 func close() -> void:
 	# Cancel (Esc) counts as "not yet".
 	if visible:

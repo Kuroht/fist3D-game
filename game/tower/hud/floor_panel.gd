@@ -36,7 +36,7 @@ func _ready() -> void:
 func show_floor(state: GameState, floor_index: int, forecast: Forecast) -> void:
 	for child: Node in _lines.get_children():
 		child.queue_free()
-	var floor_def := Content.data().floors[floor_index]
+	var floor_def := Growth.floor_at(floor_index)
 	_add("Floor %d" % (floor_index + 1), 15, Color(0.75, 0.75, 0.8))
 	_add(floor_def.display_name, 24, Color(1.0, 0.85, 0.5))
 	if floor_index == Tower.CORE_FLOOR:

@@ -35,6 +35,8 @@ var state: GameState
 var rng: Rng
 ## True in the second tower: the bell rule is on.
 var toll: bool = false
+## How far above the core this fight is (Growth); 0 = foes as written.
+var foe_depth: int = 0
 var units: Array[Unit] = []
 ## The party's shared pool of flames.
 var flames: int = 1
@@ -49,13 +51,17 @@ var result: String = ""
 var actor: Unit = null
 
 
-func _init(game_state: GameState, foe_ids: Array[String], random: Rng, bell_tolls: bool = false) -> void:
+## `depth` > 0 makes the foes stronger and richer (floors grown by diving, Growth).
+func _init(game_state: GameState, foe_ids: Array[String], random: Rng, bell_tolls: bool = false, depth: int = 0) -> void:
 	state = game_state
+	foe_depth = depth
 	rng = random
 	toll = bell_tolls
 	units = UnitFactory.party_units(state)
 	for foe_id: String in foe_ids:
-		units.append(UnitFactory.make_foe(foe_id))
+		var foe := UnitFactory.make_foe(foe_id)
+		Growth.scale_foe(foe, depth)
+		units.append(foe)
 	_number_units(foe_ids)
 	if Cheats.has(state, Cheats.LAMPS_FAVOUR):
 		flames = Cheats.FAVOUR_FLAMES
@@ -445,8 +451,8 @@ func _finish(win: bool, events: Array[BattleEvent]) -> void:
 		for unit: Unit in units:
 			if unit.side == Unit.SIDE_FOES:
 				var def := Content.data().foe(unit.key)
-				end_event.xp += def.xp
-				end_event.coins += def.coins
+				end_event.xp += JsMath.round_half_up(def.xp * Growth.reward(foe_depth))
+				end_event.coins += JsMath.round_half_up(def.coins * Growth.reward(foe_depth))
 		state.coins += end_event.coins
 		end_event.level_ups = PartyRules.gain_xp(state, end_event.xp)
 		PartyRules.rest(state, 1.0 if end_event.level_ups > 0 else 0.35)

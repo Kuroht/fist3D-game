@@ -25,6 +25,11 @@ const PHASE_EXPEDITION := "expedition"
 static func floors(state: GameState) -> Array[FloorDef]:
 	if on_expedition(state):
 		return Content.data().expedition.floors
+	if Growth.diving(state):
+		# The grown tower, with the new floor being dived for on top.
+		var with_new := Growth.tower_floors(state)
+		with_new.append(Growth.floor_at(with_new.size()))
+		return with_new
 	return Content.data().floors
 
 
@@ -43,6 +48,11 @@ static func is_last_floor(state: GameState) -> bool:
 ## The fight that ends the tower: the last fight of the last floor.
 static func is_final_fight(state: GameState) -> bool:
 	return is_last_floor(state) and state.fight_index == floor_def(state).fights.size() - 1
+
+
+## How much stronger the foes are: only the floors grown by diving (Growth).
+static func foe_depth(state: GameState) -> int:
+	return Growth.depth_of(state.floor_index) if Growth.diving(state) else 0
 
 
 ## The expedition's rule: a bell tolls every third round.
@@ -77,7 +87,7 @@ static func win_fight(state: GameState) -> void:
 ## false if the expedition is over and the party is back home.
 static func lose_fight(state: GameState) -> bool:
 	PartyRules.rest(state)
-	if on_expedition(state):
+	if on_expedition(state) or Growth.diving(state):
 		_go_home(state)
 		return false
 	return true
@@ -149,6 +159,10 @@ static func go_up(state: GameState) -> void:
 static func finish(state: GameState) -> void:
 	if on_expedition(state):
 		state.won = true
+		_go_home(state)
+		return
+	if Growth.diving(state):
+		Growth.claim_floor(state)
 		_go_home(state)
 		return
 	Tower.claim(state)

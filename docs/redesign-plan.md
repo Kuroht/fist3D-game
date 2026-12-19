@@ -90,7 +90,7 @@ Each one ends as before: tests, screenshots, commit, then wait for you.
 | 10 | Building (done)        | Plots, buildings and daily production, shown on the maps; residents work there |
 | 11 | Rank opens floors (done) | Ranking up unlocks new areas and plots                                   |
 | 12 | The story (done)       | Intro, talks and the ending rewritten for the new premise                |
-| 13 | Growing the tower      | New floors on top, generated from room pieces; endless dive              |
+| 13 | Growing the tower (done) | New floors on top, generated from room pieces; endless dive              |
 
 ## Rules v2 balance (milestone 8)
 
@@ -140,6 +140,22 @@ on each of floors 1-4, opened by ranks 2-5. Each holds a one-time find
 adds ranks 4 (party level 10, 450 coins, 4 residents a floor) and 5
 (level 12, 700 coins, 5). Rank 2 comes after the early expedition days, so
 the numbers barely move: careful 61/95/100/100%, sloppy 14/85/99/100%.
+
+Milestone 13 grows the tower (`sim/tower/growth.gd`). After the expedition,
+"Dive deeper" fights for a new floor on top: made from its depth alone (a
+home theme, its monsters made stronger), it joins the tower when won, with
+a use and two plots. Foes at depth d hit (2.4 + 0.6 d)x as hard, have
+(5 + 4 d)x the health, and pay (1 + 0.5 d)x as much. Rewards grow slower
+than strength, or the party levels as fast as the floors get harder.
+The balance bot dives floor after floor in one go (harder than the game,
+where each dive is one floor with days in between):
+
+| Dive, one go            | careful 15d | sloppy 15d | both 30d |
+|-------------------------|------------:|-----------:|---------:|
+| Floor 1                 | 100%        | 100%       | 100%     |
+| Floor 3                 | 99%         | 86%        | 100%     |
+| Floor 5                 | 88%         | 17%        | 100%     |
+| Floor 6                 | 78%         | 5%         | 100%     |
 
 **Targets for v2,** kept so that building the tower still matters
 (design rule 1): a careful player wins the expedition on day 1 at most about

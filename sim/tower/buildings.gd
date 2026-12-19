@@ -17,7 +17,12 @@ const MOOD_KEYS: Array[String] = ["comfort", "danger"]
 
 ## How many plots a floor has. 0 = none (the core chamber, or cheats off).
 static func plot_count(state: GameState, floor_index: int) -> int:
-	if not state.cheats or not BuildingList.ALL_FLOORS.has(floor_index):
+	if not state.cheats or floor_index >= state.floor_uses.size():
+		return 0
+	# Grown floors (Growth) are bigger: one plot more than a home floor starts with.
+	if Growth.depth_of(floor_index) > 0:
+		return BASE_PLOTS + 1
+	if not BuildingList.ALL_FLOORS.has(floor_index):
 		return 0
 	return BASE_PLOTS + Areas.open_count(state, floor_index)
 
@@ -27,11 +32,12 @@ static func on_plot(state: GameState, floor_index: int, plot: int) -> String:
 	return state.buildings.get(_key(floor_index, plot), "")
 
 
-## Buildings that can go on this floor, in list order.
+## Buildings that can go on this floor, in list order. A grown floor takes
+## what its theme's home floor takes.
 static func choices(floor_index: int) -> Array[String]:
 	var found: Array[String] = []
 	for building_id: String in BuildingList.all_ids():
-		if BuildingList.building(building_id).floors.has(floor_index):
+		if BuildingList.building(building_id).floors.has(Growth.base_floor(floor_index)):
 			found.append(building_id)
 	return found
 
@@ -46,7 +52,7 @@ static func build(state: GameState, floor_index: int, plot: int, building_id: St
 	var def := BuildingList.building(building_id)
 	if def == null or plot < 0 or plot >= plot_count(state, floor_index):
 		return false
-	if on_plot(state, floor_index, plot) != "" or not def.floors.has(floor_index) or not can_afford(state, building_id):
+	if on_plot(state, floor_index, plot) != "" or not choices(floor_index).has(building_id) or not can_afford(state, building_id):
 		return false
 	state.coins -= def.coins
 	state.essence -= def.essence
@@ -95,7 +101,7 @@ static func add_to_yield(state: GameState, floor_index: int, floor_yield: FloorY
 
 ## Adds the buildings' danger and comfort to the forecast (before visitors).
 static func add_mood(state: GameState, forecast: Forecast) -> void:
-	for floor_index: int in BuildingList.ALL_FLOORS:
+	for floor_index: int in state.floor_uses.size():
 		for plot: int in plot_count(state, floor_index):
 			var building_id := on_plot(state, floor_index, plot)
 			if building_id == "":

@@ -46,7 +46,7 @@ horizontal_alignment = 1
 [node name="Subtitle" type="Label" parent="Center/Menu"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7, 0.66, 0.6, 1)
-text = "The lamp on top of the tower has gone out."
+text = "A new life, a quiet job, and a tower that will not stop growing."
 horizontal_alignment = 1
 
 [node name="Gap" type="Control" parent="Center/Menu"]

@@ -45,6 +45,9 @@ var _hud: RoomHud
 ## Where the monsters of a fight stand in their chamber (from its centre).
 const FIGHT_OFFSET := Vector3(2.5, 0.0, 0.5)
 const AREA_SIGN_HEIGHT := 2.2
+## The end cards with the JS rules (the prototype's words).
+const JS_CLAIM_CARD: Array = ["The tower is yours.", ["Every floor you climbed is now a floor you run."], "Run the tower"]
+const JS_ENDING_CARD: Array = ["The bell is silent.", ["Two lamps are lit on the horizon.", "Somewhere out there, a third one should be."], "Back to Lanternspire"]
 
 
 func _ready() -> void:
@@ -239,6 +242,9 @@ func _on_encounter_triggered(encounter: Encounter) -> void:
 		await _talk(cleared_talk)
 	encounter.queue_free()
 	_encounters.erase(encounter.fight_index)
+	# Rules v2: the first time Tobin awakens a cheat past his first, the party notices.
+	if not tower_beaten and Cheats.known(Session.state).size() > 1:
+		await _talk("awakening")
 	if _gates.has(encounter.fight_index):
 		_gates[encounter.fight_index].open()
 	if tower_beaten:
@@ -299,22 +305,31 @@ func _finish_climb() -> void:
 		tween.tween_property(key_light, "light_energy", key_light.light_energy * 1.5, 1.0)
 		await tween.finished
 	if was_expedition:
-		_hud.show_end_card("The bell is silent.", ["Two lamps are lit on the horizon.", "Somewhere out there, a third one should be."], "Back to Lanternspire")
+		_show_end_card(StoryList.ENDING_CARD if Session.state.cheats else JS_ENDING_CARD)
 	else:
-		_hud.show_end_card("The tower is yours.", ["Every floor you climbed is now a floor you run."], "Run the tower")
+		_show_end_card(StoryList.CLAIM_CARD if Session.state.cheats else JS_CLAIM_CARD)
 	await _hud.end_card_closed
 	Session.go_to_current_floor()
 
 
+# An end card from [title, lines, button] (StoryList has the v2 ones).
+func _show_end_card(card: Array) -> void:
+	var lines: Array[String] = []
+	lines.assign(card[1])
+	_hud.show_end_card(str(card[0]), lines, str(card[2]))
+
+
 # Plays a conversation the first time only, with the explorer standing still.
+# The rules v2 story (StoryList) plays with the cheats on, the JS one without.
 func _talk(talk_id: String) -> void:
-	if talk_id == "" or not Climb.see_talk(Session.state, talk_id):
+	var conversation := StoryList.talk(talk_id, Session.state.cheats)
+	if conversation == null or not Climb.see_talk(Session.state, talk_id):
 		return
 	if DebugArgs.has("skip-talk"):
 		return
 	_player.set_frozen(true)
 	_hud.prompts.show_hints([["ui_accept", "Next"]])
-	await _hud.dialogue.play(Content.data().talk[talk_id])
+	await _hud.dialogue.play(conversation)
 	_show_explore_hints()
 	_player.set_frozen(false)
 

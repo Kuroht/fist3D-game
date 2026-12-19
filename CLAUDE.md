@@ -35,6 +35,10 @@ in `sim/tower/buildings.gd` (plots per floor, building, daily output added to
 Sealed areas are v2 too: `content/data/area_list.gd` (`AreaList`, also the ranks v2 adds
 above the JS ones), rules in `sim/tower/areas.gd` (`Areas`: rank opens them, `Tower.rank_up`
 pays their finds, each adds a plot). Open areas follow from the rank, so the save is unchanged.
+The story is v2 too: `content/data/story_list.gd` (`StoryList`) holds the conversations and end
+cards for the new premise (Tobin reborn, growing without limit, wanting a quiet life);
+`Room._talk` plays them with the cheats on and the JS talks without. v2 adds "awakening"
+(after the fight where Tobin learns his second cheat).
 
 ## Layers (never break these)
 
@@ -221,4 +225,4 @@ look at it, commit, tell the user what to try, then stop and wait.
 7. Polish (done)
 
 The redesign (`docs/redesign-plan.md`): 8. Rules v2 (done)  9. Floor maps (done)  10. Building (done)
-11. Rank opens floors (done)  12. The story  13. Growing the tower
+11. Rank opens floors (done)  12. The story (done)  13. Growing the tower

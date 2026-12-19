@@ -22,6 +22,7 @@ const TEST_FILES: Array[String] = [
 	"res://tests/sim/test_expedition.gd",
 	"res://tests/sim/test_cheats.gd",
 	"res://tests/sim/test_buildings.gd",
+	"res://tests/sim/test_story.gd",
 ]
 
 

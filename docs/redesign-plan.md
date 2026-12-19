@@ -89,7 +89,7 @@ Each one ends as before: tests, screenshots, commit, then wait for you.
 | 9  | Floor maps (done)      | The cellar is a multi-room map; then the other four floors               |
 | 10 | Building (done)        | Plots, buildings and daily production, shown on the maps; residents work there |
 | 11 | Rank opens floors (done) | Ranking up unlocks new areas and plots                                   |
-| 12 | The story              | Intro, talks and the ending rewritten for the new premise                |
+| 12 | The story (done)       | Intro, talks and the ending rewritten for the new premise                |
 | 13 | Growing the tower      | New floors on top, generated from room pieces; endless dive              |
 
 ## Rules v2 balance (milestone 8)

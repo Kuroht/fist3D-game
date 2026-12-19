@@ -24,6 +24,8 @@ static func state_at_floor(target_floor: int, rng: Rng) -> GameState:
 		while not Climb.floor_cleared(state):
 			_win_next_fight(state, rng)
 		Climb.open_chest(state)
+		if Cheats.known(state).size() > 1:
+			state.seen_talks["awakening"] = true  # the bot already saw it
 		if state.floor_index < ARRIVAL_TALKS.size():
 			state.seen_talks[ARRIVAL_TALKS[state.floor_index]] = true
 		Climb.go_up(state)

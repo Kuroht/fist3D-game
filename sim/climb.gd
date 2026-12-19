@@ -99,9 +99,22 @@ static func chest_opened(state: GameState) -> bool:
 	return _opened_chests(state).has(state.floor_index)
 
 
+## Does this floor have a chest? (Rules v2 add chests that hold equipment.)
+static func has_chest(state: GameState) -> bool:
+	return not floor_def(state).chest.is_empty() or chest_equipment(state) != ""
+
+
+## The equipment in this floor's chest (rules v2), or "" for none.
+static func chest_equipment(state: GameState) -> String:
+	if not state.cheats:
+		return ""
+	var table := EquipmentList.EXPEDITION_CHESTS if on_expedition(state) else EquipmentList.CLIMB_CHESTS
+	return table.get(state.floor_index, "")
+
+
 ## Can the chest be opened now? Only after the floor's fights, and only once.
 static func can_open_chest(state: GameState) -> bool:
-	return floor_cleared(state) and not chest_opened(state) and not floor_def(state).chest.is_empty()
+	return floor_cleared(state) and not chest_opened(state) and has_chest(state)
 
 
 ## Opens this floor's chest and returns what was in it (empty if it can't open).
@@ -115,6 +128,11 @@ static func open_chest(state: GameState) -> Dictionary[String, int]:
 			found[item_name] *= Cheats.SATCHEL_MULTIPLIER
 	for item_name: String in found:
 		state.add_item(item_name, found[item_name])
+	# Equipment is listed by its id (ChestText names it).
+	var equipment_id := chest_equipment(state)
+	if equipment_id != "" and not state.equipment.has(equipment_id):
+		Equipment.add_item(state, equipment_id)
+		found[equipment_id] = 1
 	_opened_chests(state).append(state.floor_index)
 	return found
 

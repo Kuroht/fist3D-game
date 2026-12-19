@@ -25,6 +25,9 @@ With it off, the sim plays the JS rules exactly: the parity tests and
 `npm run balance`'s Node comparison turn it off. `sim/cheats.gd` (`Cheats`) holds
 Tobin's cheats, each unlocked at a party level; new v2 rules check
 `Cheats.has(state, ...)` so the JS rules stay untouched underneath.
+Equipment is v2 too: items in `content/data/equipment_list.gd` (`EquipmentList`),
+rules in `sim/equipment.gd` (bonuses are zero with cheats off), found in chests
+(`Climb.chest_equipment`). `game/party/` holds the stats page (pause menu > Party).
 
 ## Layers (never break these)
 
@@ -183,7 +186,7 @@ another one. All commands run from the project folder:
 |   `... --floor=3 --skip-talk`     | Starts on a floor (the bot plays the floors before it); no conversations |
 |   `... --tower --days=4 --floor=2` | Skips to running the tower (the bot runs it 4 days); shows floor 2 |
 |   `... --open=uses`              | With `--tower`: opens a pop-up (`uses`, `residents`, `end-day`, `event`, `set-out`) |
-|   `... --open=pause` / `--open=settings` / `--gamepad` | Opens the pause menu or settings; shows gamepad prompts |
+|   `... --open=pause` / `--open=settings` / `--open=party` / `--gamepad` | Opens the pause menu, settings or the stats page; shows gamepad prompts |
 |   `... --expedition --floor=3 --days=18` | Starts on an expedition floor (the bot runs the tower N days, default 10) |
 
 Headless runs need the class cache, so the scripts run `--import` first.

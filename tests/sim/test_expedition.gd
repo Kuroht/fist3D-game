@@ -44,7 +44,7 @@ func test_expedition_chests_are_kept_apart() -> void:
 	Climb.set_out(state)
 	check(not Climb.chest_opened(state), "the home cellar's chest doesn't count here")
 	Climb.win_fight(state)
-	check_equal(Climb.open_chest(state), {"tonics": 2}, "Tidal steps chest")
+	check_equal(Climb.open_chest(state), {"tonics": 2, "bell_lantern": 1}, "Tidal steps chest (with rules v2 equipment)")
 	check_equal(state.tonics, tonics + 2, "tonics added")
 	check_equal(state.expedition_chests, [0], "remembered")
 	Climb.lose_fight(state)

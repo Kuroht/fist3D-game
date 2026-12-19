@@ -29,6 +29,7 @@ static func make_hero(state: GameState, hero_id: String) -> Unit:
 	unit.side = Unit.SIDE_PARTY
 	unit.display_name = def.display_name
 	_apply_growth(unit, def, state.level, state.gear, 1.0, _growth_multiplier(state, hero_id))
+	_apply_equipment(unit, Equipment.bonuses(state, hero_id))
 	for index: int in def.skill_ids.size():
 		if def.skill_levels[index] <= state.level:
 			unit.skills.append(def.skill_ids[index])
@@ -79,6 +80,16 @@ static func _growth_multiplier(state: GameState, hero_id: String) -> float:
 	if hero_id == "tobin" and Cheats.has(state, Cheats.BOUNDLESS_GROWTH):
 		return Cheats.GROWTH_MULTIPLIER
 	return 1.0
+
+
+# Equipment adds flat bonuses on top (rules v2; all zero with cheats off).
+static func _apply_equipment(unit: Unit, bonus: Dictionary[String, int]) -> void:
+	unit.hp_max += bonus["hp"]
+	unit.sp_max += bonus["sp"]
+	unit.atk += bonus["atk"]
+	unit.mag += bonus["mag"]
+	unit.defense += bonus["defense"]
+	unit.speed += bonus["speed"]
 
 
 # Stats at a level: base + growth * (level - 1), then gear and the multiplier.

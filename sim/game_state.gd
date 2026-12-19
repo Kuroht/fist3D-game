@@ -50,6 +50,10 @@ var explore_spot: Dictionary = {}
 ## Rules v2: Tobin's cheats (see Cheats). False plays by reference/*.js exactly,
 ## which the parity tests and the balance comparison with Node use.
 var cheats: bool = true
+## Rules v2: equipment the party owns (item ids, see EquipmentList)...
+var equipment: Array[String] = []
+## ...and who wears what: hero id -> {slot: item id}.
+var equipped: Dictionary[String, Dictionary] = {}
 
 
 ## A brand new game at the bottom of the tower.
@@ -57,6 +61,7 @@ static func new_game() -> GameState:
 	var state := GameState.new()
 	for floor_def: FloorDef in Content.data().floors:
 		state.floor_uses.append("none")
+	Equipment.give_starting_kit(state)
 	return state
 
 

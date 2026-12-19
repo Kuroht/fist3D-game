@@ -4,7 +4,7 @@
 class_name SaveCodec
 extends RefCounted
 
-const CURRENT_VERSION := 4
+const CURRENT_VERSION := 5
 
 
 ## Writes the save to a file, usually under user:// (the player's data folder).
@@ -84,6 +84,8 @@ static func to_dict(state: GameState) -> Dictionary:
 		"known_weaknesses": known,
 		"explore_spot": state.explore_spot.duplicate(),
 		"cheats": state.cheats,
+		"equipment": state.equipment.duplicate(),
+		"equipped": state.equipped.duplicate(true),
 	}
 
 
@@ -131,6 +133,7 @@ static func from_dict(saved: Dictionary) -> GameState:
 	for foe_id: String in known:
 		state.known_weaknesses[foe_id] = _text_list(known[foe_id])
 	state.cheats = bool(data.get("cheats", true))
+	_read_equipment(state, data)
 	var spot: Dictionary = data.get("explore_spot", {})
 	if spot.has("x"):
 		state.explore_spot = {"phase": str(spot.get("phase", "")), "floor": int(spot.get("floor", -1)), "x": float(spot["x"]), "z": float(spot["z"])}
@@ -161,8 +164,33 @@ static func _migrate(data: Dictionary) -> Dictionary:
 	if version == 3:
 		data["cheats"] = true
 		version = 4
+	# Version 5 added equipment. Older saves get the starting kit and the
+	# items of chests they already opened (see _read_equipment).
+	if version == 4:
+		data["equipment"] = null
+		version = 5
 	data["version"] = version
 	return data
+
+
+# Equipment, or for a save from before it existed: the starting kit plus
+# whatever the chests it already opened would have given.
+static func _read_equipment(state: GameState, data: Dictionary) -> void:
+	if data.get("equipment") == null:
+		Equipment.give_starting_kit(state)
+		for floor_index: int in state.opened_chests:
+			Equipment.add_item(state, EquipmentList.CLIMB_CHESTS.get(floor_index, ""))
+		for floor_index: int in state.expedition_chests:
+			Equipment.add_item(state, EquipmentList.EXPEDITION_CHESTS.get(floor_index, ""))
+		return
+	state.equipment = _text_list(data["equipment"])
+	var saved_equipped: Dictionary = data.get("equipped", {})
+	for hero_id: String in saved_equipped:
+		var hero_slots: Dictionary = saved_equipped[hero_id]
+		state.equipped[hero_id] = {}
+		for slot: String in hero_slots:
+			if state.equipment.has(str(hero_slots[slot])):
+				state.equipped[hero_id][slot] = str(hero_slots[slot])
 
 
 static func _text_list(values: Variant) -> Array[String]:

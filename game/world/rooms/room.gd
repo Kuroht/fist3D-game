@@ -134,7 +134,7 @@ func _place_next_encounter() -> void:
 
 
 func _place_chest() -> void:
-	if Climb.floor_def(Session.state).chest.is_empty():
+	if not Climb.has_chest(Session.state):
 		return
 	_chest = Chest.new()
 	add_child(_chest)

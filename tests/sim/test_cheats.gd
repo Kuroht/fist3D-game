@@ -46,6 +46,8 @@ func test_bottomless_satchel_doubles_chests_from_level_7() -> void:
 	var doubled_items := Climb.open_chest(doubled)
 	check(not normal_items.is_empty(), "the first chest has something")
 	for item_name: String in normal_items:
+		if EquipmentList.item(item_name) != null:
+			continue  # equipment is one of a kind
 		check_equal(doubled_items[item_name], normal_items[item_name] * Cheats.SATCHEL_MULTIPLIER, item_name + " doubled")
 
 
@@ -68,6 +70,7 @@ func _state_at_level(level: int, cheats_on: bool) -> GameState:
 	var state := GameState.new_game()
 	state.level = level
 	state.cheats = cheats_on
+	state.equipped.clear()  # only the cheats, not equipment
 	return state
 
 
@@ -78,3 +81,39 @@ func _cleared_first_floor(level: int) -> GameState:
 	while not Climb.floor_cleared(state):
 		Climb.win_fight(state)
 	return state
+
+
+func test_equipment_adds_its_bonuses() -> void:
+	var state := GameState.new_game()
+	var bare := GameState.new_game()
+	bare.equipped.clear()
+	var maren := UnitFactory.make_hero(state, "maren")
+	var bare_maren := UnitFactory.make_hero(bare, "maren")
+	check_equal(maren.hp_max, bare_maren.hp_max, "old wall mail gives no HP")
+	check_near(maren.defense, bare_maren.defense + 1.0, "old wall mail: +1 DEF")
+	check_near(maren.atk, bare_maren.atk + 1.0, "wall guard's axe: +1 ATK")
+	state.cheats = false
+	check_equal(UnitFactory.make_hero(state, "maren").hp_max, bare_maren.hp_max, "nothing with cheats off")
+
+
+func test_equipping_moves_items_between_heroes() -> void:
+	var state := GameState.new_game()
+	check_equal(Equipment.worn(state, "tobin", EquipmentDef.ARMOR), "travel_coat", "starting armour")
+	check(not Equipment.equip(state, "maren", "lamp_pole"), "Tobin's weapon doesn't fit Maren")
+	check(Equipment.equip(state, "maren", "travel_coat"), "armour fits anyone")
+	check_equal(Equipment.worn(state, "maren", EquipmentDef.ARMOR), "travel_coat", "Maren wears it")
+	check_equal(Equipment.worn(state, "tobin", EquipmentDef.ARMOR), "", "Tobin took it off")
+	Equipment.add_item(state, "moss_charm")
+	check_equal(Equipment.worn(state, "tobin", EquipmentDef.CHARM), "moss_charm", "a found charm goes on an empty slot")
+
+
+func test_equipment_is_saved_and_old_saves_get_a_kit() -> void:
+	var state := GameState.new_game()
+	Equipment.add_item(state, "ink_tome")
+	Equipment.equip(state, "maren", "ink_tome")
+	var loaded := SaveCodec.from_json(SaveCodec.to_json(state))
+	check(loaded.equipment.has("ink_tome"), "owned")
+	check_equal(Equipment.worn(loaded, "maren", EquipmentDef.CHARM), "ink_tome", "worn by Maren")
+	var old := SaveCodec.from_json('{"version": 4, "opened_chests": [0, 1]}')
+	check_equal(Equipment.worn(old, "maren", EquipmentDef.WEAPON), "wall_axe", "starting kit")
+	check(old.equipment.has("moss_charm") and old.equipment.has("cap_hood"), "items from chests already opened")

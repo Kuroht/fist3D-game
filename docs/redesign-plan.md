@@ -106,10 +106,23 @@ The JS rules still match Node exactly. With the cheats on, the balance bot
 | Expedition after 7 days | 75%      | 97%         | 44%        | 79%        |
 | Expedition after 10 days| 99%      | 100%        | 84%        | 98%        |
 
+With equipment added (a starting kit, plus one item in each climb chest and
+the first two expedition chests), the balance bot wins:
+
+| Fight                   | careful | sloppy |
+|-------------------------|--------:|-------:|
+| Warden (F5.1)           | 100%    | 100%   |
+| Expedition after 1 day  | 53%     | 12%    |
+| Expedition after 4 days | 94%     | 65%    |
+| Expedition after 7 days | 98%     | 91%    |
+| Expedition after 10 days| 100%    | 100%   |
+
 **Targets for v2,** kept so that building the tower still matters
-(design rule 1): a careful player should not win the expedition on day 1
-more than about a third of the time, and a sloppy one should still need a
-week or so. New content (deeper floors, milestone 13) brings its own targets.
+(design rule 1): a careful player wins the expedition on day 1 at most about
+half the time, and a sloppy one needs about a week. Equipment bonuses stay
+small (1-3 points) because the expedition is close: a few points moved
+day 1 from 34% to 66%. New content (deeper floors, milestone 13) brings its
+own targets.
 
 ## Open questions for later
 

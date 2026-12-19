@@ -15,7 +15,10 @@ static func describe(found: Dictionary[String, int]) -> String:
 	for item_name: String in found:
 		var amount := found[item_name]
 		var names: Array = NAMES.get(item_name, [item_name, item_name])
-		if item_name == "gear":
+		var equipment := EquipmentList.item(item_name)
+		if equipment != null:
+			parts.append("the " + equipment.display_name)
+		elif item_name == "gear":
 			parts.append(String(names[0]))
 		else:
 			parts.append("%d %s" % [amount, names[0] if amount == 1 else names[1]])

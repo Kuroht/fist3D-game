@@ -29,7 +29,7 @@ The models used are in `game/art/models/kenney/` with each pack's licence.
 
 The heroes are KayKit models by Kay Lousberg (www.kaylousberg.com), CC0,
 recoloured, slimmed and given new faces, weapons and race parts (ears and
-tails we modelled in Blender, `tools/blender/beast_parts.py`). Copied into
+tails and anime hair we modelled in Blender, `tools/blender/character_parts.py`). Copied into
 `game/art/models/kaykit/` by `npm run models`, with the packs' licences.
 
 - **KayKit Character Pack: Adventurers** (Free 2.0): heroes, weapons, shields.

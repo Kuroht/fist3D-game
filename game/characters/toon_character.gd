@@ -11,6 +11,8 @@ signal action_finished(action: String)
 const BLEND := 0.15
 ## How fast the character turns to face where it walks (radians per second).
 const TURN_SPEED := 12.0
+## Meta set on meshes that keep their own material (eye shine, blush).
+const OWN_MATERIAL := "own_material"
 
 var look_id: String = ""
 ## 0 = normal, 1 = glowing white. Tween this for hit flashes.
@@ -51,8 +53,10 @@ func _ready() -> void:
 	_player = _find_player(skeleton)
 	_player.animation_finished.connect(_on_animation_finished)
 	_set_loops()
-	var model_scale := float(_look["height"]) / maxf(_rest_height(), 0.001)
+	var longer := LongLegs.lengthen(skeleton, float(_look.get("legs", 1.0)))
+	var model_scale := float(_look["height"]) / maxf(_rest_height() + longer, 0.001)
 	_model.scale = Vector3.ONE * model_scale
+	_model.position.y = longer * model_scale  # longer legs lift the body
 	CharacterExtras.add(skeleton, _look)  # after measuring: a raised sword isn't height
 	_style_meshes(model_scale)
 	_model.rotation_degrees.y = float(_look["turn"])
@@ -183,6 +187,8 @@ func _style_meshes(model_scale: float) -> void:
 	var tints: Dictionary = _look["tints"]
 	for mesh: MeshInstance3D in _model.find_children("*", "MeshInstance3D", true, false):
 		mesh.layers = 2  # characters are on layer 2 so floor decals skip them
+		if mesh.has_meta(OWN_MATERIAL):
+			continue
 		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		var part_tint := Color.WHITE
 		for key: String in tints:
@@ -195,10 +201,23 @@ func _style_meshes(model_scale: float) -> void:
 				source = StandardMaterial3D.new()
 			var material := ToonMaterials.make(source, part_tint, mesh_scale)
 			if _is_body_texture(source.albedo_texture):
-				material.albedo_texture = KayKitPalette.recolour(look_id, source.albedo_texture, _look.get("palette", {}))
+				material.albedo_texture = KayKitPalette.recolour(look_id, source.albedo_texture, _palette_for(source.albedo_texture))
 			mesh.set_surface_override_material(surface, material)
 			_materials.append(material)
 			_base_colours.append(material.albedo_color)
+
+
+# A look made of several KayKit characters' parts gives each one's texture
+# its own palette, by name ("knight": {...}); a look of one gives just one.
+func _palette_for(texture: Texture2D) -> Dictionary:
+	var palette: Dictionary = _look.get("palette", {})
+	var by_name := false
+	for key: Variant in palette:
+		if key is String:
+			by_name = true
+			if texture.resource_path.to_lower().contains(key):
+				return palette[key]
+	return {} if by_name else palette
 
 
 # Only a KayKit character's own colour texture is recoloured, not its items'.

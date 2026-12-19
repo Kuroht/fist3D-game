@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bevj6fmufhr11"
-path="res://.godot/imported/beast_parts.glb-fbf0a368f8d13677af4be3551d05c7a3.scn"
+uid="uid://clkwpcxlcj520"
+path="res://.godot/imported/character_parts.glb-2a69b9d7119a8f9e2701a28de1663bf6.scn"
 
 [deps]
 
-source_file="res://game/art/models/custom/beast_parts.glb"
-dest_files=["res://.godot/imported/beast_parts.glb-fbf0a368f8d13677af4be3551d05c7a3.scn"]
+source_file="res://game/art/models/custom/character_parts.glb"
+dest_files=["res://.godot/imported/character_parts.glb-2a69b9d7119a8f9e2701a28de1663bf6.scn"]
 
 [params]
 

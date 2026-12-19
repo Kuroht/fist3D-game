@@ -2,7 +2,7 @@
 # parts that make its race, size, and which animation plays for each action.
 # ToonCharacter builds them from this. The heroes are chibi KayKit models
 # (CC0, see CREDITS.md) recoloured as our cast; `npm run models` copies them
-# into game/art/models/. Ears and tails come from tools/blender/beast_parts.py.
+# into game/art/models/. Hair, ears and tails come from tools/blender/character_parts.py.
 class_name CharacterLooks
 extends RefCounted
 
@@ -30,48 +30,68 @@ const HERO_ACTIONS: Dictionary[String, String] = {
 }
 ## Actions that repeat; the rest play once and hold their last pose.
 const LOOPING: Array[String] = ["idle", "walk", "run", "ready", "cheer"]
-## KayKit swatches (column, row): hair, and the eyebrows FaceShape moves to their own.
-const HAIR := Vector2i(1, 0)
+## KayKit swatch (column, row) of the eyebrows, once FaceShape gives them their own.
 const BROWS := FaceShape.BROW_SWATCH
 ## How wide chibi bodies stay (BodySlim): KayKit's are chunky.
 const SLIM := 0.66
-## A softer, anime face (FaceShape): bigger eyes, thin brows.
-const SOFT_FACE := {"eyes": Vector2(1.35, 1.75), "brows": 0.5}
+## How much longer legs get (LongLegs): less stubby, still chibi.
+const LEGS := 1.3
+## An anime face (FaceShape, CharacterExtras): stock hair off (ours goes on),
+## bigger eyes with a shine, thin brows, a blush. Both girls are races with
+## their own ears (wolf-folk, elf), so the human ears come off.
+const GIRL_FACE := {"eyes": Vector2(1.35, 1.75), "brows": 0.5, "bald": true, "shine": true, "blush": true, "human_ears": false}
+const BOY_FACE := {"eyes": Vector2(1.15, 1.35), "brows": 0.75, "bald": true, "shine": true}
 
 ## Each look:
 ##   parts: model files; the first is the body whose skeleton the rest join.
+##     KayKit heroes share one skeleton, so one's head can go on another's outfit.
 ##   body_shows: bones whose part of the base body stays (an outfit covers the rest);
 ##     leave it out to show the whole first part.
-##   hidden: meshes left off (a helmet, a hood).
+##   hidden: meshes left off (a helmet, the other model's head or body).
 ##   animations: "" = the first part's own animations, else a file (or files) to take them from.
 ##   actions: action -> animation name.
-##   palette: KayKit swatch (column, row) -> its new colour.
-##   slim: how wide the body stays (BodySlim). face: eyes and brows (FaceShape).
+##   palette: KayKit swatch (column, row) -> its new colour; with several
+##     models, one palette per model, by texture name ("knight": {...}).
+##   slim: how wide the body stays (BodySlim). legs: how much longer (LongLegs).
+##   face: FaceShape's settings, plus "shine" and "blush" (CharacterExtras).
+##   hair: one of our hairstyles in character_parts.glb, fitted over the skull.
 ##   tints: mesh name (or part of it) -> colour multiplied into its texture.
 ##   held: hand slot bone -> item model.
-##   ears / tail: race parts from beast_parts.glb: which, where on the model at
+##   ears / tail: race parts from character_parts.glb: which, where on the model at
 ##     rest, how turned (degrees) and sized. Ears are given for the right side; the left is mirrored.
 ##   height: standing height in world units. turn: degrees to face +Z (the camera).
 const LOOKS: Dictionary[String, Dictionary] = {
-	# Tobin, reborn: a young human swordsman, bare-headed, in steel with a blue cape.
+	# Tobin, reborn: a young human adventurer, spiky orange hair, a navy
+	# tunic with a red scarf and cape (the Knight's head on the Ranger's outfit).
 	"tobin": {
-		"parts": [KAYKIT + "characters/Knight.glb"],
-		"hidden": ["Knight_Helmet", "Knight_HelmetVisor"],
+		"parts": [KAYKIT + "characters/Knight.glb", KAYKIT + "characters/Ranger.glb"],
+		"hidden": ["Knight_Body", "Knight_ArmLeft", "Knight_ArmRight", "Knight_LegLeft", "Knight_LegRight",
+				"Knight_Cape", "Knight_Helmet", "Knight_HelmetVisor", "Ranger_Head", "Ranger_Quiver"],
 		"animations": KAYKIT_ANIMATIONS,
 		"actions": HERO_ACTIONS,
 		"palette": {
-			HAIR: Color(0.8, 0.42, 0.18),
-			Vector2i(0, 1): Color(0.2, 0.36, 0.8),
+			"knight": {BROWS: Color(0.55, 0.24, 0.1)},
+			"ranger": {
+				Vector2i(0, 1): Color(0.86, 0.2, 0.2),
+				Vector2i(5, 0): Color(0.26, 0.34, 0.66),
+				Vector2i(6, 0): Color(0.26, 0.34, 0.66),
+			},
 		},
 		"slim": SLIM,
-		"tints": {},
+		"legs": LEGS,
+		"face": BOY_FACE,
+		"hair": "Hair_Spiky",
+		"tints": {"Hair_": Color(0.95, 0.5, 0.2)},
 		"held": {"handslot.r": KAYKIT + "items/sword_1handed.gltf"},
-		"height": 1.8,
+		"height": 2.0,
 		"turn": 0.0,
 	},
-	# Maren, the wall guard: wolf-folk, silver haired, in red, shield up.
+	# Maren, the wall guard: a wolf-folk girl, silver ponytail, in the
+	# Knight's armour with a crimson cape, sword and shield.
 	"maren": {
-		"parts": [KAYKIT + "characters/Rogue.glb"],
+		"parts": [KAYKIT + "characters/Rogue.glb", KAYKIT + "characters/Knight.glb"],
+		"hidden": ["Rogue_Body", "Rogue_ArmLeft", "Rogue_ArmRight", "Rogue_LegLeft", "Rogue_LegRight",
+				"Rogue_Cape", "Knight_Head", "Knight_Helmet", "Knight_HelmetVisor"],
 		"animations": KAYKIT_ANIMATIONS,
 		"actions": {
 			"idle": "Idle_A", "walk": "Walking_A", "run": "Running_A",
@@ -79,26 +99,32 @@ const LOOKS: Dictionary[String, Dictionary] = {
 			"hit": "Melee_Block_Hit", "fall": "Death_A", "cheer": "Cheering",
 		},
 		"palette": {
-			HAIR: Color(0.84, 0.86, 0.92),
-			BROWS: Color(0.36, 0.37, 0.48),
-			Vector2i(0, 1): Color(0.62, 0.12, 0.18),
-			Vector2i(1, 1): Color(0.86, 0.2, 0.24),
+			"rogue": {BROWS: Color(0.4, 0.42, 0.54)},
+			"knight": {Vector2i(0, 1): Color(0.76, 0.14, 0.24)},
 		},
 		"slim": SLIM,
-		"face": SOFT_FACE,
-		"tints": {"BeastEar": Color(0.74, 0.76, 0.84), "BeastTail": Color(0.74, 0.76, 0.84)},
+		"legs": LEGS,
+		"face": GIRL_FACE,
+		"hair": "Hair_Ponytail",
+		"tints": {
+			"Hair_": Color(0.86, 0.88, 0.95),
+			"BeastEar": Color(0.8, 0.82, 0.9),
+			"BeastTail": Color(0.8, 0.82, 0.9),
+		},
 		"held": {
 			"handslot.r": KAYKIT + "items/sword_1handed.gltf",
 			"handslot.l": KAYKIT + "items/shield_round_color.gltf",
 		},
-		"ears": {"parts": ["BeastEar_Wolf", "InnerEar_Wolf"], "at": Vector3(0.34, 2.0, -0.02), "turn": Vector3(-6.0, 0.0, -24.0), "size": 1.6},
+		"ears": {"parts": ["BeastEar_Wolf", "InnerEar_Wolf"], "at": Vector3(0.3, 1.86, -0.02), "turn": Vector3(-6.0, 0.0, -22.0), "size": 1.6},
 		"tail": {"parts": ["BeastTail_Wolf"], "at": Vector3(0.0, 0.42, -0.26), "turn": Vector3(0.0, 0.0, 0.0), "size": 1.3},
-		"height": 1.8,
+		"height": 1.95,
 		"turn": 0.0,
 	},
-	# Sefa, the frost healer: an elf in ice blues with a staff.
+	# Sefa, the frost healer: an elf girl with long ice-blue hair, a white
+	# and blue coat (the Mage without her hat) and a staff.
 	"sefa": {
 		"parts": [KAYKIT + "characters/Mage.glb"],
+		"hidden": ["Mage_Hat"],
 		"animations": KAYKIT_ANIMATIONS,
 		"actions": {
 			"idle": "Idle_A", "walk": "Walking_A", "run": "Running_A",
@@ -106,18 +132,19 @@ const LOOKS: Dictionary[String, Dictionary] = {
 			"hit": "Hit_A", "fall": "Death_A", "cheer": "Cheering",
 		},
 		"palette": {
-			HAIR: Color(0.86, 0.93, 1.0),
-			BROWS: Color(0.42, 0.52, 0.74),
-			Vector2i(1, 1): Color(0.32, 0.52, 0.9),
-			Vector2i(0, 1): Color(0.9, 0.94, 1.0),
-			Vector2i(2, 1): Color(0.3, 0.44, 0.86),
+			BROWS: Color(0.38, 0.5, 0.78),
+			Vector2i(0, 1): Color(0.92, 0.95, 1.0),
+			Vector2i(2, 1): Color(0.3, 0.46, 0.88),
+			Vector2i(1, 1): Color(0.34, 0.54, 0.92),
 		},
 		"slim": SLIM,
-		"face": SOFT_FACE,
-		"tints": {},
+		"legs": LEGS,
+		"face": GIRL_FACE,
+		"hair": "Hair_Long",
+		"tints": {"Hair_": Color(0.66, 0.82, 1.0)},
 		"held": {"handslot.r": KAYKIT + "items/staff.gltf"},
-		"ears": {"parts": ["ElfEar"], "at": Vector3(0.52, 1.6, -0.05), "turn": Vector3(-15.0, 0.0, -68.0)},
-		"height": 2.1,
+		"ears": {"parts": ["ElfEar"], "at": Vector3(0.48, 1.6, -0.05), "turn": Vector3(-15.0, 0.0, -68.0)},
+		"height": 1.9,
 		"turn": 0.0,
 	},
 	"gloop": {

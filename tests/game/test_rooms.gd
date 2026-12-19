@@ -90,10 +90,20 @@ func test_toon_characters_load_at_their_height() -> void:
 		_tree().root.add_child(character)
 		var top := 0.0
 		for mesh: MeshInstance3D in character.find_children("*", "MeshInstance3D", true, false):
-			top = maxf(top, (mesh.global_transform * mesh.get_aabb()).end.y)
+			if mesh.skin != null:  # the body: held items, ears and tails stick out of it
+				top = maxf(top, (mesh.global_transform * mesh.get_aabb()).end.y)
 		check(absf(top - float(CharacterLooks.LOOKS[look_id]["height"])) < 0.05, "%s stands %.2f tall" % [look_id, top])
 		check(character.action_length("attack") > 0.0, look_id + " has an attack")
 		character.free()
+
+
+func test_heroes_hold_items_and_wear_race_parts() -> void:
+	var maren := ToonCharacter.create("maren")
+	_tree().root.add_child(maren)
+	# Sword, shield, two ears and a tail, each on its own bone.
+	check_equal(maren.find_children("*", "BoneAttachment3D", true, false).size(), 5, "Maren's extras")
+	check(maren.find_child("BeastTail_Wolf", true, false) != null, "Maren has a wolf tail")
+	maren.free()
 
 
 func test_character_sprite_faces_where_it_walks() -> void:

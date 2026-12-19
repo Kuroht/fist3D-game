@@ -11,6 +11,8 @@ const CHARGING_TINT := Color(1.0, 0.62, 0.55)
 const KNOCKED_OUT_TINT := Color(0.42, 0.38, 0.44)
 ## How long an attacker holds its swing at the target before stepping back.
 const SWING_HOLD := 0.35
+## How far 3D models turn from their foes towards the camera, so faces show.
+const TOWARDS_CAMERA := 0.6
 
 var unit: Unit
 ## What is drawn: a ToonCharacter or a PixelSprite3D. Both have `flash`.
@@ -34,12 +36,13 @@ func setup(battle_unit: Unit, home: Vector3) -> void:
 	add_child(_make_blob_shadow())
 
 
-# The party stands on the right and faces the foes on the left.
+# The party stands on the right and faces the foes on the left, turned a
+# little towards the camera (TOWARDS_CAMERA).
 func _add_model() -> void:
 	_model = ToonCharacter.create(unit.art)
 	_body = _model
 	add_child(_model)
-	_model.face(Vector2.RIGHT if unit.is_foe() else Vector2.LEFT)
+	_model.face(Vector2(1.0 if unit.is_foe() else -1.0, TOWARDS_CAMERA))
 	_model.play("ready")
 
 

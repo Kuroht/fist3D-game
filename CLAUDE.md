@@ -73,17 +73,23 @@ its room, stronger home monsters via `Battle`'s `depth`). Won, it joins the towe
 
 The look is moving from pixel sprites to 3D toon characters (cel shading,
 bold outlines; the user named Persona as the feel). `game/characters/`:
-`CharacterLooks` lists each look (model parts, tints, height, action ->
-animation), `ToonCharacter` builds one (parts joined on one skeleton,
-`BodyCut` keeps only a base body's head under an outfit, `ToonMaterials`
-for toon shading plus an inverted-hull outline) and plays actions ("idle",
-"walk", "ready", "attack", "cast", "hit", "fall"). Tobin (the `Player` and in
-battle), Maren, Sefa and the Gloop are 3D; every other unit keeps its sprite
-until milestone 19. A look's `body_shows` keeps the bare parts of the base
+The user chose the "HD toon" style (smooth cel-shaded chibi models, a
+manga/JRPG feel; the cast includes other races: beast-folk, elves... while
+monsters are only foes). `CharacterLooks` lists each look (model, KayKit
+`palette` swatch recolours, `slim`, `face`, `held` items, race `ears`/`tail`,
+height, action -> animation), `ToonCharacter` builds one: `KayKitPalette`
+recolours, `BodySlim` thins chunky bodies around their bones, `FaceShape`
+gives bigger eyes and thin brows, `CharacterExtras` fixes items and race
+parts to bones, `ToonMaterials` toon shading plus an inverted-hull outline.
+It plays actions ("idle", "walk", "ready", "attack", "cast", "hit", "fall").
+Tobin (human), Maren (wolf-folk) and Sefa (elf) are KayKit heroes; the Gloop
+is Quaternius; every other unit keeps its sprite until milestone 17. A look's `body_shows` keeps the bare parts of the base
 body (head, forearms, hands) and `hidden` leaves outfit pieces off. `BattleUnitView` and `Encounter` use a model whenever
-`CharacterLooks.has_look(id)`. Models are the CC0 Quaternius packs, copied by
+`CharacterLooks.has_look(id)`. Models are CC0 KayKit and Quaternius packs, copied by
 `npm run models` from the zips in `F:/Assets` (`ASSETS` to change). Godot's
-importer drops the `_Loop` suffix from animation names.
+importer drops the `_Loop` suffix from animation names. Blender scripts in
+`tools/blender/` run with `node tools/blender.js <script>` (ears and tails:
+`beast_parts.py`; the style options sheet: `concept_sheet.py`).
 
 ## Look: HD-2D (the cellar is the template; being replaced, see above)
 
@@ -249,3 +255,6 @@ look at it, commit, tell the user what to try, then stop and wait.
 
 The redesign (`docs/redesign-plan.md`): 8. Rules v2 (done)  9. Floor maps (done)  10. Building (done)
 11. Rank opens floors (done)  12. The story (done)  13. Growing the tower (done)
+
+The look (`docs/look-and-feel-plan.md`): 14. Toon characters (done)  15. Toon party (done)
+16. Visual slice  17. Everyone  18. Every room  19. Dungeons

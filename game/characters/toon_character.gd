@@ -53,6 +53,7 @@ func _ready() -> void:
 	_set_loops()
 	var model_scale := float(_look["height"]) / maxf(_rest_height(), 0.001)
 	_model.scale = Vector3.ONE * model_scale
+	CharacterExtras.add(skeleton, _look)  # after measuring: a raised sword isn't height
 	_style_meshes(model_scale)
 	_model.rotation_degrees.y = float(_look["turn"])
 	play("idle")
@@ -106,12 +107,20 @@ func _add_parts() -> Skeleton3D:
 	var body := (load(str(parts[0])) as PackedScene).instantiate() as Node3D
 	_model.add_child(body)
 	var skeleton := body.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	var hidden: Array = _look.get("hidden", [])
+	for mesh: MeshInstance3D in skeleton.find_children("*", "MeshInstance3D", false, false):
+		if hidden.has(str(mesh.name)):
+			mesh.free()
+			continue
+		if _look.has("face") and str(mesh.name).ends_with("_Head"):
+			FaceShape.apply(mesh, _look["face"])
+		if _look.has("slim"):
+			BodySlim.slim(mesh, float(_look["slim"]))
 	var bare: Array = _look.get("body_shows", [])
 	if not bare.is_empty():
 		for mesh: MeshInstance3D in skeleton.find_children("*", "MeshInstance3D", false, false):
 			if mesh.skin != null and str(mesh.name).to_lower().begins_with("superhero"):
 				BodyCut.keep_bones(mesh, bare)
-	var hidden: Array = _look.get("hidden", [])
 	for index: int in range(1, parts.size()):
 		var part := (load(str(parts[index])) as PackedScene).instantiate() as Node3D
 		for mesh: MeshInstance3D in part.find_children("*", "MeshInstance3D", true, false):
@@ -125,26 +134,35 @@ func _add_parts() -> Skeleton3D:
 	return skeleton
 
 
-# Humans share one library from the animations file; a monster brings its own player.
+# Characters on a shared skeleton take a library from animation files (one
+# file, or several merged); a monster brings its own player.
 func _find_player(skeleton: Skeleton3D) -> AnimationPlayer:
-	var source := str(_look["animations"])
-	if source == "":
+	var source: Variant = _look["animations"]
+	if str(source) == "":
 		return _model.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
 	var player := AnimationPlayer.new()
 	var body := skeleton.get_parent().get_parent()
 	body.add_child(player)
 	player.root_node = player.get_path_to(body)
-	player.add_animation_library("", _library(source))
+	var files: Array = source if source is Array else [source]
+	player.add_animation_library("", _library(files))
 	return player
 
 
-func _library(path: String) -> AnimationLibrary:
-	if not _libraries.has(path):
-		var holder := (load(path) as PackedScene).instantiate()
-		var source := holder.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
-		_libraries[path] = source.get_animation_library("")
-		holder.free()
-	return _libraries[path]
+func _library(files: Array) -> AnimationLibrary:
+	var key := ",".join(files)
+	if not _libraries.has(key):
+		var merged := AnimationLibrary.new()
+		for path: String in files:
+			var holder := (load(path) as PackedScene).instantiate()
+			var source := holder.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+			var library := source.get_animation_library("")
+			for animation_name: StringName in library.get_animation_list():
+				if not merged.has_animation(animation_name):
+					merged.add_animation(animation_name, library.get_animation(animation_name))
+			holder.free()
+		_libraries[key] = merged
+	return _libraries[key]
 
 
 # The packs don't all mark their loops, so the looping actions are set here.
@@ -176,9 +194,16 @@ func _style_meshes(model_scale: float) -> void:
 			if source == null:
 				source = StandardMaterial3D.new()
 			var material := ToonMaterials.make(source, part_tint, mesh_scale)
+			if _is_body_texture(source.albedo_texture):
+				material.albedo_texture = KayKitPalette.recolour(look_id, source.albedo_texture, _look.get("palette", {}))
 			mesh.set_surface_override_material(surface, material)
 			_materials.append(material)
 			_base_colours.append(material.albedo_color)
+
+
+# Only a KayKit character's own colour texture is recoloured, not its items'.
+func _is_body_texture(texture: Texture2D) -> bool:
+	return texture != null and texture.resource_path.contains("kaykit/characters/")
 
 
 # The model's height before scaling, from its meshes' boxes (rest pose).

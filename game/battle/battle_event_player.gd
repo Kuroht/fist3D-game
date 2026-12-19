@@ -93,6 +93,19 @@ func _play_use(event: BattleEvent) -> void:
 		await user.lunge_toward(_view(event.targets[0]).position)
 	else:
 		await user.hop()
+	_show_effects(skill, event.targets)
+
+
+# Fire, frost and light moves burst on their targets as they land; heals sparkle.
+func _show_effects(skill: SkillDef, targets: Array[int]) -> void:
+	var kind := skill.damage_type
+	if skill.heal:
+		kind = "heal"
+	if not SpellEffect.has_kind(kind):
+		return
+	for target_index: int in targets:
+		var view := _view(target_index)
+		SpellEffect.burst(_stage, kind, view.global_position, UnitArt.height(view.unit))
 
 
 func _play_hit(event: BattleEvent) -> void:

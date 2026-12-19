@@ -164,8 +164,10 @@ func show_result(end_event: BattleEvent, won: bool, state: GameState) -> void:
 	_banner.hide()
 	_turn_order.hide()
 	if won:
+		Audio.play_sound("level_up" if end_event.level_ups > 0 else "victory")
 		_result_panel.show_victory(end_event, state)
 	else:
+		Audio.play_sound("defeat")
 		_result_panel.show_defeat(Climb.on_expedition(state))
 	await _result_panel.closed
 

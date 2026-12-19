@@ -67,12 +67,18 @@ func focus_main() -> void:
 	end_day_button.grab_focus()
 
 
+# The floor buttons name their keys: "Up (E)", or "Up (RB)" on a gamepad.
+func _name_floor_keys() -> void:
+	_down_button.text = "< Down (%s)" % InputPrompts.name_of("floor_down")
+	_up_button.text = "Up (%s) >" % InputPrompts.name_of("floor_up")
+
+
 func _build_bottom_bar() -> void:
 	var bar := HBoxContainer.new()
 	bar.add_theme_constant_override("separation", 14)
-	_down_button.text = "< Down (Q)"
+	InputDevice.changed.connect(_name_floor_keys)
+	_name_floor_keys()
 	_down_button.pressed.connect(func() -> void: floor_step.emit(-1))
-	_up_button.text = "Up (E) >"
 	_up_button.pressed.connect(func() -> void: floor_step.emit(1))
 	_floor_label.custom_minimum_size.x = 260
 	_floor_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

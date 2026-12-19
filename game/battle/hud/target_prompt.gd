@@ -21,19 +21,23 @@ var _max_flames: int = 0
 var _title := BattleIcons.make_label("")
 var _flame_text := BattleIcons.make_label("", 16)
 var _flame_box := HBoxContainer.new()
+## Each button with its action, so its text can name the key: "Go (Enter)".
+var _key_buttons: Dictionary[Button, Array] = {}
 
 
 func _ready() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
 	row.add_child(_title)
-	_flame_box.add_child(_make_button("-", func() -> void: _change_flames(-1)))
+	_flame_box.add_child(_make_button("-", "flame_less", func() -> void: _change_flames(-1)))
 	_flame_box.add_child(_flame_text)
-	_flame_box.add_child(_make_button("+", func() -> void: _change_flames(1)))
+	_flame_box.add_child(_make_button("+", "flame_more", func() -> void: _change_flames(1)))
 	row.add_child(_flame_box)
-	row.add_child(_make_button("Go", _confirm))
-	row.add_child(_make_button("Back", _cancel))
+	row.add_child(_make_button("Go", "ui_accept", _confirm))
+	row.add_child(_make_button("Back", "ui_cancel", _cancel))
 	add_child(row)
+	InputDevice.changed.connect(_name_keys)
+	_name_keys()
 	hide()
 
 
@@ -116,9 +120,16 @@ func _refresh() -> void:
 	changed.emit(targets, _flames)
 
 
-func _make_button(text: String, on_press: Callable) -> Button:
+# Names each button's key or gamepad button, e.g. "+ (E)" or "+ (RB)".
+func _name_keys() -> void:
+	for button: Button in _key_buttons:
+		var text_and_action: Array = _key_buttons[button]
+		button.text = "%s (%s)" % [text_and_action[0], InputPrompts.name_of(String(text_and_action[1]))]
+
+
+func _make_button(text: String, action: String, on_press: Callable) -> Button:
 	var button := Button.new()
-	button.text = text
+	_key_buttons[button] = [text, action]
 	# Keyboard and gamepad use the keys above; buttons are for the mouse.
 	button.focus_mode = Control.FOCUS_NONE
 	button.pressed.connect(on_press)

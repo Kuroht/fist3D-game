@@ -15,8 +15,11 @@ var _hp_texts: Dictionary[int, Label] = {}
 var _sp_texts: Dictionary[int, Label] = {}
 
 
-func setup(battle: Battle) -> void:
+func _ready() -> void:
 	add_child(_list)
+
+
+func setup(battle: Battle) -> void:
 	for unit: Unit in battle.units:
 		if not unit.is_foe():
 			_list.add_child(_make_row(unit))

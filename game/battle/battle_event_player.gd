@@ -35,17 +35,20 @@ func _play(event: BattleEvent) -> void:
 		BattleEvent.HIT:
 			await _play_hit(event)
 		BattleEvent.HEAL:
+			Audio.play_sound("heal")
 			hud.popup(_view(event.target).head_position(), "+%d" % event.amount, HEAL_COLOR)
 			hud.change_hp(event.target, event.amount)
 			if event.revived:
 				_view(event.target).show_revive()
 			await _wait(0.35)
 		BattleEvent.SHATTER:
+			Audio.play_sound("shatter")
 			_view(event.unit).show_hit(true)
 			hud.popup(_view(event.unit).body_position(), "BREAK!", WEAK_COLOR, true)
 			hud.show_shattered(event.unit)
 			await _wait(0.5)
 		BattleEvent.KO:
+			Audio.play_sound("knock_out")
 			await _view(event.unit).show_knock_out()
 		BattleEvent.REVEAL:
 			var found := "No new weakness" if event.count == 0 else "Weakness found!"
@@ -65,6 +68,7 @@ func _play(event: BattleEvent) -> void:
 			if hud.show_round(event.count, _stage.battle.toll):
 				await hud.announce("The bell will toll before the next round. Defend!", 1.4)
 		BattleEvent.TOLL:
+			Audio.play_sound("bell_toll")
 			await hud.announce("The bell tolls!", 0.9)
 		BattleEvent.END:
 			end_event = event
@@ -75,6 +79,7 @@ func _play_use(event: BattleEvent) -> void:
 	var skill := Content.data().skill(event.skill)
 	var title := "%s: %s" % [user.unit.display_name, skill.display_name]
 	if event.flames > 0:
+		Audio.play_sound("flame")
 		title += "  +%d flame%s" % [event.flames, "" if event.flames == 1 else "s"]
 	_stage.hud.show_action(title)
 	var attacks_other_side := false
@@ -89,6 +94,8 @@ func _play_use(event: BattleEvent) -> void:
 
 func _play_hit(event: BattleEvent) -> void:
 	var target := _view(event.target)
+	# A little pitch wobble so repeated hits don't sound identical.
+	Audio.play_sound("weak_hit" if event.weak else "hit", randf_range(0.92, 1.08))
 	target.show_hit(event.weak)
 	var color := WEAK_COLOR if event.weak else DAMAGE_COLOR
 	_stage.hud.popup(target.head_position(), str(event.damage), color, event.weak)

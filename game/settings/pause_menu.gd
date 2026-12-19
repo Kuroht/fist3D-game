@@ -1,0 +1,102 @@
+# The pause menu (Esc, or Start on a gamepad): Resume, Settings, and Quit to
+# the title. The game is saved after every step, so quitting loses nothing.
+# Rooms and the tower screen add one as their FIRST child, so pop-ups and
+# battle menus get Esc before it does (unhandled input reaches later
+# children first).
+class_name PauseMenu
+extends CanvasLayer
+
+var _card := PanelContainer.new()
+var _resume_button := Button.new()
+var _settings := SettingsPanel.new()
+
+
+## Adds a pause menu to a scene as its first child (see above).
+static func add_to(scene: Node) -> void:
+	var menu := PauseMenu.new()
+	scene.add_child(menu)
+	scene.move_child(menu, 0)
+
+
+func _ready() -> void:
+	layer = 10  # above every other HUD
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	var dim := ColorRect.new()
+	dim.color = Color(0.0, 0.0, 0.0, 0.55)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var layout := VBoxContainer.new()
+	layout.add_theme_constant_override("separation", 10)
+	var title := BattleIcons.make_label("Paused", 30)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	layout.add_child(title)
+	_resume_button.text = "Resume"
+	_resume_button.pressed.connect(close)
+	layout.add_child(_resume_button)
+	var settings_button := Button.new()
+	settings_button.text = "Settings"
+	settings_button.pressed.connect(_open_settings)
+	layout.add_child(settings_button)
+	var quit_button := Button.new()
+	quit_button.text = "Quit to title"
+	quit_button.pressed.connect(_quit_to_title)
+	layout.add_child(quit_button)
+	_card.custom_minimum_size.x = 300
+	_card.add_child(layout)
+	var holder := Control.new()
+	holder.set_anchors_preset(Control.PRESET_FULL_RECT)
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	holder.add_child(dim)
+	holder.add_child(_card)
+	holder.add_child(_settings)
+	add_child(holder)
+	_settings.closed.connect(_on_settings_closed)
+	_card.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
+	_card.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_card.grow_vertical = Control.GROW_DIRECTION_BOTH
+	hide()
+	# Debug: "--open=pause" or "--open=settings" (for screenshots).
+	var debug_open := DebugArgs.value("open")
+	if debug_open == "pause" or debug_open == "settings":
+		open.call_deferred()
+	if debug_open == "settings":
+		_open_settings.call_deferred()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_action_pressed("pause"):
+		return
+	if visible and _settings.visible:
+		return  # the settings card closes itself
+	get_viewport().set_input_as_handled()
+	if visible:
+		close()
+	else:
+		open()
+
+
+func open() -> void:
+	show()
+	get_tree().paused = true
+	_resume_button.grab_focus()
+
+
+func close() -> void:
+	if visible:
+		Audio.play_sound("ui_back")
+	hide()
+	get_tree().paused = false
+
+
+func _open_settings() -> void:
+	_card.hide()
+	_settings.open()
+
+
+func _on_settings_closed() -> void:
+	_card.show()
+	_resume_button.grab_focus()
+
+
+func _quit_to_title() -> void:
+	get_tree().paused = false
+	Session.go_to_title()

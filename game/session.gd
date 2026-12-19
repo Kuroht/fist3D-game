@@ -16,6 +16,7 @@ var autosave: bool = true
 
 
 func _ready() -> void:
+	Settings.load_settings()
 	new_game()
 
 

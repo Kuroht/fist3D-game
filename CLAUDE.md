@@ -143,6 +143,7 @@ another one. All commands run from the project folder:
 | `npm test`                       | Imports the project, runs all headless tests               |
 | `npm run content`                | Rebuilds `content/data/*.tres` from `reference/data.js`    |
 | `npm run art`                    | Draws missing placeholder art (`-- --force` redraws all)  |
+| `npm run sounds`                 | Makes missing placeholder sounds and music (`-- --force` remakes all) |
 | `npm run golden`                 | Re-records `tests/golden/*.json` from the JS reference     |
 | `npm run balance`                | Runs the balance bot in Node and Godot, compares win rates |
 | `npm run game`                   | Starts the game                                             |
@@ -153,6 +154,7 @@ another one. All commands run from the project folder:
 |   `... --floor=3 --skip-talk`     | Starts on a floor (the bot plays the floors before it); no conversations |
 |   `... --tower --days=4 --floor=2` | Skips to running the tower (the bot runs it 4 days); shows floor 2 |
 |   `... --open=uses`              | With `--tower`: opens a pop-up (`uses`, `residents`, `end-day`, `event`, `set-out`) |
+|   `... --open=pause` / `--open=settings` / `--gamepad` | Opens the pause menu or settings; shows gamepad prompts |
 |   `... --expedition --floor=3 --days=18` | Starts on an expedition floor (the bot runs the tower N days, default 10) |
 
 Headless runs need the class cache, so the scripts run `--import` first.

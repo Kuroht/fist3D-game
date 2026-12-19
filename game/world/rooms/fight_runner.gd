@@ -14,6 +14,8 @@ const CAMERA_MOVE_SECONDS := 0.6
 static func run(room: Node3D, foe_ids: Array[String], battle_spot: Marker3D, player: Player, camera: DioramaCamera, autoplay: bool) -> bool:
 	player.set_exploring(false)
 	var explore_distance := camera.distance
+	var explore_track := Audio.current_track
+	Audio.play_music("boss" if _has_boss(foe_ids) else "battle")
 	_move_camera(room, camera, BATTLE_CAMERA_DISTANCE)
 	while true:
 		var stage := BATTLE_STAGE.instantiate() as BattleStage
@@ -28,11 +30,19 @@ static func run(room: Node3D, foe_ids: Array[String], battle_spot: Marker3D, pla
 			break
 		if not Climb.lose_fight(Session.state):
 			return false
+	Audio.play_music(explore_track)
 	Climb.win_fight(Session.state)
 	camera.follow(player)
 	_move_camera(room, camera, explore_distance)
 	player.set_exploring(true)
 	return true
+
+
+static func _has_boss(foe_ids: Array[String]) -> bool:
+	for foe_id: String in foe_ids:
+		if Content.data().foe(foe_id).boss:
+			return true
+	return false
 
 
 static func _move_camera(room: Node3D, camera: DioramaCamera, distance: float) -> void:

@@ -1,11 +1,13 @@
 # What is drawn over a room while exploring: the floor's name on arrival,
-# short messages ("Found 2 tonics"), conversations and the end-of-climb card.
+# short messages ("Found 2 tonics"), conversations, the end-of-climb card,
+# and control hints in the bottom right corner.
 class_name RoomHud
 extends CanvasLayer
 
 signal end_card_closed
 
 var dialogue := DialogueBox.new()
+var prompts := PromptBar.new()
 
 var _floor_title := BattleIcons.make_label("", 34)
 var _floor_subtitle := BattleIcons.make_label("", 18)
@@ -39,6 +41,11 @@ func _ready() -> void:
 
 	_end_card.hide()
 	add_child(_end_card)
+
+	add_child(prompts)
+	prompts.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 16)
+	prompts.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	prompts.grow_vertical = Control.GROW_DIRECTION_BEGIN
 
 
 ## "Floor 2" over "Fungus hall", fading in and out.

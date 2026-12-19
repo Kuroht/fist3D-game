@@ -44,6 +44,7 @@ func _ready() -> void:
 	if tower_mode:
 		_start_tower_mode()
 		return
+	PauseMenu.add_to(self)
 	_hud = RoomHud.new()
 	add_child(_hud)
 	# Opened straight from the editor (F6) or with --floor / --expedition:
@@ -75,6 +76,7 @@ func _start_tower_mode() -> void:
 
 
 func _arrive() -> void:
+	Audio.play_music("sea" if expedition_room else "climb")
 	var floor_def := Climb.floor_def(Session.state)
 	var place := "Floor %d" % (floor_index + 1)
 	if expedition_room:
@@ -82,6 +84,7 @@ func _arrive() -> void:
 	_hud.show_floor_title(place, floor_def.display_name)
 	Session.save()
 	await _talk(arrival_talk)
+	_show_explore_hints()
 	if DebugArgs.has("start-battle"):
 		start_next_fight()
 
@@ -123,6 +126,7 @@ func _on_encounter_triggered(encounter: Encounter) -> void:
 		await _talk(last_fight_talk)
 	encounter.set_active(false)
 	ClimbSkip.apply_fight_options(Session.state)
+	_hud.prompts.show_hints([])  # the battle has its own controls
 	var won := await FightRunner.run(self, encounter.foe_ids, _battle_spot, _player, _camera, autoplay_battles)
 	if not won:
 		await _retreat()
@@ -139,6 +143,7 @@ func _on_encounter_triggered(encounter: Encounter) -> void:
 		return
 	_place_next_encounter()
 	Session.save()
+	_show_explore_hints()
 	_busy = false
 
 
@@ -150,6 +155,7 @@ func _on_chest_touched() -> void:
 		return
 	var found := Climb.open_chest(Session.state)
 	_chest.show_open(true)
+	Audio.play_sound("chest")
 	_hud.show_message("Found " + ChestText.describe(found) + ".")
 	Session.save()
 
@@ -204,6 +210,11 @@ func _talk(talk_id: String) -> void:
 	if DebugArgs.has("skip-talk"):
 		return
 	_player.set_frozen(true)
+	_hud.prompts.show_hints([["ui_accept", "Next"]])
 	await _hud.dialogue.play(Content.data().talk[talk_id])
+	_show_explore_hints()
 	_player.set_frozen(false)
 
+
+func _show_explore_hints() -> void:
+	_hud.prompts.show_hints([[InputPrompts.move_name, "Move"], ["pause", "Pause"]])

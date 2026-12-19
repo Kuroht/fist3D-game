@@ -7,8 +7,8 @@ extends PanelContainer
 
 signal _advanced
 
-## Letters typed per second.
-const TYPING_SPEED := 60.0
+## A typing blip every this many letters.
+const LETTERS_PER_BLIP := 3
 
 var _portrait := BattleIcons.make_rect(BattleIcons.named("type_unknown"), 4)
 var _name_label := BattleIcons.make_label("", 20)
@@ -47,9 +47,16 @@ func _show_line(line: TalkLine) -> void:
 	_portrait.texture = UnitArt.speaker_portrait(line.speaker)
 	_name_label.text = speaker_name(line.speaker)
 	_text_label.text = line.text
-	_text_label.visible_ratio = 0.0
+	_text_label.visible_characters = 0
 	_typing = create_tween()
-	_typing.tween_property(_text_label, "visible_ratio", 1.0, line.text.length() / TYPING_SPEED)
+	_typing.tween_method(_type_up_to, 0, line.text.length(), line.text.length() / Settings.text_speed)
+
+
+# Shows the first `count` letters, with a soft blip now and then.
+func _type_up_to(count: int) -> void:
+	if count > _text_label.visible_characters and count % LETTERS_PER_BLIP == 0:
+		Audio.play_sound("talk")
+	_text_label.visible_characters = count
 
 
 ## The name to show for a speaker id: a hero's name, or a monster's.

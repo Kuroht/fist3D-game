@@ -1,4 +1,4 @@
-# The first screen: New game, Continue (if there is a save) and Quit.
+# The first screen: Continue (if there is a save), New game, Settings, Quit.
 # Debug: "--floor=N" (1-5) or "--start-battle" skip straight into a floor;
 # "--tower" skips the climb ("--days=N": the bot runs the tower N days first);
 # "--expedition" (with "--floor=N", 1-3, and "--days=N") skips to the expedition.
@@ -7,18 +7,43 @@ extends Control
 @onready var _continue_button: Button = %ContinueButton
 @onready var _new_game_button: Button = %NewGameButton
 
+var _settings: SettingsPanel
+
 
 func _ready() -> void:
 	if _skip_to_debug_floor():
 		return
+	Audio.play_music("title")
+	_add_backdrop()
 	_continue_button.disabled = not Session.has_save()
 	_new_game_button.pressed.connect(_on_new_game)
 	_continue_button.pressed.connect(_on_continue)
 	(%QuitButton as Button).pressed.connect(get_tree().quit)
+	(%SettingsButton as Button).pressed.connect(_open_settings)
+	_settings = SettingsPanel.new()  # made here, so a debug skip leaks nothing
+	add_child(_settings)
+	_settings.closed.connect((%SettingsButton as Button).grab_focus)
 	if _continue_button.disabled:
 		_new_game_button.grab_focus()
 	else:
 		_continue_button.grab_focus()
+
+
+# Lanternspire at night (game/art/ui/title_backdrop.png, 320x180 drawn at 4x),
+# behind the menu.
+func _add_backdrop() -> void:
+	var backdrop := TextureRect.new()
+	backdrop.texture = load("res://game/art/ui/title_backdrop.png") as Texture2D
+	backdrop.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(backdrop)
+	move_child(backdrop, 1)  # just above the plain background
+
+
+func _open_settings() -> void:
+	_settings.open()
 
 
 func _on_new_game() -> void:

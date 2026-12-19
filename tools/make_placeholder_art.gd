@@ -251,6 +251,8 @@ func _draw_floor_art() -> void:
 	_save(UseArt.lectern(), "props/use_school.png")
 	_save(UseArt.nest(), "props/use_den.png")
 	_save(UseArt.weapon_rack(), "props/use_forge.png")
+	_save(TitleArt.backdrop(), "ui/title_backdrop.png")
+	_save(TitleArt.icon(), "ui/icon.png")
 
 
 func _save(image: Image, relative_path: String) -> void:

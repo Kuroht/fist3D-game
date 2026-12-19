@@ -16,6 +16,7 @@ func _ready() -> void:
 	var floor_text := DebugArgs.value("floor")
 	if floor_text != "":
 		floor_index = clampi(int(floor_text) - 1, 0, Content.data().floors.size() - 1)
+	PauseMenu.add_to(self)
 	add_child(hud)
 	hud.floor_step.connect(_on_floor_step)
 	hud.end_day_pressed.connect(end_day)
@@ -25,6 +26,7 @@ func _ready() -> void:
 	hud.forecast_panel.rank_up_pressed.connect(_on_rank_up)
 	hud.use_picker.changed.connect(_after_change)
 	hud.resident_panel.changed.connect(_after_change)
+	Audio.play_music("tower")
 	show_floor(floor_index)
 	hud.focus_main()
 	_open_debug_pop_up.call_deferred()
@@ -45,6 +47,7 @@ func show_floor(index: int) -> void:
 func end_day() -> void:
 	var report := Tower.pass_day(Session.state)
 	Session.save()
+	Audio.play_sound("coins")
 	_redraw()
 	await hud.day_pop_ups.show_report(report, Session.state)
 	if Session.state.event_day != 0:

@@ -26,6 +26,7 @@ static func manage(state: GameState, days: int) -> Array[String]:
 			if resident.floor_index < 0 and state.ally_id != resident.id:
 				_try_place(state, resident)
 		Tower.rank_up(state)
+		_build(state)  # rules v2 only: no plots with cheats off
 		var forecast := Tower.pass_day(state).forecast
 		log_lines.append("d%d vis%d %d/%d +%dc +%de xp%d fg%d | lv%d g%d c%d e%d t%d r%d" % [
 			state.day, forecast.visitors, forecast.danger, forecast.comfort, forecast.coins,
@@ -46,6 +47,22 @@ static func _try_place(state: GameState, resident: Resident) -> void:
 	for floor_index: int in order:
 		if Tower.place_on_floor(state, resident.id, floor_index):
 			return
+
+
+# Fills empty plots with the first building that fits, keeping enough
+# coins for the next rank once the party is strong enough for it.
+static func _build(state: GameState) -> void:
+	var reserve := 0
+	var next := Tower.next_rank(state)
+	if next != null and state.level >= next.need_level:
+		reserve = next.cost
+	for floor_index: int in BuildingList.ALL_FLOORS:
+		for plot: int in Buildings.plot_count(state, floor_index):
+			if Buildings.on_plot(state, floor_index, plot) != "":
+				continue
+			for building_id: String in Buildings.choices(floor_index):
+				if state.coins - BuildingList.building(building_id).coins >= reserve and Buildings.build(state, floor_index, plot, building_id):
+					break
 
 
 static func _owns_species(state: GameState, species_id: String) -> bool:

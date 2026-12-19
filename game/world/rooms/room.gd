@@ -83,8 +83,8 @@ func _build_map() -> void:
 		gate.setup(tint, closed)
 		if fight >= 0:
 			_gates[fight] = gate
-	if not tower_mode:
-		_camera.follow_max.x += (count - 1) * FloorMap.SPACING
+	# The camera may follow along the whole row (tower mode pans to plots).
+	_camera.follow_max.x += (count - 1) * FloorMap.SPACING
 
 
 # In tower mode the room shows a floor of the home tower; climbing, the

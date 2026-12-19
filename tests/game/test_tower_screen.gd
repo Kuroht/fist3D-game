@@ -75,6 +75,23 @@ func test_resident_panel_summons_with_essence() -> void:
 	screen.free()
 
 
+func test_build_panel_builds_on_a_plot_and_shows_it() -> void:
+	var screen := _open_screen()
+	var plots_before := screen._room.life.find_children("Plot*", "", false, false).size()
+	check_equal(plots_before, Buildings.plot_count(Session.state, 0), "a plot shown for each")
+	screen.hud.build_panel.open_for(Session.state, 0)
+	var plot_button := _find_button(screen.hud.build_panel, "Plot 1")
+	check(plot_button != null, "plot 1 is listed")
+	if plot_button != null:
+		plot_button.pressed.emit()
+	var beds := _find_button(screen.hud.build_panel, "Herb beds")
+	check(beds != null and not beds.disabled, "herb beds offered and affordable")
+	if beds != null:
+		beds.pressed.emit()
+	check_equal(Buildings.on_plot(Session.state, 0, 0), "herb_beds", "built")
+	screen.free()
+
+
 func _open_screen() -> TowerScreen:
 	Session.state = GameState.skip_to_tower()
 	var screen := (load(TOWER_SCREEN) as PackedScene).instantiate() as TowerScreen

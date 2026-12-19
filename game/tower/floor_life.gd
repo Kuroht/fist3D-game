@@ -14,6 +14,8 @@ const MAX_ADVENTURERS := 5
 const EVOLVED_SCALE := 1.3
 ## Camera distance for looking at the whole floor.
 const CAMERA_DISTANCE := 25.0
+## How far left of a plot the camera aims (see look_at_chamber).
+const PLOT_VIEW_SHIFT := 3.5
 ## Where the use prop stands, unless the room has a UseSpot marker.
 const DEFAULT_USE_SPOT := Vector3(1.5, 0.0, -3.3)
 
@@ -21,28 +23,36 @@ const DEFAULT_USE_SPOT := Vector3(1.5, 0.0, -3.3)
 var prop_spot: Vector3 = Vector3.ZERO
 ## Where adventurers come in.
 var entrance: Vector3 = Vector3.ZERO
+## What the camera looks at; look_at_chamber() moves it along the map.
+var _view := Marker3D.new()
 
 
 ## Joins a room in tower mode: the camera pulls back to see the whole floor,
 ## and a soft light stands in for Tobin's lantern (he is not there).
 func place_in(room: Node3D, camera: DioramaCamera) -> void:
 	room.add_child(self)
-	var middle := Marker3D.new()
-	middle.position = Vector3(0.0, 0.0, -0.5)
-	room.add_child(middle)
+	_view.position = Vector3(0.0, 0.0, -0.5)
+	room.add_child(_view)
 	camera.distance = CAMERA_DISTANCE
-	camera.follow(middle)
+	camera.follow(_view)
 	var overview_light := OmniLight3D.new()
-	overview_light.position = Vector3(0.0, 5.0, 1.5)
+	overview_light.position = Vector3(0.0, 5.0, 2.0)
 	overview_light.light_color = Color(1.0, 0.9, 0.75)
 	overview_light.light_energy = 0.9
 	overview_light.omni_range = 14.0
-	room.add_child(overview_light)
+	_view.add_child(overview_light)  # moves with the view along the map
+
+
+## Pans the camera to a chamber of the floor map (0 = where residents live).
+## Plots are shown a little right of centre, clear of the build card.
+func look_at_chamber(chamber: int) -> void:
+	_view.position.x = FloorMap.chamber_x(chamber) - (PLOT_VIEW_SHIFT if chamber > 0 else 0.0)
 
 
 func show_floor(state: GameState, floor_index: int) -> void:
 	for child: Node in get_children():
 		child.queue_free()
+	_add_plots(state, floor_index)
 	var use := state.floor_uses[floor_index]
 	if use != Tower.USE_NONE:
 		_add_use_prop(use)
@@ -74,6 +84,16 @@ static func adventurers_on(state: GameState, floor_index: int, forecast: Forecas
 		if use != Tower.USE_NONE:
 			used_floors += 1
 	return mini(MAX_ADVENTURERS, ceili(forecast.visitors / float(used_floors)))
+
+
+# Every plot of the floor: its building, or an empty plot with a sign.
+func _add_plots(state: GameState, floor_index: int) -> void:
+	var tint := ChamberDressing.tint(Content.data().floors[floor_index].theme)
+	for plot: int in Buildings.plot_count(state, floor_index):
+		var look := BuildingLook.make(Buildings.on_plot(state, floor_index, plot), "Empty plot %d" % (plot + 1), tint)
+		look.name = "Plot%d" % (plot + 1)
+		look.position = FloorMap.plot_position(plot)
+		add_child(look)
 
 
 func _add_use_prop(use: String) -> void:

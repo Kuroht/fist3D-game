@@ -60,12 +60,14 @@ static func forge_need(state: GameState) -> int:
 static func forecast(state: GameState) -> Forecast:
 	var result := Forecast.new()
 	_add_danger_and_comfort(state, result)
+	Buildings.add_mood(state, result)  # rules v2 (nothing with cheats off)
 	var gap := result.danger - result.comfort
 	# Danger draws adventurers; danger above comfort scares them off.
 	result.visitors = maxi(1, JsMath.round_half_up(3 + state.rank * 2 + mini(result.danger, result.comfort) * 1.6 - maxi(0, gap) * 1.5))
 	result.mood = _mood(result.danger, gap)
 	for floor_index: int in state.floor_uses.size():
 		var floor_yield := _floor_yield(state, floor_index, result.visitors)
+		Buildings.add_to_yield(state, floor_index, floor_yield)
 		result.floors.append(floor_yield)
 		result.coins += floor_yield.coins
 		result.essence += floor_yield.essence

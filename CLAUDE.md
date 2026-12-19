@@ -28,6 +28,10 @@ Tobin's cheats, each unlocked at a party level; new v2 rules check
 Equipment is v2 too: items in `content/data/equipment_list.gd` (`EquipmentList`),
 rules in `sim/equipment.gd` (bonuses are zero with cheats off), found in chests
 (`Climb.chest_equipment`). `game/party/` holds the stats page (pause menu > Party).
+Buildings are v2 too: the list is `content/data/building_list.gd` (`BuildingList`), rules
+in `sim/tower/buildings.gd` (plots per floor, building, daily output added to
+`Tower.forecast`; a resident who likes the kind of work adds 50%). State is
+`GameState.buildings` ("floor:plot" -> id, save version 6).
 
 ## Layers (never break these)
 
@@ -113,7 +117,8 @@ Beating the Warden runs `Tower.claim` and the "Run the tower" card; from then on
 a wide camera, and `FloorLife` (the use prop, residents and adventurers as
 `Wanderer`s; residents with no floor wait in the core). `hud/` is one script per
 part (`ResourceBar`, `FloorPanel`, `ForecastPanel`, and the `TowerCard` pop-ups
-`UsePicker`, `ResidentPanel`, `DayPopUps`). Panels call `Tower` directly, then
+`UsePicker`, `BuildPanel`, `ResidentPanel`, `DayPopUps`). Plot `i` stands in chamber `i+1`
+(`FloorMap.plot_position`), drawn by `BuildingLook`; the build card pans the camera there. Panels call `Tower` directly, then
 the screen saves and redraws. `TowerBot` (`sim/bot/`) is the balance bot's way of
 running the tower, shared by `tools/balance.gd` and `--tower --days=N`.
 
@@ -195,7 +200,7 @@ another one. All commands run from the project folder:
 |   `... --floor=3 --skip-talk`     | Starts on a floor (the bot plays the floors before it); no conversations |
 |   `... --chamber=2`              | Starts in that chamber of the floor map |
 |   `... --tower --days=4 --floor=2` | Skips to running the tower (the bot runs it 4 days); shows floor 2 |
-|   `... --open=uses`              | With `--tower`: opens a pop-up (`uses`, `residents`, `end-day`, `event`, `set-out`) |
+|   `... --open=uses`              | With `--tower`: opens a pop-up (`uses`, `build`, `build-plot`, `residents`, `end-day`, `event`, `set-out`) |
 |   `... --open=pause` / `--open=settings` / `--open=party` / `--gamepad` | Opens the pause menu, settings or the stats page; shows gamepad prompts |
 |   `... --expedition --floor=3 --days=18` | Starts on an expedition floor (the bot runs the tower N days, default 10) |
 
@@ -210,5 +215,5 @@ look at it, commit, tell the user what to try, then stop and wait.
 1. Rules (done)  2. One good-looking room (done)  3. One full battle (done)  4. The climb (done)  5. The tower (done)  6. The expedition (done)
 7. Polish (done)
 
-The redesign (`docs/redesign-plan.md`): 8. Rules v2 (done)  9. Floor maps (done)  10. Building
+The redesign (`docs/redesign-plan.md`): 8. Rules v2 (done)  9. Floor maps (done)  10. Building (done)
 11. Rank opens floors  12. The story  13. Growing the tower

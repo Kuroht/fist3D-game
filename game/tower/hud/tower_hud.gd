@@ -14,6 +14,7 @@ var resource_bar := ResourceBar.new()
 var floor_panel := FloorPanel.new()
 var forecast_panel := ForecastPanel.new()
 var use_picker := UsePicker.new()
+var build_panel := BuildPanel.new()
 var resident_panel := ResidentPanel.new()
 var day_pop_ups := DayPopUps.new()
 var expedition_card := ExpeditionCard.new()
@@ -35,7 +36,7 @@ func _ready() -> void:
 	forecast_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	forecast_panel.position.y = 64
 	_build_bottom_bar()
-	for card: TowerCard in [use_picker, resident_panel, day_pop_ups, expedition_card]:
+	for card: TowerCard in [use_picker, build_panel, resident_panel, day_pop_ups, expedition_card]:
 		add_child(card)
 		card.closed.connect(focus_main)
 
@@ -99,4 +100,4 @@ func _build_bottom_bar() -> void:
 
 
 func _pop_up_open() -> bool:
-	return use_picker.visible or resident_panel.visible or day_pop_ups.visible or expedition_card.visible
+	return use_picker.visible or build_panel.visible or resident_panel.visible or day_pop_ups.visible or expedition_card.visible

@@ -87,7 +87,7 @@ Each one ends as before: tests, screenshots, commit, then wait for you.
 |----|------------------------|---------------------------------------------------------------------------|
 | 8  | Rules v2 (done)        | No level cap, Tobin's growth, the first cheat skills, the balance bot's new targets, save migration |
 | 9  | Floor maps (done)      | The cellar is a multi-room map; then the other four floors               |
-| 10 | Building               | Plots, buildings and daily production, shown on the maps; residents work there |
+| 10 | Building (done)        | Plots, buildings and daily production, shown on the maps; residents work there |
 | 11 | Rank opens floors      | Ranking up unlocks new areas and plots                                   |
 | 12 | The story              | Intro, talks and the ending rewritten for the new premise                |
 | 13 | Growing the tower      | New floors on top, generated from room pieces; endless dive              |
@@ -117,6 +117,23 @@ the first two expedition chests), the balance bot wins:
 | Expedition after 7 days | 98%     | 91%    |
 | Expedition after 10 days| 100%    | 100%   |
 
+With buildings (milestone 10: one plot on each of floors 1-4, the bot fills
+them while saving for the next rank), the balance bot wins:
+
+| Fight                   | careful | sloppy |
+|-------------------------|--------:|-------:|
+| Warden (F5.1)           | 100%    | 100%   |
+| Expedition after 1 day  | 61%     | 14%    |
+| Expedition after 4 days | 95%     | 83%    |
+| Expedition after 7 days | 100%    | 100%   |
+| Expedition after 10 days| 100%    | 100%   |
+
+Two plots a floor pushed the sloppy bot to 90% by day 4, so each floor starts
+with one; milestone 11 adds plots with rank, and rank needs party level.
+The careful day-1 number (61%) is a little over the target below: it comes
+from the bot building on day 1 with its starting coins. Raising prices
+barely moved it.
+
 **Targets for v2,** kept so that building the tower still matters
 (design rule 1): a careful player wins the expedition on day 1 at most about
 half the time, and a sloppy one needs about a week. Equipment bonuses stay
@@ -129,5 +146,6 @@ own targets.
 - How much stronger should Tobin be than the others? He should feel
   overpowered without making fights trivial. Milestone 8 tries numbers, and
   you play-test them.
-- Which buildings go on which floors (milestone 10).
+- Which buildings go on which floors: the first list is in
+  `content/data/building_list.gd`; play-test it.
 - Which Kenney 3D packs to use (milestone 9, asked with links and licences).

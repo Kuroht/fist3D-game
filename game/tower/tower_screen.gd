@@ -22,6 +22,9 @@ func _ready() -> void:
 	hud.end_day_pressed.connect(end_day)
 	hud.set_out_pressed.connect(_on_set_out)
 	hud.floor_panel.change_use_pressed.connect(func() -> void: hud.use_picker.open_for(Session.state, floor_index))
+	hud.floor_panel.build_pressed.connect(func() -> void: hud.build_panel.open_for(Session.state, floor_index))
+	hud.build_panel.changed.connect(_after_change)
+	hud.build_panel.look_at.connect(func(chamber: int) -> void: _room.life.look_at_chamber(chamber))
 	hud.floor_panel.residents_pressed.connect(func() -> void: hud.resident_panel.open_for(Session.state, floor_index))
 	hud.forecast_panel.rank_up_pressed.connect(_on_rank_up)
 	hud.use_picker.changed.connect(_after_change)
@@ -90,12 +93,17 @@ func _redraw() -> void:
 	_room.life.show_floor(Session.state, floor_index)
 
 
-# Debug: "--open=uses|residents|end-day|event|set-out" opens that pop-up (for
+# Debug: "--open=uses|build|build-plot|residents|end-day|event|set-out" opens that pop-up (for
 # screenshots). "event" shows the first event in the content.
 func _open_debug_pop_up() -> void:
 	match DebugArgs.value("open"):
 		"uses":
 			hud.use_picker.open_for(Session.state, floor_index)
+		"build":
+			hud.build_panel.open_for(Session.state, floor_index)
+		"build-plot":
+			hud.build_panel.open_for(Session.state, floor_index)
+			hud.build_panel._show_plot(0)
 		"residents":
 			hud.resident_panel.open_for(Session.state, floor_index)
 		"end-day":

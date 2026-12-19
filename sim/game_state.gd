@@ -54,6 +54,8 @@ var cheats: bool = true
 var equipment: Array[String] = []
 ## ...and who wears what: hero id -> {slot: item id}.
 var equipped: Dictionary[String, Dictionary] = {}
+## Rules v2: buildings on plots, "floor:plot" -> building id (see Buildings).
+var buildings: Dictionary[String, String] = {}
 
 
 ## A brand new game at the bottom of the tower.

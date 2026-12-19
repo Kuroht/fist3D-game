@@ -26,6 +26,16 @@ const STAIR_PARTS: Array[String] = ["DoorJambLeft", "DoorJambRight", "DoorLintel
 const REPEATED_PARTS: Array[String] = ["PillarLeft", "PillarRight"]
 
 
+## Plots for buildings (rules v2) stand in the back half of a chamber.
+const PLOT_Z := -1.6
+
+
+## Where a floor's plot is: plot 0 in chamber 1, plot 1 in chamber 2, and so
+## on, so buildings fill the chambers the party fought through.
+static func plot_position(plot: int) -> Vector3:
+	return Vector3(chamber_x(plot + 1), 0.0, PLOT_Z)
+
+
 ## How many chambers a floor with this many fights gets.
 static func chamber_count(fight_count: int) -> int:
 	return fight_count + 2

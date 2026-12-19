@@ -39,6 +39,7 @@ func _ready() -> void:
 	dialogue.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	dialogue.grow_vertical = Control.GROW_DIRECTION_BEGIN
 
+	_end_card.theme_type_variation = &"CardPanel"
 	_end_card.hide()
 	add_child(_end_card)
 

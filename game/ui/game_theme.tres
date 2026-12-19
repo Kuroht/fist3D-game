@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=14 format=3]
+[gd_resource type="Theme" load_steps=17 format=3]
 
 ; The look of every menu and panel. Set as the project's default theme in
 ; Project Settings > GUI > Theme, so every Control uses it automatically.
@@ -10,25 +10,33 @@
 ; Body text: Alegreya Sans Medium (SIL Open Font License, see CREDITS.md).
 ; Titles use fonts/title_font.tres (BattleIcons.make_title).
 [ext_resource type="FontFile" path="res://game/ui/fonts/AlegreyaSans-Medium.ttf" id="1_body"]
+; Window frames: Kenney's Fantasy UI Borders (CC0), tinted by tools/art/ui_frames.gd.
+[ext_resource type="Texture2D" path="res://game/art/ui/frames/window.png" id="2_window"]
+[ext_resource type="Texture2D" path="res://game/art/ui/frames/card.png" id="3_card"]
 
-[sub_resource type="StyleBoxFlat" id="panel"]
-content_margin_left = 14.0
-content_margin_top = 10.0
-content_margin_right = 14.0
-content_margin_bottom = 10.0
-bg_color = Color(0.118, 0.071, 0.157, 0.92)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.81, 0.75, 0.3)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-shadow_color = Color(0.04, 0.01, 0.06, 0.45)
-shadow_size = 10
-shadow_offset = Vector2(0, 4)
+; Every panel: a gold frame with notched corners.
+[sub_resource type="StyleBoxTexture" id="window_frame"]
+content_margin_left = 16.0
+content_margin_top = 13.0
+content_margin_right = 16.0
+content_margin_bottom = 13.0
+texture = ExtResource("2_window")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+
+; Pop-up cards and conversations (theme_type_variation "CardPanel"): a double frame.
+[sub_resource type="StyleBoxTexture" id="card_frame"]
+content_margin_left = 22.0
+content_margin_top = 18.0
+content_margin_right = 22.0
+content_margin_bottom = 18.0
+texture = ExtResource("3_card")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
 
 [sub_resource type="StyleBoxFlat" id="button_normal"]
 content_margin_left = 12.0
@@ -210,8 +218,10 @@ OptionButton/colors/font_pressed_color = Color(0.984, 0.933, 0.902, 1)
 OptionButton/colors/font_hover_pressed_color = Color(1, 0.9, 0.85, 1)
 OptionButton/styles/pressed = SubResource("button_hover")
 OptionButton/styles/hover_pressed = SubResource("button_hover")
-Panel/styles/panel = SubResource("panel")
-PanelContainer/styles/panel = SubResource("panel")
+CardPanel/base_type = &"PanelContainer"
+CardPanel/styles/panel = SubResource("card_frame")
+Panel/styles/panel = SubResource("window_frame")
+PanelContainer/styles/panel = SubResource("window_frame")
 PopupMenu/colors/font_color = Color(0.984, 0.933, 0.902, 1)
 PopupMenu/colors/font_hover_color = Color(0.165, 0.063, 0.133, 1)
 PopupMenu/styles/hover = SubResource("button_pressed")

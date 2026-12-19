@@ -9,6 +9,8 @@ var _button := Button.new()
 
 
 func _ready() -> void:
+	# The double frame of pop-ups (the theme's CardPanel).
+	theme_type_variation = &"CardPanel"
 	var layout := VBoxContainer.new()
 	layout.add_theme_constant_override("separation", 10)
 	_lines.alignment = BoxContainer.ALIGNMENT_CENTER

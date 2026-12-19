@@ -16,6 +16,8 @@ var _back_button := Button.new()
 
 
 func _ready() -> void:
+	# The double frame of pop-ups (the theme's CardPanel).
+	theme_type_variation = &"CardPanel"
 	process_mode = Node.PROCESS_MODE_ALWAYS  # works while the game is paused
 	custom_minimum_size.x = WIDTH
 	var layout := VBoxContainer.new()

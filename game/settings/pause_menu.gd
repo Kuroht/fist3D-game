@@ -40,6 +40,7 @@ func _ready() -> void:
 	quit_button.text = "Quit to title"
 	quit_button.pressed.connect(_quit_to_title)
 	layout.add_child(quit_button)
+	_card.theme_type_variation = &"CardPanel"
 	_card.custom_minimum_size.x = 300
 	_card.add_child(layout)
 	var holder := Control.new()

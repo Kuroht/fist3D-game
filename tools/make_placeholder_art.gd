@@ -111,6 +111,9 @@ func _draw_floor_art() -> void:
 	_save(UseArt.weapon_rack(), "props/use_forge.png")
 	_save(TitleArt.backdrop(), "ui/title_backdrop.png")
 	_save(TitleArt.icon(), "ui/icon.png")
+	# Window frames made from Kenney's Fantasy UI Borders (CC0).
+	_save(UiFrames.frame("006"), "ui/frames/window.png")
+	_save(UiFrames.frame("014"), "ui/frames/card.png")
 
 
 func _save(image: Image, relative_path: String) -> void:

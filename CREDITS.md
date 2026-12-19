@@ -6,8 +6,14 @@ Lanternspire. Rules and content from `reference/`.
 
 ## Art
 
-All art is placeholder, drawn by `tools/make_placeholder_art.gd`. No outside
-assets are used yet.
+All sprites and textures are placeholders drawn by `tools/make_placeholder_art.gd`.
+The window frames come from one outside pack (below).
+
+## UI frames
+
+- **Fantasy UI Borders** by Kenney (www.kenney.nl), CC0. Two designs (006, 014)
+  are in `game/art/ui/frames/kenney/` with the pack's licence; `tools/art/ui_frames.gd`
+  tints them into the game's window frames. https://kenney.nl/assets/fantasy-ui-borders
 
 ## Sound and music
 

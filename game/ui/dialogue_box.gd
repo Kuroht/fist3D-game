@@ -17,6 +17,8 @@ var _typing: Tween
 
 
 func _ready() -> void:
+	# The double frame of pop-ups (the theme's CardPanel).
+	theme_type_variation = &"CardPanel"
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 16)
 	_portrait.custom_minimum_size = Vector2(64, 96)

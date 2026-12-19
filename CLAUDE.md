@@ -136,9 +136,10 @@ add a `BattleStage` at its `BattleSpot` marker and point the camera at it.
   which rooms and the tower screen add as their first child (pop-ups see Esc first).
 - The look follows the browser prototype: `game/ui/game_theme.tres` (plum panels,
   rose accents, warm ink text, Alegreya Sans) is the project theme; titles use
-  Grenze Gotisch via `BattleIcons.make_title`; rooms are warm and bright.
-  Heroes share one sprite shape; `tools/art/hero_gear.gd` draws what sets each apart
-  (Tobin's lantern, Maren's plume and shield, Sefa's ice staff). In battle, `HeroTag`
+  Grenze Gotisch via `BattleIcons.make_title`; panels are framed with Kenney's Fantasy UI
+  Borders (CC0, tinted by `tools/art/ui_frames.gd`), pop-ups use the `CardPanel` variation; rooms are warm and bright.
+  Heroes and adventurers are drawn by `tools/art/hero_art.gd` (24x36 frames, shaded,
+  each hero with their own gear). In battle, `HeroTag`
   names each hero overhead and the party panel shows their faces.
 - `InputDevice` (autoload) knows whether the keyboard or a gamepad was used last;
   `InputPrompts` names an action's key or button from the Input Map; `PromptBar`

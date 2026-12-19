@@ -16,6 +16,8 @@ var _title := BattleIcons.make_title("", 36)
 
 
 func _ready() -> void:
+	# The double frame of pop-ups (the theme's CardPanel).
+	theme_type_variation = &"CardPanel"
 	custom_minimum_size.x = WIDTH
 	_layout.add_theme_constant_override("separation", 8)
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

@@ -92,6 +92,21 @@ func test_build_panel_builds_on_a_plot_and_shows_it() -> void:
 	screen.free()
 
 
+func test_rank_up_opens_an_area_and_can_go_and_see_it() -> void:
+	var screen := _open_screen()
+	Session.state.coins = 500
+	Session.state.level = 6
+	screen._on_rank_up()
+	check(screen.hud.rank_up_card.visible, "the rank-up card shows")
+	var visit := _find_button(screen.hud.rank_up_card, "Go and see the Spore grotto")
+	check(visit != null, "the spore grotto is listed")
+	if visit != null:
+		visit.pressed.emit()
+	check_equal(screen.floor_index, 1, "on the fungus hall")
+	check_equal(screen.view_chamber, screen._room.chamber_count - 2, "looking at its first area")
+	screen.free()
+
+
 func _open_screen() -> TowerScreen:
 	Session.state = GameState.skip_to_tower()
 	var screen := (load(TOWER_SCREEN) as PackedScene).instantiate() as TowerScreen

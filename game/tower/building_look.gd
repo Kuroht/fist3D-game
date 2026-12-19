@@ -36,7 +36,7 @@ static func make(building_id: String, plot_label: String, tint: Color) -> Node3D
 	base.scale = BASE_SIZE
 	root.add_child(base)
 	if building_id == "":
-		root.add_child(_sign(plot_label))
+		root.add_child(sign_label(plot_label))
 		return root
 	for piece: Array in LOOKS.get(building_id, []):
 		var node := _piece(str(piece[0]), tint)
@@ -59,8 +59,8 @@ static func _piece(what: String, tint: Color) -> Node3D:
 	return KenneyProp.make(what, tint)
 
 
-# A floating name over an empty plot, always facing the camera.
-static func _sign(text: String) -> Label3D:
+## A floating sign (an empty plot, a sealed gate), always facing the camera.
+static func sign_label(text: String) -> Label3D:
 	var label := Label3D.new()
 	label.text = text
 	label.font = load("res://game/ui/fonts/AlegreyaSans-Bold.ttf")

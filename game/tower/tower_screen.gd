@@ -7,6 +7,8 @@ extends Node
 
 ## The floor on screen. Only for viewing: it is not part of the save.
 var floor_index: int = 0
+## The chamber of the floor map in view (0 = where the residents live).
+var view_chamber: int = 0
 var hud := TowerHud.new()
 var _room: Room = null
 
@@ -19,18 +21,23 @@ func _ready() -> void:
 	PauseMenu.add_to(self)
 	add_child(hud)
 	hud.floor_step.connect(_on_floor_step)
+	hud.view_step.connect(func(step: int) -> void: look_at_chamber(view_chamber + step))
+	hud.rank_up_card.visit.connect(_on_visit)
 	hud.end_day_pressed.connect(end_day)
 	hud.set_out_pressed.connect(_on_set_out)
 	hud.floor_panel.change_use_pressed.connect(func() -> void: hud.use_picker.open_for(Session.state, floor_index))
 	hud.floor_panel.build_pressed.connect(func() -> void: hud.build_panel.open_for(Session.state, floor_index))
 	hud.build_panel.changed.connect(_after_change)
-	hud.build_panel.look_at.connect(func(chamber: int) -> void: _room.life.look_at_chamber(chamber))
+	hud.build_panel.look_at.connect(look_at_chamber.bind(true))
 	hud.floor_panel.residents_pressed.connect(func() -> void: hud.resident_panel.open_for(Session.state, floor_index))
 	hud.forecast_panel.rank_up_pressed.connect(_on_rank_up)
 	hud.use_picker.changed.connect(_after_change)
 	hud.resident_panel.changed.connect(_after_change)
 	Audio.play_music("tower")
 	show_floor(floor_index)
+	# "--chamber=N" looks at that chamber of the floor map (for screenshots).
+	if DebugArgs.value("chamber") != "":
+		look_at_chamber(int(DebugArgs.value("chamber")))
 	hud.focus_main()
 	_open_debug_pop_up.call_deferred()
 
@@ -43,7 +50,14 @@ func show_floor(index: int) -> void:
 	_room = (load(Session.room_path(floor_index)) as PackedScene).instantiate() as Room
 	_room.tower_mode = true
 	add_child(_room)
+	view_chamber = 0
 	hud.show_tower(Session.state, floor_index)
+
+
+## Pans along the floor map to a chamber (sealed areas and plots are there).
+func look_at_chamber(chamber: int, beside_card: bool = false) -> void:
+	view_chamber = clampi(chamber, 0, _room.chamber_count - 1)
+	_room.life.look_at_chamber(view_chamber, beside_card)
 
 
 ## Passes one day: the report, then the day's event if there is one.
@@ -77,9 +91,18 @@ func _on_floor_step(step: int) -> void:
 
 
 func _on_rank_up() -> void:
-	if Tower.rank_up(Session.state):
-		_after_change()
-	hud.focus_main()
+	if not Tower.rank_up(Session.state):
+		return
+	Session.save()
+	Audio.play_sound("coins")
+	# Rebuild the room: the rank may have opened its sealed areas.
+	show_floor(floor_index)
+	hud.rank_up_card.open_for(Session.state)
+
+
+func _on_visit(index: int, chamber: int) -> void:
+	show_floor(index)
+	look_at_chamber(chamber)
 
 
 # Something changed the state: save it and show the new numbers and residents.
@@ -93,12 +116,16 @@ func _redraw() -> void:
 	_room.life.show_floor(Session.state, floor_index)
 
 
-# Debug: "--open=uses|build|build-plot|residents|end-day|event|set-out" opens that pop-up (for
+# Debug: "--open=uses|build|build-plot|rank-up|residents|end-day|event|set-out" opens that pop-up (for
 # screenshots). "event" shows the first event in the content.
 func _open_debug_pop_up() -> void:
 	match DebugArgs.value("open"):
 		"uses":
 			hud.use_picker.open_for(Session.state, floor_index)
+		"rank-up":
+			Session.state.coins += Tower.next_rank(Session.state).cost
+			Session.state.level = maxi(Session.state.level, Tower.next_rank(Session.state).need_level)
+			_on_rank_up()
 		"build":
 			hud.build_panel.open_for(Session.state, floor_index)
 		"build-plot":

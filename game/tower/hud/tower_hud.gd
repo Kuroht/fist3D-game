@@ -7,6 +7,8 @@ class_name TowerHud
 extends CanvasLayer
 
 signal floor_step(step: int)
+## Look one chamber along the floor map (+1 right, -1 left).
+signal view_step(step: int)
 signal end_day_pressed
 signal set_out_pressed
 
@@ -15,6 +17,7 @@ var floor_panel := FloorPanel.new()
 var forecast_panel := ForecastPanel.new()
 var use_picker := UsePicker.new()
 var build_panel := BuildPanel.new()
+var rank_up_card := RankUpCard.new()
 var resident_panel := ResidentPanel.new()
 var day_pop_ups := DayPopUps.new()
 var expedition_card := ExpeditionCard.new()
@@ -36,7 +39,7 @@ func _ready() -> void:
 	forecast_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	forecast_panel.position.y = 64
 	_build_bottom_bar()
-	for card: TowerCard in [use_picker, build_panel, resident_panel, day_pop_ups, expedition_card]:
+	for card: TowerCard in [use_picker, build_panel, rank_up_card, resident_panel, day_pop_ups, expedition_card]:
 		add_child(card)
 		card.closed.connect(focus_main)
 
@@ -48,6 +51,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		floor_step.emit(1)
 	elif event.is_action_pressed("floor_down"):
 		floor_step.emit(-1)
+	elif event.is_action_pressed("move_right"):
+		view_step.emit(1)
+	elif event.is_action_pressed("move_left"):
+		view_step.emit(-1)
 
 
 ## Redraws everything for the floor on screen.
@@ -100,4 +107,4 @@ func _build_bottom_bar() -> void:
 
 
 func _pop_up_open() -> bool:
-	return use_picker.visible or build_panel.visible or resident_panel.visible or day_pop_ups.visible or expedition_card.visible
+	return use_picker.visible or build_panel.visible or rank_up_card.visible or resident_panel.visible or day_pop_ups.visible or expedition_card.visible

@@ -50,12 +50,14 @@ static func tint(theme: String) -> Color:
 
 
 ## Furnishes chambers 1 .. count - 1 of a room.
-static func dress(room: Node3D, theme: String, count: int) -> void:
+## The chest and stairs stand in `stairs_at` (the last chamber when -1).
+## Chambers from `dark_from` on are sealed areas: left dark and bare.
+static func dress(room: Node3D, theme: String, count: int, stairs_at: int = -1, dark_from: int = -1) -> void:
 	var style: Dictionary = THEMES.get(theme, THEMES["cellar"])
 	var holder := Node3D.new()
 	holder.name = "MapDressing"
 	room.add_child(holder)
-	for chamber: int in range(1, count):
+	for chamber: int in range(1, count if dark_from < 0 else dark_from):
 		var center_x := FloorMap.chamber_x(chamber)
 		for lantern_x: float in LANTERN_XS:
 			var lantern := LANTERN.instantiate() as Node3D
@@ -63,7 +65,7 @@ static func dress(room: Node3D, theme: String, count: int) -> void:
 			lantern.position = Vector3(center_x + lantern_x, LANTERN_HEIGHT, LANTERN_Z)
 		holder.add_child(_fill_light(center_x, style["light"]))
 		var mirror := -1.0 if chamber % 2 == 0 else 1.0
-		var is_last := chamber == count - 1
+		var is_last := chamber == (count - 1 if stairs_at < 0 else stairs_at)
 		for entry: Array in style["props"]:
 			# Only corner props swap sides: middle ones line up with the pillars.
 			var x := float(entry[1]) * (mirror if absf(float(entry[1])) > 4.0 else 1.0)

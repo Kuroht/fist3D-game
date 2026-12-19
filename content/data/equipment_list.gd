@@ -19,6 +19,11 @@ const ROWS: Array[Array] = [
 	["ember_blade", "Emberforged axe", "weapon", "maren", "Still warm from the cold forge's last fire.", {"atk": 3}],
 	["bell_lantern", "Bell-bronze lantern", "weapon", "tobin", "Cast from a broken bell. It rings with light.", {"atk": 2, "mag": 3}],
 	["tide_bow", "Tidewood bow", "weapon", "sefa", "Bent by the sea and never straightened.", {"atk": 2, "mag": 1, "speed": 1}],
+	# Found in sealed areas (AreaList).
+	["cistern_charm", "Cistern pearl", "charm", "", "Smooth and cold. Wounds close a little faster near it.", {"hp": 4, "sp": 4}],
+	["gallery_quill", "Gallery quill", "charm", "", "Writes on its own when nobody is looking.", {"mag": 3}],
+	["spore_mantle", "Spore mantle", "armor", "", "Grown, not sewn. It hardens when struck.", {"hp": 4, "defense": 2}],
+	["foundry_hammer", "Foundry hammer", "weapon", "", "Heavy enough to forge with, or to fight.", {"atk": 4}],
 ]
 
 ## Equipped from the start, per hero: [weapon, armor].

@@ -55,3 +55,35 @@ func test_buildings_are_saved() -> void:
 	var loaded := SaveCodec.from_json(SaveCodec.to_json(state))
 	check_equal(Buildings.on_plot(loaded, 2, 0), "pantry", "kept")
 	check(SaveCodec.from_json('{"version": 5}').buildings.is_empty(), "old saves start empty")
+
+
+func test_rank_opens_areas_with_a_plot_and_a_find() -> void:
+	var state := GameState.skip_to_tower()
+	check_equal(Areas.open_count(state, 0), 0, "rank 1: all sealed")
+	var tonics := state.tonics
+	state.coins = 1000
+	state.level = 6
+	check(Tower.rank_up(state), "rank 2")
+	check_equal(Areas.open_count(state, 0), 1, "the root cellar opens")
+	check_equal(Buildings.plot_count(state, 0), Buildings.BASE_PLOTS + 1, "and adds a plot")
+	check_equal(state.tonics, tonics + 3, "the root cellar's tonics are found")
+	check(Buildings.build(state, 0, 1, "pantry"), "the new plot takes a building")
+
+
+func test_rules_v2_adds_ranks_above_the_js_ones() -> void:
+	var state := GameState.skip_to_tower()
+	state.coins = 5000
+	state.level = 12
+	while Tower.rank_up(state):
+		pass
+	check_equal(state.rank, Content.data().ranks.size() + AreaList.EXTRA_RANKS.size(), "every rank")
+	check(state.equipment.has("foundry_hammer"), "rank 5's areas hold equipment")
+	check_equal(Tower.slots(state), 5, "five residents a floor")
+	var js_state := GameState.skip_to_tower()
+	js_state.cheats = false
+	js_state.coins = 5000
+	js_state.level = 12
+	while Tower.rank_up(js_state):
+		pass
+	check_equal(js_state.rank, Content.data().ranks.size(), "the JS ranks only")
+	check_equal(Areas.open_count(js_state, 0), 0, "no areas with the JS rules")

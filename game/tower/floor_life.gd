@@ -44,9 +44,9 @@ func place_in(room: Node3D, camera: DioramaCamera) -> void:
 
 
 ## Pans the camera to a chamber of the floor map (0 = where residents live).
-## Plots are shown a little right of centre, clear of the build card.
-func look_at_chamber(chamber: int) -> void:
-	_view.position.x = FloorMap.chamber_x(chamber) - (PLOT_VIEW_SHIFT if chamber > 0 else 0.0)
+## With `beside_card`, the chamber shows right of centre, clear of the build card.
+func look_at_chamber(chamber: int, beside_card: bool = false) -> void:
+	_view.position.x = FloorMap.chamber_x(chamber) - (PLOT_VIEW_SHIFT if beside_card and chamber > 0 else 0.0)
 
 
 func show_floor(state: GameState, floor_index: int) -> void:
@@ -88,11 +88,12 @@ static func adventurers_on(state: GameState, floor_index: int, forecast: Forecas
 
 # Every plot of the floor: its building, or an empty plot with a sign.
 func _add_plots(state: GameState, floor_index: int) -> void:
-	var tint := ChamberDressing.tint(Content.data().floors[floor_index].theme)
+	var floor_def := Content.data().floors[floor_index]
+	var tint := ChamberDressing.tint(floor_def.theme)
 	for plot: int in Buildings.plot_count(state, floor_index):
 		var look := BuildingLook.make(Buildings.on_plot(state, floor_index, plot), "Empty plot %d" % (plot + 1), tint)
 		look.name = "Plot%d" % (plot + 1)
-		look.position = FloorMap.plot_position(plot)
+		look.position = FloorMap.plot_position(floor_def.fights.size(), plot)
 		add_child(look)
 
 

@@ -33,6 +33,8 @@ var _busy: bool = false
 var _encounters: Dictionary[int, Encounter] = {}
 ## The gate out of each fight's chamber, by fight index.
 var _gates: Dictionary[int, MapGate] = {}
+## How many chambers the floor map has (FloorMap).
+var chamber_count: int = 1
 var _chest: Chest = null
 ## Made in _ready, and only when climbing (the tower screen has its own HUD).
 var _hud: RoomHud
@@ -42,6 +44,7 @@ var _hud: RoomHud
 @onready var _battle_spot: Marker3D = $BattleSpot
 ## Where the monsters of a fight stand in their chamber (from its centre).
 const FIGHT_OFFSET := Vector3(2.5, 0.0, 0.5)
+const AREA_SIGN_HEIGHT := 2.2
 
 
 func _ready() -> void:
@@ -63,28 +66,55 @@ func _ready() -> void:
 
 
 # The floor as a row of chambers (FloorMap): one per fight, gates between
-# them, and the chest and stairs in the last. Opened straight from the
+# them, the chest and stairs, then the sealed areas (rules v2) that tower
+# rank opens. Opened straight from the
 # editor (F6) or with --floor / --expedition, ClimbSkip (in _ready) has the
 # bot play up to this floor first.
 func _build_map() -> void:
 	var floor_def := _shown_floor()
 	var fight_count := floor_def.fights.size()
-	var count := FloorMap.chamber_count(fight_count)
-	var wall_xs := FloorMap.build(self, count)
-	ChamberDressing.dress(self, floor_def.theme, count)
+	var areas := _shown_areas()
+	chamber_count = FloorMap.chamber_count(fight_count, areas.size())
+	var stairs_at := FloorMap.stairs_chamber(fight_count)
+	var wall_xs := FloorMap.build(self, chamber_count, stairs_at)
+	var open_areas := 0
+	for area: AreaDef in areas:
+		if Areas.is_open(Session.state, area):
+			open_areas += 1
+	ChamberDressing.dress(self, floor_def.theme, chamber_count, stairs_at, stairs_at + 1 + open_areas)
 	var tint := ChamberDressing.tint(floor_def.theme)
 	for wall: int in wall_xs.size():
 		# Wall 0 leads out of the arrival chamber; wall w > 0 out of fight w - 1.
+		# Walls past the stairs lead into area w - stairs_at.
 		var fight := wall - 1
+		var area: AreaDef = areas[wall - stairs_at] if wall >= stairs_at else null
 		var closed := not tower_mode and fight >= 0 and fight >= Session.state.fight_index
+		if area != null:
+			closed = not Areas.is_open(Session.state, area)
 		var gate := MapGate.new()
 		add_child(gate)
 		gate.position = Vector3(wall_xs[wall], 0.0, FloorMap.ARCH_CENTER_Z)
 		gate.setup(tint, closed)
-		if fight >= 0:
+		if area != null and closed:
+			_add_area_sign(area, FloorMap.chamber_x(wall + 1))
+		elif fight >= 0 and fight < fight_count:
 			_gates[fight] = gate
 	# The camera may follow along the whole row (tower mode pans to plots).
-	_camera.follow_max.x += (count - 1) * FloorMap.SPACING
+	_camera.follow_max.x += (chamber_count - 1) * FloorMap.SPACING
+
+
+# A sign in the middle of a dark, sealed area: its name and when it opens.
+func _add_area_sign(area: AreaDef, x: float) -> void:
+	var label := BuildingLook.sign_label("%s\nOpens at tower rank %d" % [area.display_name, area.rank])
+	label.position = Vector3(x, AREA_SIGN_HEIGHT, -1.0)
+	add_child(label)
+
+
+# The home tower's floors have sealed areas; the expedition's don't.
+func _shown_areas() -> Array[AreaDef]:
+	if not tower_mode and Climb.on_expedition(Session.state):
+		return []
+	return Areas.on_floor(Session.state, floor_index if tower_mode else Session.state.floor_index)
 
 
 # In tower mode the room shows a floor of the home tower; climbing, the

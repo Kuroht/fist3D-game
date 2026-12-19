@@ -49,3 +49,4 @@ func _set_closed(closed: bool) -> void:
 	_rubble.visible = closed
 	_rubble.position.y = 0.0
 	_blocker.process_mode = Node.PROCESS_MODE_INHERIT if closed else Node.PROCESS_MODE_DISABLED
+

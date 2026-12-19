@@ -64,11 +64,15 @@ func test_floor_map_puts_each_fight_in_its_own_chamber() -> void:
 		var chamber := roundi(encounter.position.x / FloorMap.SPACING)
 		check_equal(chamber, FloorMap.fight_chamber(encounter.fight_index), "fight %d in its chamber" % encounter.fight_index)
 	var gates := room.find_children("*", "MapGate", true, false)
-	check_equal(gates.size(), FloorMap.chamber_count(fights) - 1, "an archway between each pair of chambers")
+	var areas := Areas.on_floor(Session.state, 1).size()
+	check_equal(room.chamber_count, FloorMap.chamber_count(fights, areas), "fights, stairs, then sealed areas")
+	check_equal(gates.size(), room.chamber_count - 1, "an archway between each pair of chambers")
 	check_equal(room._gates.size(), fights, "a gate out of each fight's chamber")
 	check(room._gates[0]._rubble.visible, "blocked until the first fight is won")
+	var last_gate := gates[gates.size() - 1] as MapGate
+	check(last_gate._rubble.visible, "the sealed area stays shut while climbing")
 	var stairs := room.get_node("StairsUp") as Node3D
-	check(stairs.position.x > FloorMap.chamber_x(fights), "the stairs are in the last chamber")
+	check_equal(roundi(stairs.position.x / FloorMap.SPACING), FloorMap.stairs_chamber(fights), "the stairs come after the fights")
 	room.free()
 
 

@@ -42,7 +42,7 @@ static func residents_on(state: GameState, floor_index: int) -> Array[Resident]:
 
 ## Residents allowed per floor at the current rank. [slots]
 static func slots(state: GameState) -> int:
-	return Content.data().ranks[state.rank - 1].slots
+	return Areas.ranks(state)[state.rank - 1].slots  # rules v2 adds ranks
 
 
 ## How hard a resident works on a floor: its tier, +1 if it likes the use. [power]
@@ -174,7 +174,7 @@ static func place_on_floor(state: GameState, resident_id: int, floor_index: int)
 
 ## The next rank, or null at the top. [nextRank]
 static func next_rank(state: GameState) -> RankDef:
-	var ranks := Content.data().ranks
+	var ranks := Areas.ranks(state)
 	if state.rank >= ranks.size():
 		return null
 	return ranks[state.rank]
@@ -191,6 +191,7 @@ static func rank_up(state: GameState) -> bool:
 		return false
 	state.coins -= next_rank(state).cost
 	state.rank += 1
+	Areas.claim_finds(state)  # rules v2: nothing with cheats off
 	return true
 
 

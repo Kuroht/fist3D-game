@@ -6,8 +6,9 @@
 class_name Buildings
 extends RefCounted
 
-## Plots on each buildable floor at the start (milestone 11: rank adds more).
-## One each keeps the expedition close to its targets (docs/redesign-plan.md).
+## Plots on each buildable floor at the start; each open area adds one
+## (Areas). One each keeps the expedition close to its targets
+## (docs/redesign-plan.md).
 const BASE_PLOTS := 1
 const WORKER_BONUS := 1.5
 ## Mood keys in a building's output: they change danger and comfort, not stock.
@@ -18,7 +19,7 @@ const MOOD_KEYS: Array[String] = ["comfort", "danger"]
 static func plot_count(state: GameState, floor_index: int) -> int:
 	if not state.cheats or not BuildingList.ALL_FLOORS.has(floor_index):
 		return 0
-	return BASE_PLOTS
+	return BASE_PLOTS + Areas.open_count(state, floor_index)
 
 
 ## The building on a plot, or "" if it is empty.

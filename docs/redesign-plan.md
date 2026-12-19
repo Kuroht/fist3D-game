@@ -88,7 +88,7 @@ Each one ends as before: tests, screenshots, commit, then wait for you.
 | 8  | Rules v2 (done)        | No level cap, Tobin's growth, the first cheat skills, the balance bot's new targets, save migration |
 | 9  | Floor maps (done)      | The cellar is a multi-room map; then the other four floors               |
 | 10 | Building (done)        | Plots, buildings and daily production, shown on the maps; residents work there |
-| 11 | Rank opens floors      | Ranking up unlocks new areas and plots                                   |
+| 11 | Rank opens floors (done) | Ranking up unlocks new areas and plots                                   |
 | 12 | The story              | Intro, talks and the ending rewritten for the new premise                |
 | 13 | Growing the tower      | New floors on top, generated from room pieces; endless dive              |
 
@@ -133,6 +133,13 @@ with one; milestone 11 adds plots with rank, and rank needs party level.
 The careful day-1 number (61%) is a little over the target below: it comes
 from the bot building on day 1 with its starting coins. Raising prices
 barely moved it.
+
+Milestone 11 adds sealed areas (`content/data/area_list.gd`): eight, two
+on each of floors 1-4, opened by ranks 2-5. Each holds a one-time find
+(supplies, or one of four new pieces of equipment) and adds a plot. Rules v2
+adds ranks 4 (party level 10, 450 coins, 4 residents a floor) and 5
+(level 12, 700 coins, 5). Rank 2 comes after the early expedition days, so
+the numbers barely move: careful 61/95/100/100%, sloppy 14/85/99/100%.
 
 **Targets for v2,** kept so that building the tower still matters
 (design rule 1): a careful player wins the expedition on day 1 at most about

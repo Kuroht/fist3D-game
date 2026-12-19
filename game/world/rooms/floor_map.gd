@@ -7,6 +7,7 @@
 #   chamber 0             arrival
 #   chamber 1 .. F        one fight each, a gate on the way out
 #   chamber F + 1         the chest and the stairs up
+#   chamber F + 2 ..      sealed areas (rules v2), opened by tower rank
 class_name FloorMap
 extends RefCounted
 
@@ -30,15 +31,29 @@ const REPEATED_PARTS: Array[String] = ["PillarLeft", "PillarRight"]
 const PLOT_Z := -1.6
 
 
-## Where a floor's plot is: plot 0 in chamber 1, plot 1 in chamber 2, and so
-## on, so buildings fill the chambers the party fought through.
-static func plot_position(plot: int) -> Vector3:
-	return Vector3(chamber_x(plot + 1), 0.0, PLOT_Z)
+## Which chamber a plot is in: plot 0 in the first fight's chamber, and one
+## more in each open area after that (Buildings, Areas).
+static func plot_chamber(fight_count: int, plot: int) -> int:
+	return 1 if plot == 0 else area_chamber(fight_count, plot - 1)
 
 
-## How many chambers a floor with this many fights gets.
-static func chamber_count(fight_count: int) -> int:
-	return fight_count + 2
+static func plot_position(fight_count: int, plot: int) -> Vector3:
+	return Vector3(chamber_x(plot_chamber(fight_count, plot)), 0.0, PLOT_Z)
+
+
+## How many chambers a floor with this many fights and areas gets.
+static func chamber_count(fight_count: int, area_count: int = 0) -> int:
+	return fight_count + 2 + area_count
+
+
+## The chamber with the chest and the stairs up.
+static func stairs_chamber(fight_count: int) -> int:
+	return fight_count + 1
+
+
+## The chamber of a floor's n-th sealed area.
+static func area_chamber(fight_count: int, area_number: int) -> int:
+	return fight_count + 2 + area_number
 
 
 ## The x of a chamber's centre (chamber 0 is the shell, at 0).
@@ -52,20 +67,22 @@ static func fight_chamber(fight_index: int) -> int:
 
 
 ## Widens the shell's geometry to `count` chambers and builds the walls
-## between them. Returns the x of each wall between chambers (for gates).
-static func build(room: Node3D, count: int) -> Array[float]:
+## between them; the stairs and chest go to `stairs_at` (the last chamber
+## when -1). Returns the x of each wall between chambers (for gates).
+static func build(room: Node3D, count: int, stairs_at: int = -1) -> Array[float]:
 	var geometry := room.get_node("Geometry") as RoomGeometry
 	var extra := (count - 1) * SPACING
 	_stretch(geometry.get_node("Floor") as CSGBox3D, extra)
 	_stretch(geometry.get_node("FrontLip") as CSGBox3D, extra)
 	_stretch(geometry.get_node("BackWall/Wall") as CSGBox3D, extra)
+	var stairs_x := chamber_x(count - 1 if stairs_at < 0 else stairs_at)
 	for part: String in STAIR_PARTS:
-		(geometry.get_node(part) as Node3D).position.x += extra
+		(geometry.get_node(part) as Node3D).position.x += stairs_x
 	(geometry.get_node("RightWall") as Node3D).position.x += extra
 	for node_name: String in ["StairsUp", "StairGlow", "ChestSpot"]:
 		var node := room.get_node_or_null(node_name) as Node3D
 		if node != null:
-			node.position.x += extra
+			node.position.x += stairs_x
 	_widen_fence(room.get_node("FrontFence/Shape") as CollisionShape3D, extra)
 	var wall_xs: Array[float] = []
 	for chamber: int in range(1, count):

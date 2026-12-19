@@ -39,7 +39,7 @@ func close() -> void:
 
 # One plot: what stands there, and what could.
 func _show_plot(plot: int) -> void:
-	look_at.emit(plot + 1)
+	look_at.emit(FloorMap.plot_chamber(Content.data().floors[_floor_index].fights.size(), plot))
 	var current := Buildings.on_plot(_state, _floor_index, plot)
 	start("Plot %d" % (plot + 1))
 	if current != "":

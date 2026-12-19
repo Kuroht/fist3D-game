@@ -51,7 +51,7 @@ func _ready() -> void:
 	# the bot plays up to this floor first.
 	floor_index = ClimbSkip.prepare_room(floor_index, expedition_room)
 	_show_floor_only_props()
-	_player.global_position = ($Arrival as Marker3D).global_position
+	_player.position = _start_position()
 	_place_chest()
 	_place_next_encounter()
 	($StairsUp as Area3D).body_entered.connect(_on_stairs_entered)
@@ -73,6 +73,32 @@ func _start_tower_mode() -> void:
 	life.entrance = ($Arrival as Marker3D).position
 	life.place_in(self, _camera)
 	life.show_floor(Session.state, floor_index)
+
+
+# Where the explorer appears: where the save left them on this floor, or
+# else the entrance.
+func _start_position() -> Vector3:
+	var arrival := ($Arrival as Marker3D).position
+	var spot := Session.state.explore_spot
+	if spot.is_empty() or spot.get("phase") != Session.state.phase or int(spot.get("floor", -1)) != floor_index:
+		return arrival
+	return Vector3(float(spot["x"]), arrival.y, float(spot["z"]))
+
+
+# Saves with the explorer's spot, so Continue puts them back where they stood.
+func _save_with_spot() -> void:
+	# Local position: it still works while the room is leaving the tree, and
+	# the player is a direct child of the room.
+	var spot := _player.position
+	Session.state.explore_spot = {"phase": Session.state.phase, "floor": floor_index, "x": spot.x, "z": spot.z}
+	Session.save()
+
+
+# Quitting (window closed, or Quit to title) while exploring keeps the spot.
+func _notification(what: int) -> void:
+	var leaving := what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_EXIT_TREE
+	if leaving and not tower_mode and not _busy and _hud != null:
+		_save_with_spot()
 
 
 func _arrive() -> void:
@@ -142,7 +168,7 @@ func _on_encounter_triggered(encounter: Encounter) -> void:
 		await _finish_climb()
 		return
 	_place_next_encounter()
-	Session.save()
+	_save_with_spot()
 	_show_explore_hints()
 	_busy = false
 
@@ -157,7 +183,7 @@ func _on_chest_touched() -> void:
 	_chest.show_open(true)
 	Audio.play_sound("chest")
 	_hud.show_message("Found " + ChestText.describe(found) + ".")
-	Session.save()
+	_save_with_spot()
 
 
 func _on_stairs_entered(body: Node3D) -> void:
@@ -170,6 +196,7 @@ func _on_stairs_entered(body: Node3D) -> void:
 		return
 	_busy = true
 	Climb.go_up(Session.state)
+	Session.state.explore_spot = {}  # the next floor starts at its entrance
 	Session.save()
 	Session.go_to_current_floor()
 

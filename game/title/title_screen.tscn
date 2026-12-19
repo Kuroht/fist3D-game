@@ -34,7 +34,9 @@ theme_override_constants/separation = 14
 
 [node name="Title" type="Label" parent="Center/Menu"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.82, 0.5, 1)
+theme_override_colors/font_color = Color(0.953, 0.812, 0.478, 1)
+theme_override_colors/font_outline_color = Color(0.23, 0.08, 0.19, 1)
+theme_override_constants/outline_size = 12
 theme_override_font_sizes/font_size = 64
 text = "Lanternspire"
 horizontal_alignment = 1

@@ -12,6 +12,7 @@ var _battle: Battle
 var _views: Dictionary[int, BattleUnitView] = {}
 var _camera: Camera3D
 var _foe_tags: Dictionary[int, FoeTag] = {}
+var _hero_tags: Array[HeroTag] = []
 
 var _turn_order := TurnOrderBar.new()
 var _round_label := BattleIcons.make_label("", 16)
@@ -64,6 +65,12 @@ func setup(battle: Battle, views: Dictionary[int, BattleUnitView], camera: Camer
 			tag.setup(views[unit.index], camera)
 			tag.clicked.connect(_target_prompt.pick_unit)
 			_foe_tags[unit.index] = tag
+		else:
+			# A name under each hero, so the stage says who is who.
+			var hero_tag := HeroTag.new()
+			_world_layer.add_child(hero_tag)
+			hero_tag.setup(views[unit.index], camera)
+			_hero_tags.append(hero_tag)
 	_flame_meter.show_flames(battle.flames)
 
 
@@ -84,11 +91,18 @@ func choose_action(battle: Battle) -> BotChoice:
 func show_turn(battle: Battle) -> void:
 	_turn_order.show_order(battle)
 	_party_panel.set_active(-1 if battle.actor.is_foe() else battle.actor.index)
+	_set_active_hero(-1 if battle.actor.is_foe() else battle.actor.index)
 	_flame_meter.show_flames(battle.flames)
 
 
 func hide_turn() -> void:
 	_party_panel.set_active(-1)
+	_set_active_hero(-1)
+
+
+func _set_active_hero(unit_index: int) -> void:
+	for hero_tag: HeroTag in _hero_tags:
+		hero_tag.set_active(hero_tag.unit_index == unit_index)
 
 
 ## The round number and, on the expedition, the bell's countdown. Returns

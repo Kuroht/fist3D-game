@@ -4,7 +4,7 @@
 class_name SaveCodec
 extends RefCounted
 
-const CURRENT_VERSION := 2
+const CURRENT_VERSION := 3
 
 
 ## Writes the save to a file, usually under user:// (the player's data folder).
@@ -82,6 +82,7 @@ static func to_dict(state: GameState) -> Dictionary:
 		"ally_id": state.ally_id,
 		"won": state.won,
 		"known_weaknesses": known,
+		"explore_spot": state.explore_spot.duplicate(),
 	}
 
 
@@ -128,6 +129,9 @@ static func from_dict(saved: Dictionary) -> GameState:
 	var known: Dictionary = data.get("known_weaknesses", {})
 	for foe_id: String in known:
 		state.known_weaknesses[foe_id] = _text_list(known[foe_id])
+	var spot: Dictionary = data.get("explore_spot", {})
+	if spot.has("x"):
+		state.explore_spot = {"phase": str(spot.get("phase", "")), "floor": int(spot.get("floor", -1)), "x": float(spot["x"]), "z": float(spot["z"])}
 	for saved_resident: Dictionary in data.get("residents", []):
 		var resident := Resident.new(int(saved_resident["id"]), str(saved_resident["species"]), int(saved_resident["tier"]))
 		resident.growth = int(saved_resident.get("growth", 0))
@@ -147,6 +151,10 @@ static func _migrate(data: Dictionary) -> Dictionary:
 	if version == 1:
 		data["expedition_chests"] = []
 		version = 2
+	# Version 3 added the explorer's spot; older saves start at the entrance.
+	if version == 2:
+		data["explore_spot"] = {}
+		version = 3
 	data["version"] = version
 	return data
 

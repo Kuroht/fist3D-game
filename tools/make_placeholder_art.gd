@@ -6,15 +6,15 @@ extends SceneTree
 
 const ART_DIR := "res://game/art"
 
-## Tobin's palette. Each letter in the drawings below is one of these colours.
+## Tobin's palette (amber coat, red scarf). Each letter in the drawings below is one of these colours.
 const HERO_PALETTE: Dictionary[String, Color] = {
 	"o": Color("211a1f"),  # outline
 	"h": Color("8c4526"),  # hair
 	"s": Color("f4c7a0"),  # skin
 	"e": Color("262033"),  # eyes
 	"r": Color("c9433a"),  # scarf
-	"c": Color("33597f"),  # coat
-	"d": Color("213d5c"),  # coat shade
+	"c": Color("a85a2a"),  # coat (warm, unlike Sefa's blue)
+	"d": Color("74391a"),  # coat shade
 	"b": Color("5a3820"),  # belt
 	"p": Color("4c4550"),  # trousers
 	"k": Color("3f291a"),  # boots
@@ -188,9 +188,9 @@ var _force := false
 
 func _initialize() -> void:
 	_force = OS.get_cmdline_user_args().has("--force")
-	_save(_hero_sheet(HERO_PALETTE), "characters/tobin.png")
-	_save(_hero_sheet(MAREN_PALETTE), "characters/maren.png")
-	_save(_hero_sheet(SEFA_PALETTE), "characters/sefa.png")
+	_save(_hero_sheet(HERO_PALETTE, HeroGear.TOBIN), "characters/tobin.png")
+	_save(_hero_sheet(MAREN_PALETTE, HeroGear.MAREN), "characters/maren.png")
+	_save(_hero_sheet(SEFA_PALETTE, HeroGear.SEFA), "characters/sefa.png")
 	for number: int in ADVENTURER_PALETTES.size():
 		var palette: Dictionary[String, Color] = {}
 		palette.assign(ADVENTURER_PALETTES[number])
@@ -283,7 +283,8 @@ func _draw_rows(image: Image, rows: Array[String], palette: Dictionary[String, C
 
 # 4 frames (stand, step, stand, step mirrored) x 3 rows (front, back, side).
 # The game flips the side row for walking left.
-func _hero_sheet(palette: Dictionary[String, Color]) -> Image:
+# `gear` (HeroGear) is drawn on top: what makes each hero's silhouette theirs.
+func _hero_sheet(palette: Dictionary[String, Color], gear: Dictionary = {}) -> Image:
 	var image := Image.create_empty(64, 72, false, Image.FORMAT_RGBA8)
 	var back_body := HERO_FRONT_BODY.duplicate()
 	for row: int in HERO_BACK_HEAD.size():
@@ -301,6 +302,8 @@ func _hero_sheet(palette: Dictionary[String, Color]) -> Image:
 			var bob := 1 if frame % 2 == 1 else 0
 			_draw_rows(image, body, palette, frame * 16, direction * 24 + bob)
 			_draw_rows(image, legs.slice(bob), palette, frame * 16, direction * 24 + 18 + bob)
+			if not gear.is_empty():
+				HeroGear.draw(image, gear[["front", "back", "side"][direction]], frame * 16, direction * 24 + bob)
 	return image
 
 

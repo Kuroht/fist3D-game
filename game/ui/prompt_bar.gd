@@ -4,7 +4,7 @@
 class_name PromptBar
 extends PanelContainer
 
-const KEY_COLOR := Color(1.0, 0.85, 0.55)
+const KEY_COLOR := Color(0.95, 0.81, 0.48)  # gold
 
 ## Each hint: [action name, or a Callable that returns the key text; what it does].
 var _hints: Array = []

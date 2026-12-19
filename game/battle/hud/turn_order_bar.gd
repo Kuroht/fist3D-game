@@ -5,7 +5,7 @@ extends HBoxContainer
 
 const PARTY_COLOR := Color(0.2, 0.32, 0.5, 0.9)
 const FOE_COLOR := Color(0.5, 0.18, 0.16, 0.9)
-const ACTOR_BORDER := Color(1.0, 0.82, 0.4)
+const ACTOR_BORDER := Color(1.0, 0.56, 0.48)  # rose, the theme's accent
 
 
 func _ready() -> void:

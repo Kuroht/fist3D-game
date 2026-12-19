@@ -67,6 +67,19 @@ func test_expedition_progress_round_trips() -> void:
 	check_equal(loaded.fight_index, 1, "fight kept")
 
 
+func test_explorer_spot_round_trips() -> void:
+	var state := GameState.new_game()
+	state.explore_spot = {"phase": "climb", "floor": 1, "x": 2.5, "z": -1.25}
+	var loaded := SaveCodec.from_json(SaveCodec.to_json(state))
+	check_equal(loaded.explore_spot, state.explore_spot, "spot kept")
+
+
+func test_version_2_save_starts_at_the_entrance() -> void:
+	var loaded := SaveCodec.from_json('{"version": 2, "phase": "climb", "floor": 1}')
+	check(loaded != null, "loaded")
+	check(loaded.explore_spot.is_empty(), "no spot: the entrance")
+
+
 func test_newer_save_is_refused() -> void:
 	var loaded := SaveCodec.from_json('{"version": 999}')
 	check(loaded == null, "refused, not half-loaded")

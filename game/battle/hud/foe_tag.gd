@@ -81,7 +81,7 @@ func show_shattered() -> void:
 
 
 func set_targeted(targeted: bool) -> void:
-	_name_label.modulate = Color(1.0, 0.85, 0.4) if targeted else Color.WHITE
+	_name_label.modulate = Color(1.0, 0.56, 0.48) if targeted else Color.WHITE
 
 
 func _show_guard(guard: int, guard_max: int) -> void:

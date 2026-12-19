@@ -23,7 +23,7 @@ func _ready() -> void:
 	row.add_child(_portrait)
 	var words := VBoxContainer.new()
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_name_label.modulate = Color(1.0, 0.85, 0.55)
+	_name_label.modulate = Color(1.0, 0.56, 0.48)  # speaker in rose
 	_text_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_text_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	words.add_child(_name_label)

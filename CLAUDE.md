@@ -83,6 +83,8 @@ beating the Warden claims the tower. `Room` (`game/world/rooms/room.gd`) shows t
 next fight as an `Encounter`, the `Chest` and the stairs, and plays the floor's
 conversations (`arrival_talk`, `last_fight_talk`, `cleared_talk`) in a `DialogueBox`.
 `Session` autosaves to `user://save.json`; the title screen is the main scene.
+The save also keeps where the explorer stood (`explore_spot`, save version 3), so
+Continue puts them back there; a new floor starts at its `Arrival` marker.
 
 ## The tower (`game/tower/`)
 
@@ -132,6 +134,11 @@ add a `BattleStage` at its `BattleSpot` marker and point the camera at it.
 - `Settings` (volumes, fullscreen, text speed) live in `user://settings.cfg`, apart
   from the save. `SettingsPanel` is used by the title and the `PauseMenu` (Esc / Start),
   which rooms and the tower screen add as their first child (pop-ups see Esc first).
+- The look follows the browser prototype: `game/ui/game_theme.tres` (plum panels,
+  rose accents, warm ink text) is the project theme; rooms are warm and bright.
+  Heroes share one sprite shape; `tools/art/hero_gear.gd` draws what sets each apart
+  (Tobin's lantern, Maren's plume and shield, Sefa's ice staff). In battle, `HeroTag`
+  names each hero overhead and the party panel shows their faces.
 - `InputDevice` (autoload) knows whether the keyboard or a gamepad was used last;
   `InputPrompts` names an action's key or button from the Input Map; `PromptBar`
   shows hints. Use these instead of writing key names into text.

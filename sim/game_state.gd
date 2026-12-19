@@ -43,6 +43,10 @@ var won: bool = false
 ## Weaknesses the player has found: foe id -> list of damage types. [known]
 ## (Godot can't type the inner list, so it holds Strings by convention.)
 var known_weaknesses: Dictionary[String, Array] = {}
+## Where the explorer last stood, so Continue puts them back there:
+## {"phase", "floor", "x", "z"}. Empty = at the floor's entrance.
+## Not a rule of the game (the JS has no map), only where the save left off.
+var explore_spot: Dictionary = {}
 
 
 ## A brand new game at the bottom of the tower.

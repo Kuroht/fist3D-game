@@ -5,7 +5,7 @@ extends PanelContainer
 
 signal row_clicked(unit_index: int)
 
-const ACTIVE_COLOR := Color(1.0, 0.85, 0.55)
+const ACTIVE_COLOR := Color(1.0, 0.56, 0.48)  # rose, the theme's accent
 
 var _list := VBoxContainer.new()
 ## Per unit index: its name label, HP bar, HP text and SP text.
@@ -56,6 +56,13 @@ func _show_hp(unit_index: int, hp: int, hp_max: int) -> void:
 func _make_row(unit: Unit) -> Control:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
+	# A small face first, so each row matches a figure on the stage.
+	var face := TextureRect.new()
+	face.texture = UnitArt.portrait(unit)
+	face.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	face.custom_minimum_size = Vector2(32, 48)
+	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	var name_label := BattleIcons.make_label(unit.display_name)
 	name_label.custom_minimum_size.x = 80
 	var hp_box := VBoxContainer.new()
@@ -66,7 +73,7 @@ func _make_row(unit: Unit) -> Control:
 	hp_box.add_child(hp_bar)
 	var sp_text := BattleIcons.make_label("", 14)
 	sp_text.custom_minimum_size.x = 56
-	for part: Control in [name_label, hp_box, sp_text]:
+	for part: Control in [face, name_label, hp_box, sp_text]:
 		row.add_child(part)
 	_names[unit.index] = name_label
 	_hp_bars[unit.index] = hp_bar

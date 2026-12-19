@@ -12,7 +12,7 @@ var can_cancel: bool = true
 var _layout := VBoxContainer.new()
 ## Where add_line and friends put things: the card, or a scrolling list.
 var _target: VBoxContainer = _layout
-var _title := BattleIcons.make_label("", 28)
+var _title := BattleIcons.make_title("", 36)
 
 
 func _ready() -> void:

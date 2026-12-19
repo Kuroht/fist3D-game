@@ -2,6 +2,8 @@
 class_name BattleIcons
 extends RefCounted
 
+const TITLE_FONT := preload("res://game/ui/fonts/title_font.tres")
+
 const ICON_PATH := "res://game/art/ui/%s.png"
 ## UI icons are drawn this many times bigger than their pixel size.
 const ICON_SCALE := 3
@@ -36,6 +38,14 @@ static func make_label(text: String, font_size: int = 18) -> Label:
 	label.text = text
 	label.add_theme_font_size_override("font_size", font_size)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return label
+
+
+## A label in the title font (Grenze Gotisch): screen titles, place names,
+## the speaker in a conversation.
+static func make_title(text: String, font_size: int = 30) -> Label:
+	var label := make_label(text, font_size)
+	label.add_theme_font_override("font", TITLE_FONT)
 	return label
 
 

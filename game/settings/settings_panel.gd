@@ -20,7 +20,7 @@ func _ready() -> void:
 	custom_minimum_size.x = WIDTH
 	var layout := VBoxContainer.new()
 	layout.add_theme_constant_override("separation", 12)
-	var title := BattleIcons.make_label("Settings", 28)
+	var title := BattleIcons.make_title("Settings", 38)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	layout.add_child(title)
 	_add_row(layout, "Music", _setup_slider(_music_slider, _on_music_changed))

@@ -26,7 +26,7 @@ func _ready() -> void:
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	var layout := VBoxContainer.new()
 	layout.add_theme_constant_override("separation", 10)
-	var title := BattleIcons.make_label("Paused", 30)
+	var title := BattleIcons.make_title("Paused", 40)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	layout.add_child(title)
 	_resume_button.text = "Resume"

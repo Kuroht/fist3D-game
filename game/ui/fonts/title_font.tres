@@ -1,0 +1,12 @@
+[gd_resource type="FontVariation" load_steps=2 format=3]
+
+; Grenze Gotisch at bold weight, for titles and names of places. The file is a
+; variable font (every weight in one); 2003265652 is the "wght" axis tag.
+
+[ext_resource type="FontFile" path="res://game/ui/fonts/GrenzeGotisch.ttf" id="1_grenze"]
+
+[resource]
+base_font = ExtResource("1_grenze")
+variation_opentype = {
+2003265652: 700
+}

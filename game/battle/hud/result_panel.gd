@@ -29,7 +29,7 @@ func close() -> void:
 
 
 func show_victory(end_event: BattleEvent, state: GameState) -> void:
-	_set_lines(["Victory!"], 36)
+	_set_lines(["Victory!"], 48)
 	_add_line("+%d experience    +%d coins" % [end_event.xp, end_event.coins])
 	if end_event.level_ups > 0:
 		_add_line("Level up! The party is now level %d." % state.level, Color(1.0, 0.85, 0.4))
@@ -38,7 +38,7 @@ func show_victory(end_event: BattleEvent, state: GameState) -> void:
 
 ## On the expedition a loss sends the party home instead of retrying.
 func show_defeat(retreat: bool) -> void:
-	_set_lines(["The party has fallen."], 32)
+	_set_lines(["The party has fallen."], 40)
 	if retreat:
 		_add_line("They retreat to Lanternspire to grow stronger.")
 		_open("Go home")
@@ -57,7 +57,7 @@ func _set_lines(texts: Array[String], font_size: int) -> void:
 	for child: Node in _lines.get_children():
 		child.queue_free()
 	for text: String in texts:
-		var title := BattleIcons.make_label(text, font_size)
+		var title := BattleIcons.make_title(text, font_size)
 		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_lines.add_child(title)
 

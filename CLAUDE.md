@@ -135,7 +135,8 @@ add a `BattleStage` at its `BattleSpot` marker and point the camera at it.
   from the save. `SettingsPanel` is used by the title and the `PauseMenu` (Esc / Start),
   which rooms and the tower screen add as their first child (pop-ups see Esc first).
 - The look follows the browser prototype: `game/ui/game_theme.tres` (plum panels,
-  rose accents, warm ink text) is the project theme; rooms are warm and bright.
+  rose accents, warm ink text, Alegreya Sans) is the project theme; titles use
+  Grenze Gotisch via `BattleIcons.make_title`; rooms are warm and bright.
   Heroes share one sprite shape; `tools/art/hero_gear.gd` draws what sets each apart
   (Tobin's lantern, Maren's plume and shield, Sefa's ice staff). In battle, `HeroTag`
   names each hero overhead and the party panel shows their faces.

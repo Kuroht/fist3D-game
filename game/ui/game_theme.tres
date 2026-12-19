@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=13 format=3]
+[gd_resource type="Theme" load_steps=14 format=3]
 
 ; The look of every menu and panel. Set as the project's default theme in
 ; Project Settings > GUI > Theme, so every Control uses it automatically.
@@ -6,6 +6,10 @@
 ; text, rose for focus and the choice you are on, gold for highlights.
 ;   ink #fbeee6  dim #c9b3c4  panel #1e1228  button #3a2648
 ;   hover #4e3460  rose #ff8f7a  gold #f3cf7a
+
+; Body text: Alegreya Sans Medium (SIL Open Font License, see CREDITS.md).
+; Titles use fonts/title_font.tres (BattleIcons.make_title).
+[ext_resource type="FontFile" path="res://game/ui/fonts/AlegreyaSans-Medium.ttf" id="1_body"]
 
 [sub_resource type="StyleBoxFlat" id="panel"]
 content_margin_left = 14.0
@@ -171,7 +175,8 @@ content_margin_bottom = 4.0
 bg_color = Color(1, 0.81, 0.75, 0.24)
 
 [resource]
-default_font_size = 18
+default_font = ExtResource("1_body")
+default_font_size = 19
 Button/colors/font_color = Color(0.984, 0.933, 0.902, 1)
 Button/colors/font_disabled_color = Color(0.6, 0.5, 0.58, 0.6)
 Button/colors/font_focus_color = Color(1, 0.86, 0.8, 1)

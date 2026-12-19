@@ -14,6 +14,16 @@ assets are used yet.
 All placeholder, made by `tools/make_placeholder_sounds.gd` with a tiny
 built-in synthesizer (`tools/sound/`). No outside sounds are used yet.
 
+## Fonts
+
+Both are under the SIL Open Font License 1.1 (free to use and ship in a game;
+the licence texts are next to the fonts in `game/ui/fonts/`). From Google Fonts.
+
+- **Grenze Gotisch** (titles), by the Grenze Gotisch Project Authors (Omnibus-Type).
+  https://fonts.google.com/specimen/Grenze+Gotisch
+- **Alegreya Sans** (all other text), by the Alegreya Sans Project Authors
+  (Huerta Tipográfica). https://fonts.google.com/specimen/Alegreya+Sans
+
 ## Engine
 
 [Godot Engine](https://godotengine.org), MIT licence.

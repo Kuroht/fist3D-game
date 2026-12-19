@@ -11,7 +11,7 @@ signal _advanced
 const LETTERS_PER_BLIP := 3
 
 var _portrait := BattleIcons.make_rect(BattleIcons.named("type_unknown"), 4)
-var _name_label := BattleIcons.make_label("", 20)
+var _name_label := BattleIcons.make_title("", 26)
 var _text_label := BattleIcons.make_label("", 19)
 var _typing: Tween
 

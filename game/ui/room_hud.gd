@@ -9,7 +9,7 @@ signal end_card_closed
 var dialogue := DialogueBox.new()
 var prompts := PromptBar.new()
 
-var _floor_title := BattleIcons.make_label("", 34)
+var _floor_title := BattleIcons.make_title("", 48)
 var _floor_subtitle := BattleIcons.make_label("", 18)
 var _message := PanelContainer.new()
 var _message_label := BattleIcons.make_label("", 20)
@@ -79,7 +79,7 @@ func show_end_card(title: String, lines: Array[String], button_text: String) -> 
 	var texts: Array[String] = [title]
 	texts.append_array(lines)
 	for line: String in texts:
-		var label := BattleIcons.make_label(line, 36 if layout.get_child_count() == 0 else 18)
+		var label := BattleIcons.make_title(line, 48) if layout.get_child_count() == 0 else BattleIcons.make_label(line, 19)
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		layout.add_child(label)
 	var button := Button.new()

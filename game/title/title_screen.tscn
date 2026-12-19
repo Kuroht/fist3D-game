@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://game/title/title_screen.gd" id="1_title"]
+[ext_resource type="FontVariation" path="res://game/ui/fonts/title_font.tres" id="2_font"]
 
 [node name="TitleScreen" type="Control"]
 layout_mode = 3
@@ -37,7 +38,8 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.953, 0.812, 0.478, 1)
 theme_override_colors/font_outline_color = Color(0.23, 0.08, 0.19, 1)
 theme_override_constants/outline_size = 12
-theme_override_font_sizes/font_size = 64
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 112
 text = "Lanternspire"
 horizontal_alignment = 1
 

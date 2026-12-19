@@ -68,7 +68,7 @@ func _add_residents() -> void:
 func _add_action(row: HBoxContainer, text: String, action: Callable) -> void:
 	var button := Button.new()
 	button.text = text
-	button.add_theme_font_size_override("font_size", 14)
+	button.add_theme_font_size_override("font_size", BattleIcons.readable_size(14))
 	button.pressed.connect(action)
 	row.add_child(button)
 

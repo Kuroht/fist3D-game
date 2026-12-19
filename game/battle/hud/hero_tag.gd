@@ -20,7 +20,7 @@ func setup(view: BattleUnitView, camera: Camera3D) -> void:
 	_camera = camera
 	unit_index = view.unit.index
 	text = view.unit.display_name
-	add_theme_font_size_override("font_size", 16)
+	add_theme_font_size_override("font_size", BattleIcons.readable_size(16))
 	horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 

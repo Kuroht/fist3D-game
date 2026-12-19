@@ -36,7 +36,7 @@ static func make_rect(texture: Texture2D, zoom: int = ICON_SCALE) -> TextureRect
 static func make_label(text: String, font_size: int = 18) -> Label:
 	var label := Label.new()
 	label.text = text
-	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_font_size_override("font_size", readable_size(font_size))
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return label
 
@@ -47,6 +47,17 @@ static func make_title(text: String, font_size: int = 30) -> Label:
 	var label := make_label(text, font_size)
 	label.add_theme_font_override("font", TITLE_FONT)
 	return label
+
+
+## Alegreya Sans is small for its size, so small text is drawn bigger than
+## asked: +3 up to 16, +2 up to 19 (14 becomes 17, 18 becomes 20). Titles
+## (20 and up) stay as they are. One place, so every HUD grows the same.
+static func readable_size(font_size: int) -> int:
+	if font_size <= 16:
+		return font_size + 3
+	if font_size < 20:
+		return font_size + 2
+	return font_size
 
 
 ## A thin bar for health or skill points.
